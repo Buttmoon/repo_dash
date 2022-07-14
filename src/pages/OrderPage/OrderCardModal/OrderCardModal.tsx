@@ -1,0 +1,70 @@
+import { FC } from "react";
+import { IOrder } from "store/order-related-stores/orders";
+import './OrderCardModal.css';
+
+interface OrderCardModalProps{
+    active : boolean,
+    setActive : Function,
+    order : IOrder
+}
+
+export const OrderCardModal : FC<OrderCardModalProps> = ({ active , setActive , order }) => {
+
+    return (
+        <div 
+            className= {  active ?  "order-card-modal--container active" : "order-card-modal--container" } 
+            onClick = { () => setActive(false) } 
+        >
+
+            <div 
+                className={ active ?  "order-card-modal--content active"  : "order-card-modal--content" }
+                onClick = { e => e.stopPropagation() } 
+            >
+                
+                <div className="content-row"> 
+                    <div className="label"> UUID заказа : </div>
+                    <div className="text"> { order?.data.id }  </div>
+                </div>
+
+                <div className="content-row"> 
+                    <div className="label"> Время заказа : </div>
+                    <div className="text"> { order.data.created_at.toLocaleTimeString() }  </div>
+                </div>
+
+                <div className="content-row"> 
+                    <div className="label"> Сумма заказа : </div>
+                    <div className="text"> { order.totalPrice + " ₽" }  </div>
+                </div>
+
+                <div className="content-row align-start"> 
+                    <div className="label"> Комментарий : </div>
+                    <div className="text"> <span>{ order.comment }</span>  </div>
+                </div>
+
+                <div className="content-row align-start"> 
+                    <div className="label"> Товары : </div>
+                    <table className="products">
+                        <thead>
+                            <tr>
+                                <th align="center" > Наименование </th>
+                                <th align="center" > Объем </th>
+                            </tr>
+                        </thead>
+                        {
+                            order.data.items.map( prod => (
+                                <tr>
+                                    <td align="center" valign="middle" width = "70%" > { prod.title }  </td>
+                                </tr>
+                            )  )
+                        }
+                    </table>
+                </div>
+
+
+            </div>
+
+
+        </div>
+    )
+
+}

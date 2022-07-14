@@ -1,114 +1,236 @@
-import styled from "@emotion/styled";
+
+import { ExportButton } from "components/ExportButton/ExportButton";
+import { EditIcon } from "components/Icons/EditIcon";
+import { SearchBar } from "components/SearchBar/SearchBar";
+import React, { FC, useEffect, useState } from "react";
+
+
+import './OrderPage.css'
+import { OrderTableRow } from "./OrderTableRow/OrderTableRow";
+import { OrderPagePagination } from "./OrderPagePagination/OrderPagePagination";
+import { Chevron } from "components/Icons/Chevron";
 import { observer } from "mobx-react-lite";
+import { OrderCardModal } from "./OrderCardModal/OrderCardModal";
 import { usePersistentStore } from "store";
-import "./OrderPage.css";
+import { IOrder } from "store/order-related-stores/orders";
+import { OrderService } from "services/catalogs.service";
 
-const OrderPage = observer(({ match, location, history, ...props }: any)=>{
-    const stores = usePersistentStore();
-    console.log('orderpage')
-    return(
-        <OrderPageContainerMt50>
-            <OrderPageHeader>
-                <HeaderName>
-                    <Span>Заказы</Span>
-                </HeaderName>
-                <HeaderSearchBar>
-                    // search bar value
-                </HeaderSearchBar>
-                <HeaderExportBtn>
-                    // export button csvData
-                </HeaderExportBtn>
-            </OrderPageHeader>
-            <OrderPageBody>
-                <BodyTable>
-                    <BodyTabSelctor>
-                        <div>Все заказы</div>
-                        <div>Отмененные</div>
-                        <div>Доставленные</div>
-                        <div>В доставке</div>
-                    </BodyTabSelctor>
-                    <Table>
-                        <Tbody>
-                        <TableHead>
-                            <td>Ид. Заказа</td>
-                            <td>Ид. Клиента</td>
-                            <td>Дата</td>
-                            <td>Коментарий</td>
-                            <td>Тип Заказа</td>
-                            <td>Сумма Покупки</td>
+type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' 
+
+const OrderPage : FC = (  ) => {
+
+    const store = usePersistentStore();
+    const orderService = new OrderService( store.machine.ssid );
+
+    const [ searchValue , setSearchValue ] = useState<string>('');
+    const [ showedOrders , setShowedOrders ] = useState<IOrder[]>([])
+    const [ showedOrderType , setShowedOrderType ] =  useState<OrderType>('все');
+    
+    
+    // Sorting behavior
+    const [ sortOrderIdAsc , setSortOrderIdAsc ] = useState<boolean>(true);
+    const [ sortUserIdAsc , setSortUserIdAsc ] = useState<boolean>(true);
+    const [ sortDateAsc , setSortDateAsc ] = useState<boolean>(true);
+    const [ sortTotalPriceAsc , setSortTotalPriceAsc ] = useState<boolean>(true);
+    const [ sortStatusAsc , setSortStatusAsc ] = useState<boolean>(true);
+
+    const [ showModal , setShowModal ] = useState<boolean>(false)
+    const [ modalOrder , setModalOrder ] = useState<IOrder>(store.orderStore.list[0]);
+
+    const [ page , setPage ] = useState<number>(1);
+    const [ count , setCount ] = useState<number>(12);
+
+    const sortOrdersBy = ( sortProp : string , sortTypeState : boolean , setSortTypeState : React.Dispatch<React.SetStateAction<boolean>> ) => {
+        if(  sortProp in  showedOrders[0] && showedOrders.length > 1)
+        {
+            setSortTypeState( sortTypeState );
+            
+            const mult = sortTypeState ? 1 : -1;
+
+            if( sortProp === 'status' )
+            {
+                if( sortTypeState )
+                {
+                    setShowedOrders( showedOrders.concat().sort( ( a , b )  => a[sortProp].name.localeCompare( b[sortProp].name ) )  );
+                }
+                else
+                {
+                    setShowedOrders( showedOrders.concat().sort( ( a , b )  => b[sortProp].name.localeCompare( a[sortProp].name ) )  );
+                }
+            }
+            else if( sortProp === 'date' )
+            {
+                setShowedOrders( showedOrders.concat().sort( ( a , b )  => mult  * ( a[sortProp].getTime() - b[sortProp].getTime() ))  );
+            }
+            else{
+                setShowedOrders( showedOrders.concat().sort( ( a , b )  =>  mult *  ( a[sortProp] - b[sortProp] ) )  );
+            }
+         
+            
+        }
+    }
+    
+
+    
+
+    const switchOrders = ( orderType : OrderType = 'все' , searchQuery ?: string , pageNum ?: number ) => {
+        
+        setShowedOrderType( orderType );
+
+        let filteredArray : IOrder[] = [];
+
+
+        
+
+
+        // switch(orderType)
+        // {
+        //     case 'все' : filteredArray = store.orderStore.items ; break
+        //     case 'отменено' : filteredArray =  store.orderStore.cancelled ; break;
+        //     case 'доставлено' : filteredArray =  store.orderStore.delivered  ; break;
+        //     case 'в доставке' : filteredArray =  store.orderStore.inDelvery  ; break;
+        // }
+
+        // if( searchQuery )
+        // {
+        //     filteredArray = filteredArray.filter( order => order.id === +searchQuery || order.userId === +searchQuery )
+        // }
+
+        setShowedOrders( filteredArray.slice( ( pageNum - 1 )*count , pageNum * count ) )
+        
+        
+
+    }
+
+
+    // const prettyData = (  ) => {
+    //     const resp = [];
+    //     for( const order of store.orderStore.list )
+    //     {
+    //         resp.push( {
+    //             ...order,
+    //             type : order.type.name,
+    //             status : order.status.name,
+    //             products : order.products.map( prod => prod.product.name ).join(',')  
+    //         } )
+    //     }
+    //     return resp
+    // }
+
+    const getOrderList = async () => {
+        const orderList : any = await orderService.list()
+        const newOrderList = [];
+
+        for( const order of orderList )
+        {
+            order.data = JSON.parse( order.data );
+            newOrderList.push({
+                id :  order.id ,
+                claim_id : order.claim_id,
+                data :  {
+                    id : order.data.id,
+                    corp_client_id : order.data.corp_client_id,
+                    items : order.data.items,
+                    current_point_id : order.data.current_point_id,
+                    status : order.data.status,
+                    error_messages : order.data.error_messages,
+                    created_at : order.data.created_ts,
+                },
+                totalPrice : order.data.items.reduce( ( acc , it ) => it.cost_value + acc , 0 ),
+                comment : "",
+                type : "",
+                user : {
+                    id : order.user.id,
+                    phone : order.user.phone,
+                    username : order.user.username
+                },
+                pickup_code : order.data.route_points[0].pickup_code,
+            })
+        }
+
+
+    }
+
+    useEffect( () => switchOrders('все' , null , 1) , [] );
+    useEffect( () => {
+        getOrderList()
+
+    } , [] )
+
+
+    return (
+
+        <div className="order-page--container mt-50">
+
+            
+
+            <div className="order-page--header">
+                <div className="header--name">
+                    <span> Заказы </span>
+                </div>
+                <div className="header--searchbar">
+                    <SearchBar value = { searchValue } onChange = {  (value) => { setSearchValue(value) ; switchOrders( showedOrderType , value , 1 ) }  } placeholder = "ID заказа , ID клиента" />
+                </div>
+                <div className="header--export-btn">
+                    <ExportButton csvData = { [] } />
+                </div>
+            </div>
+
+            <div className="order-page--body">
+
+                <div className="body--table">
+
+                    <div className="body--tab-selector">
+                        <div className={ showedOrderType === 'все' ?  "tab selected" : "tab" } onClick = { () => switchOrders('все' , searchValue , 1) } > Все Заказы </div>
+                        <div className={ showedOrderType === 'отменено' ?  "tab selected" : "tab" } onClick = { () => switchOrders('отменено' , searchValue, 1) } > Отмененные </div>
+                        <div className={ showedOrderType === 'доставлено' ?  "tab selected" : "tab" } onClick = { () => switchOrders('доставлено' , searchValue, 1) } > Доставленные </div>
+                        <div className={ showedOrderType === 'в доставке' ?  "tab selected" : "tab" } onClick = { () => switchOrders('в доставке' , searchValue, 1) } > В Доставке </div>
+                    </div>
+
+                    <table>
+                        <tr className="table--head" >
+                            <td onClick = { () => sortOrdersBy('id' , !sortOrderIdAsc , setSortOrderIdAsc ) } > Ид. Заказа <Chevron className = { sortOrderIdAsc ? 'rotate-0' : 'rotate-180' } /> </td>
+                            <td onClick = { () => sortOrdersBy('userId' , !sortUserIdAsc , setSortUserIdAsc ) }  > Ид. Клиента <Chevron className = { sortUserIdAsc ? 'rotate-0' : 'rotate-180' } /></td>
+                            <td onClick = { () => sortOrdersBy('createdAt' , !sortDateAsc , setSortDateAsc ) } > Дата  <Chevron className = { sortDateAsc ? 'rotate-0' : 'rotate-180' } /></td>
+                            <td> Код Курьера </td>
+                            <td> Тип Заказа </td>
+                            <td onClick = { () => sortOrdersBy('totalPrice' , !sortTotalPriceAsc , setSortTotalPriceAsc ) } > Сумма покупки <Chevron className = { sortTotalPriceAsc ? 'rotate-0' : 'rotate-180' } /></td>
                             <td></td>
-                            <td>Статус</td>
-                        </TableHead>
+                            <td onClick = { () => sortOrdersBy('status' , !sortStatusAsc , setSortStatusAsc ) }> Статус <Chevron className = { sortStatusAsc ? 'rotate-0' : 'rotate-180' } /> </td>
+                        </tr>
+
                         {
-                            //maporders
+                            showedOrders.map( order => <OrderTableRow 
+                                                            key = { order.id } 
+                                                            order={order} 
+                                                            showModalWindow = {() => setShowModal(true)} 
+                                                            setOrder={setModalOrder} 
+                                                        />)
                         }
-                        </Tbody>
-                        
-                    </Table>
-                </BodyTable>
-                <OrderPagePaginatin>
-                    // order page pagination
-                </OrderPagePaginatin>
-            </OrderPageBody>
-            // order card modal
-        </OrderPageContainerMt50>
+
+                    </table>
+
+                </div>
+                
+
+                
+                {/* <div className="order-page--pagination">
+                    <OrderPagePagination 
+                                        count = { Math.ceil(store.orderStore.items.length / count)  } 
+                                        onPageChanged = { (pageNum) => { setPage(pageNum) ; switchOrders(showedOrderType , searchValue , pageNum ) } } />
+                </div> */}
+
+
+            </div>
+
+            
+
+            {/* <OrderCardModal active={showModal} setActive={setShowModal} order={modalOrder} /> */}
+
+        </div>
+
     )
-})
 
-const OrderPageContainerMt50 = styled.div`
-    width:98%;
-    margin:0px auto;
-`;
+}
 
-const OrderPageHeader = styled.div`
-    margin-top:50px;
-    background:#f4f4f4;
-    border-radius: 37px 37px 0px 0px;
-    padding: 10px;
-    display:flex;
-    justify-content:space-around;
-    align-items: center;
-`;
-const HeaderName = styled.div``;
-const Span = styled.span`
-    font-size: 36px;
-    font-weight: bold;
-`;
-
-const HeaderSearchBar = styled.div``;
-const HeaderExportBtn = styled.div``;
-const OrderPageBody = styled.div`
-    background-color: #f4f4f4;
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    width: 100%;
-    min-height: 637px;
-    margin: 15px auto 0px auto;
-    border-radius: 0px 0px 37px 37px;
-`;
-const BodyTable = styled.div``;
-const BodyTabSelctor = styled.div`
-    display: flex;
-    align-items: center;
-    border-bottom:1px solid grey;
-    user-select: none;
-`;
-//add tab in css and tab selected
-const Table = styled.table`
-    border-spacing: 0px;
-    width: 100%;
-    user-select: none;
-`;
-
-//add td in css
-
-const Tbody = styled.tbody``;
-const TableHead = styled.tr`
-    background-color: white;
-    font-size: 14px;
-    font-weight: bold;
-`;
-const OrderPagePaginatin = styled.div``;
-
-export default OrderPage;
+export default observer( OrderPage );

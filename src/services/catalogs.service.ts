@@ -8,8 +8,8 @@ export class CatalogService {
     ssid: string;
 
     constructor(ssid:string){
-    this.ssid = ssid;
-    this.private = new BaseService("private", this.ssid);
+        this.ssid = ssid;
+        this.private = new BaseService("private", this.ssid);
     }
     public  async list(){
         return new Promise((resolve, reject)=>{
@@ -89,6 +89,14 @@ export class CardsService {
 }
 
 
+interface IOrder{
+    data : string
+}
+interface IOrderList {
+
+    data : string
+}
+
 export class OrderService {
     socket:BaseService = new BaseService("login");
     private:BaseService;
@@ -97,10 +105,9 @@ export class OrderService {
     this.ssid = ssid;
     this.private = new BaseService("private", this.ssid);
     }
-    public  async list(){
+    public  async list() : Promise<IOrder[]>{
         return new Promise((resolve, reject)=>{
-                console.log("ok");
-                this.private.emit("claims.list", {}).then((res)=>{
+                this.private.emit("claims.list", {}).then((res : IOrder[])=>{
                         resolve(res)
                  }).catch((err) =>{
                      console.log(err)

@@ -72,8 +72,6 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
     const randomId = () => Math.floor( Math.random() * 1000 )
     const [listCatalogs,setListCatalogs] = useState( store.catalogsStore.GetCatalogsIdName)
 
-    console.log(product)
-
     function onDelete(catalog_id,prod_id){
         store.catalogsStore.removeProduct(catalog_id,prod_id)
     }
@@ -82,12 +80,8 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
         { value: true, label: 'Активный' },
         { value: false, label: 'Неактивный' },
       ]
-    const [status, setStatus] = useState<boolean>();
+    const [status, setStatus] = useState<any>();
 
-    console.log(product.name,':',product.status)
-    useEffect(()=>{
-     setStatus(product.status.status);
-    })
     let checked_s = 'checked';
     return(
         <div className="drag-product-card--container" >
@@ -180,7 +174,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
               {
                   Array.isArray(product.status) && product.status.map((e)=>(
                    
-                    <ProductsCheckbox check={e.status} name={e.store.location} />
+                    <ProductsCheckbox check={e.status} name={e.store.location}  id={product.Catalog.id} prod_id={product.id} store_id={e.id} />
 
                   )
                   )

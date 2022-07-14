@@ -1,8 +1,13 @@
+import { usePersistentStore } from 'store';
+import React from 'react';
 import './DragProductCard.css';
 
-export const ProductsCheckbox = ({check,name}: any) =>{
+export const ProductsCheckbox = ({check,name,id, prod_id,store_id}: any) =>{
 
-    console.log('name',name)
+    const store = usePersistentStore()
+
+    console.log('name',name,id, prod_id,check)
+
     return(
         <div className='product-box-wrapper'>
             <span style={{
@@ -14,12 +19,18 @@ export const ProductsCheckbox = ({check,name}: any) =>{
                 type='checkbox' 
                 className='stop-list' 
                 checked 
-                onChange={(e) =>{console.log(e)}}/> 
+                onClick={(e) =>{
+                    
+                    // store.catalogsStore.SetProductStatus(id,prod_id,check)
+                    store.catalogsStore.SetProductStatus(id,prod_id,store_id,check)
+                    console.log(e)}
+                }/> 
                 : 
             <input  
                 type='checkbox' 
                 className='stop-list'
-                onChange={(e)=>{
+                onClick={(e)=>{
+                    store.catalogsStore.SetProductStatus(id,prod_id,store_id,check)
                     console.log(e)
                 }}
                 />

@@ -134,8 +134,27 @@ const Catalogs = types.model({
             })
         }
         return a;
-    }
-    ,
+    },
+    SetProductStatus(id:number,prod_id:number,store_id:number,status:boolean){
+        console.log('setting status')
+        if(isAlive(self)){
+            self.Catalogs.map((c,catalog)=>{
+                if(c.id == id){
+                    c.Products.map((p,product)=>{
+                        if(p.id == prod_id){
+                            p.status.map((s,stores)=>{
+                                if(s.id == store_id){
+                                    console.log(self.Catalogs[catalog].Products[product].name , status)
+                                    self.Catalogs[catalog].Products[product].status[stores].status = !status
+                                }
+                            })
+                        }
+                    })
+                }
+            })
+
+        }
+    },
     removeProduct(id:number,prod_id: number){
         var curr_prod = new Array();
         let curr_catalog;

@@ -170,7 +170,7 @@ const OrderPage : FC = (  ) => {
                 for( const orderItem of d_order.data.items )
                 {
                     try{
-                        await fetch( "http://localhost:9955/print" , {
+                        await fetch( "http://127.0.0.1:9955/print" , {
                             method : "POST",
                             body : JSON.stringify({
                                 orderNumber: d_order.id,

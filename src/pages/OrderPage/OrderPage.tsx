@@ -83,18 +83,18 @@ const OrderPage : FC = (  ) => {
         
 
 
-        // switch(orderType)
-        // {
-        //     case 'все' : filteredArray = store.orderStore.items ; break
-        //     case 'отменено' : filteredArray =  store.orderStore.cancelled ; break;
-        //     case 'доставлено' : filteredArray =  store.orderStore.delivered  ; break;
-        //     case 'в доставке' : filteredArray =  store.orderStore.inDelvery  ; break;
-        // }
+        switch(orderType)
+        {
+            case 'все' : filteredArray = store.orderStore.list ; break
+            case 'отменено' : filteredArray =  store.orderStore.getCancelled() ; break;
+            case 'доставлено' : filteredArray =  store.orderStore.getDelivered()  ; break;
+            case 'в доставке' : filteredArray =  store.orderStore.getInDelivery()  ; break;
+        }
 
-        // if( searchQuery )
-        // {
-        //     filteredArray = filteredArray.filter( order => order.id === +searchQuery || order.userId === +searchQuery )
-        // }
+        if( searchQuery )
+        {
+            filteredArray = filteredArray.filter( order => order.id === +searchQuery || order.user.id === +searchQuery )
+        }
 
         setShowedOrders( filteredArray.slice( ( pageNum - 1 )*count , pageNum * count ) )
         
@@ -251,11 +251,11 @@ const OrderPage : FC = (  ) => {
                 
 
                 
-                {/* <div className="order-page--pagination">
+                <div className="order-page--pagination">
                     <OrderPagePagination 
-                                        count = { Math.ceil(store.orderStore.items.length / count)  } 
+                                        count = { Math.ceil(store.orderStore.list.length / count)  } 
                                         onPageChanged = { (pageNum) => { setPage(pageNum) ; switchOrders(showedOrderType , searchValue , pageNum ) } } />
-                </div> */}
+                </div>
 
 
             </div>

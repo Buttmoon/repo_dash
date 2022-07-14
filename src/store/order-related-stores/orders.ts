@@ -89,6 +89,17 @@ export const OrderList = types.model("OrderList" , {
         self.list[orderIndex] = order;
     }
 }) )
+.views( self => ({
+    getCancelled : () => {
+        return self.list.filter( item => item.data.status === "cancelled" )
+    },
+    getDelivered : () => {
+        return self.list.filter( item => item.data.status === "delivered" )
+    },
+    getInDelivery : () => {
+        return self.list.filter( item => item.data.status === "pickuped" )
+    }
+}) )
 
 export type IOrderList = Instance<typeof OrderList>
 export type IOrder = Instance<typeof Order>

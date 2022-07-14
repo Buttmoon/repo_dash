@@ -1,0 +1,20 @@
+.simple-menu--container{
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    margin: 10px 15px;
+}
+
+.simple-menu--control-buttons{
+    display: flex;
+}
+
+.base-container {
+    /* padding-top: 10px !important; */
+}
+.base-container>.animated-icon {
+    cursor: pointer !important;
+    box-sizing: content-box;
+    fill: #ffffff00;
+    background: #ffffff00;
+}

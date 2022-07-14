@@ -1,0 +1,36 @@
+import { DefaultEventsMap } from '@socket.io/component-emitter';
+import { useCallback, useState } from 'react';
+import { io, Socket } from 'socket.io-client';
+
+export type SocketListenerType = (...args:any[])=>void 
+export type SocketEmitType = ( emitString : string , data : any , listener : SocketListenerType ) => void
+export type SocketOnType = ( eventString : string , listener : SocketListenerType ) => void
+export type SocketReconnectType = (newToken : string) => void
+
+export interface UseSocketInterface{
+    apiEndpoint : string
+    emit : SocketEmitType
+    on : SocketOnType
+    reconnect : SocketReconnectType
+}
+
+export const useSocket = () => {
+
+    const token = localStorage.getItem('auth-token');
+    const apiEndpoint = 'http://localhost:3000/'
+    const [ socket , setSocket ] = useState< Socket< DefaultEventsMap , DefaultEventsMap > >(io( apiEndpoint , { auth : { token } } ))
+
+    const emit = useCallback( ( emitString : string , data : any , listener : (...args:any[])=>void  ) => {
+        socket.emit( emitString , data );
+        socket.on( emitString , listener );
+    }  , [ socket ]);
+
+    const on = useCallback( ( eventString : string , listener : (...args:any[])=>void ) => {
+        socket.on( eventString , listener );
+    } , [ socket ] );
+
+    const reconnect = useCallback( (newToken : string) => setSocket( io( apiEndpoint , { auth : { token : newToken } } )) , [])
+
+    return { apiEndpoint , emit , on , reconnect }
+
+}

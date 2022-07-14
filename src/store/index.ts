@@ -1,0 +1,51 @@
+import { types, SnapshotOut, Instance, onSnapshot, IStateTreeNode, IAnyType, applySnapshot } from "mobx-state-tree";
+// import { flow, Instance, types,SnapshotOut, } from "mobx-state-tree";
+import { AuthService } from "services/auth.service";
+
+import { MachineModel } from "./application-related-stores/machine";
+
+import createPersistentStore from 'mst-persistent-store';
+import { Catalogs } from "./catalog-related-stores/catalog_store";
+import { Banners } from "./banners-related-stores/banners";
+import { Shops } from "./shops-related-stores/Shops";
+import { Cards } from "./card-related-stores/cards";
+
+export type IRootStore = Instance<typeof RootStore>
+
+
+const initialState = {
+    cardsStore:{},
+    catalogsStore:{},
+    BannersStore:{},
+    ShopsStore:{}
+}
+export const RootStore = types.model('RootStore', {
+    machine: types.optional(MachineModel, {} as any),
+    hydrated:types.boolean,
+    cardsStore:types.optional(Cards, {} as any),
+    catalogsStore:types.optional(Catalogs, {} as any),
+    BannersStore:types.optional(Banners, {} as any),
+    ShopsStore:types.optional(Shops, {})
+
+}).actions((self)=>({
+    hydrate:()=>{
+        self.hydrated = true
+    },
+    reset: () => {
+        applySnapshot(self,initialState)
+    }
+}))
+const [PersistentStoreProvider, usePersistentStore] = createPersistentStore(
+    RootStore,
+    {
+        machine: {},
+    },
+    {
+        hydrated: false,
+    },
+    {
+        logging: false,
+        devtool: false,
+    }
+);
+export {PersistentStoreProvider, usePersistentStore}

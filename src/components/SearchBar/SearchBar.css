@@ -1,0 +1,30 @@
+.search-bar--container{
+    min-width: 300px;
+
+    height: 40px;
+
+    box-sizing: border-box;
+
+}
+
+.search-bar--container input{
+
+    background: none;
+    outline: none;
+    border: none;
+
+    background-color: #E1E1E1;
+    border-radius: 21px;
+
+    padding: 10px 10px 10px 40px;
+
+    width: 100%;
+
+}
+
+.search-bar--container .search-icon{
+    position: relative;
+    top: -28px;
+    left: 10px;
+
+}

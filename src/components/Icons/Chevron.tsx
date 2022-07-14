@@ -1,0 +1,20 @@
+export const Chevron = (props: React.SVGProps<SVGSVGElement>) => {
+  return (
+    <svg
+      width="15"
+      height="15"
+      viewBox="0 0 15 15"
+      fill="none"
+      xmlns="http://www.w3.org/2000/svg"
+      { ...props  }
+    >
+      <path
+        d="M3.75 5.625L7.5 9.375L11.25 5.625"
+        stroke="black"
+        strokeWidth="2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+};

@@ -1,0 +1,222 @@
+:root{
+    --drag-product-card--image-width : 163px;
+    --drag-product-card--image-height : 190px;
+}
+
+.drag-product-card--container
+{
+    padding: 20px;
+    border-radius: 20px;
+    background-color: #f4f4f4;
+    width: 777px;
+    min-height: 400px;
+
+    margin-right: 30px;
+    animation: card_showing 0.2s linear 0s 1;
+}
+
+
+
+.drag-product-card--main-info{
+    display: flex;
+    width: 820px;
+
+    
+}
+
+.drag-product-card--main-info .image{
+
+    position: relative;
+    top: calc( var( --drag-product-card--image-height ) * -0.20);
+    left: calc( var( --drag-product-card--image-width ) * -0.25);
+    
+    border-radius: 24px;
+
+    width: var( --drag-product-card--image-width );
+    height: var( --drag-product-card--image-height );
+    background-color: #e5e5e5;
+}
+
+.drag-product-card--main-info .image img{
+    width: var( --drag-product-card--image-width );
+    height: var( --drag-product-card--image-height );
+    border-radius: 24px;
+}
+
+.drag-product-card--main-info .body{
+    display: flex;
+    flex-direction: column;
+    /* background-color: #ccc; */
+    width: 100%;
+    position: relative;
+    left: -35px;
+}
+
+.drag-product-card--main-info .updated-at{
+    align-self: center;
+    justify-self: flex-end;
+}
+
+.drag-product-card--main-info .input-field{
+    width: 56% !important;
+}
+
+.drag-product-card--container .control-buttons{
+    display: flex;
+    justify-content: flex-end;
+}
+
+.drag-product-card--container .control-buttons .icon-button{
+    margin: 0 10px;
+}
+
+.drag-product-card--container .control-buttons .icon-button .icon{
+    width: 20px;
+}
+
+
+
+
+.drag-product-card--container .management-items{
+    width: 100%;
+    /* border: 1px solid red; */
+    margin-top: 25px;
+}
+
+.drag-product-card--container .management-row{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    
+}
+
+.drag-product-card--container .management-row--price{
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+}
+
+.drag-product-card--container .management-row .name{
+    color: black;
+    font-weight: bold;
+    font-style: normal;
+    font-size: 14px;
+
+    min-width: 100px;
+    text-align: right;
+
+    margin: 10px 10px;
+}
+
+.drag-product-card--container .management-row .price{
+    display: table-cell;
+    vertical-align: top;
+}
+
+.drag-product-card--container .management-row .input-field{
+    width: 50%;
+}
+
+.drag-product-card--container .management-row .updated-at{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.drag-product-card--container .management-row .input-field input{
+    width: calc( 100% - 26px );
+
+    outline: none;
+    border: 2px solid #e1e1e1;
+    border-radius: 5px;
+    padding: 5px 10px;
+    background: none;
+
+    color: #3E3E3E;
+    font-weight: bold;
+    font-style: normal;
+    font-size: 14px;
+
+}
+
+.drag-product-card--container .management-row .input-field select{
+    outline: none;
+    border: 2px solid #e1e1e1;
+    border-radius: 5px;
+    padding: 5px 10px;
+    background: none;
+    width: 100%;
+
+
+    color: #3E3E3E;
+}
+
+.drag-product-card--container .management-row .input-field select::after{
+    background-color: #f4f4f4;
+}
+
+.drag-product-card--additional-info{
+    width: 820px;
+}
+
+.drag-product-card--additional-info .management-row{
+    justify-content: flex-start;
+}
+.drag-product-card--container .drag-product-card--additional-info .management-row .input-field {
+    width: 62%;
+}
+.drag-product-card--container .drag-product-card--additional-info .management-row .updated-at{
+    margin-left: 10px;
+}
+
+.drag-product-card--container .price-field--container{
+    font-size: 14px;
+}
+
+.drag-product-card--container .management-row--price .create-price{
+    margin-top: 50px;
+}
+
+.drag-product-card--container .management-row--price .create-price .updated-at{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.drag-product-card--container .management-row--price  .create-price .create-icon{
+    margin-top: 10px;
+    display: flex;
+    justify-content: center;
+}
+
+.drag-product-card--container .management-row--price .name{
+    margin-top: 20px;
+}
+
+.drag-product-card--container .footer{
+    margin-top: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+}
+
+.drag-product-card--container .footer .annotation{
+    font-size: 12px;
+    font-weight: bold;
+    color: #000;
+}
+
+.stop-list{
+    margin-right: 10px;
+    font-size: 100px;
+}
+
+.product-box-wrapper{
+    display: flex;
+    flex-direction: column;
+    margin: 0px 15px;
+    align-items: center;
+
+}

@@ -1,0 +1,26 @@
+.main-page--income .income--chart .chart--header .datepicker .react-datepicker__input-container input{
+
+    background: none;
+    border: 1px solid white;
+    outline: none;
+
+    text-align: center;
+
+    color: white;
+    font-size: 18px;
+
+
+    /* height: 40px; */
+    width: 200px;
+
+    border-radius: 10px;
+    padding: 10px 15px;
+
+    margin-right: 50px;
+
+}
+
+.main-page--income .income--chart .chart--header .datepicker .react-datepicker-popper[data-placement="bottom-start"]
+{
+    inset : 2px auto auto 0px !important;
+}

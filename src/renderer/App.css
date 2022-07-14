@@ -1,0 +1,168 @@
+@font-face {
+    font-family: 'Roboto-Regular';
+    src: url('../../assets/fonts/Roboto-Regular.ttf');
+}
+
+@font-face {
+    font-family: 'Montserrat-Regular';
+    src: url('../../assets/fonts/Montserrat-Regular.ttf');
+}
+
+@font-face {
+    font-family: "Montserrat-Bold" ;
+    src: url('../../assets/fonts/Montserrat-Bold.ttf');
+}
+@import url('https://fonts.googleapis.com/css2?family=Lato:wght@100&display=swap');
+:root{
+    font-family: 'Roboto-Regular';
+    font-style: normal;
+    user-select: none;
+}
+
+* {
+    user-select: none;
+    -webkit-user-drag: none;
+}
+/* ::-webkit-scrollbar{
+    width : 12px;
+    background-color: #13202F;
+} */
+::-webkit-scrollbar {
+    display: none;
+}
+/* ::-webkit-scrollbar-track{
+    border-radius: 10px;
+} */
+
+/* ::-webkit-scrollbar-thumb{
+    width : 50px;
+    background-color: #e5e5e5;
+    border-radius: 37px;
+} */
+.draggable {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-app-region: drag;
+  }
+
+.base-container p {
+    user-select: none;
+}
+.base-container span {
+    user-select: none;
+}
+.ml-10{
+    margin-left: 10px;
+}
+
+.mt-10{
+    margin-top: 10px;
+}
+
+.mt-50{
+    margin-top: 50px !important;
+}
+
+.base-font{
+    font-style: normal;
+}
+
+.reset-anchor{
+    outline: none;
+    text-decoration: none;
+}
+html, #root, body{
+    width: 100%;
+    height: 100%;
+    background: unset;
+    box-sizing: content-box;
+    margin: unset;
+    position: absolute;
+    padding: unset;
+}
+#root{
+    display: inline;
+}
+.base-container-page{
+    background-color: unset;
+    margin: 0 auto;
+    /* width: 1024px;
+    height: 748px; */
+}
+/* .fixed-page-size{
+    width: 1024px;
+    height: 748px;
+} */
+.base-container{
+    background-color: unset;
+    margin: 2vh unset unset unset;
+    height: 100vh;
+    border-top-left-radius: 17px;
+    overflow: hidden;
+    /* padding-top: 3em; */
+    /* height: inherit; */
+    /* padding-bottom: 10px; */
+    /* width: fit-content;
+    height: fit-content; */
+    overflow: hidden;
+    cursor: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAADiElEQVRYR+1XXUiTYRR+1HDamqYYRSuQgYpoDr2YuhtFUfmYCkIUQQsNvRAHoQkSkYZhGTbEuSL/YRddSAhBoBgOJ2EROgzXjUqKacK3NtH149xsceSbrLG5qRO98IXDxnj3ned5znPO+35BOOIVdMT5cewAECAKBxeHLpCrAsEAQpaXl58LhcI7ALYA2A4biCuAUwDCjUZj/fr6+vXNzc36xMTE1wCsAOyHBcQdQIRWq70aFhb2ND4+ns+y7IelpaX6/Pz8TwA2OVUCWhZXACEAzpaWll5pa2sbioyM5LW0tEChUNhMJpO6ubn5mVqtNnFl+RsoFK4A6HskgEtms3k8JydHMDU1hZSUFCiVSntSUpLRYrE0JSQkaABsBKos7m14BoDQYDD0K5XKlL6+vh2icrkcra2tNovF8nFlZeWxVCod4/xBZt33cgcQDuDC+Ph4g16vv6FQKELdn0xlqampcbAs2zEwMKCsqqr6dpCyuAOghOd6e3tvJCcnP5RIJHxP1EQiEbq7uzdSU1PXVldXlSKR6OV+y+IOgIwYLZPJxP39/YN8Pp9a0+sqKSlBT08PtenEwsJCa1pa2uBey+IOwGnEyyzLvmcYJmJyctIrAB6Ph6ysLEilUjQ0NMBkMr2IiYm5y4GgaepzeToLto04PT39qr29Pa2zs/O/h8TFxUEmkyEvL8+amZkZ7HA4bIuLi9Nms/ndzMzMSGVl5QSA3wD8alVPAMiI53U63YPZ2dmb5eXlO0asrq5GY2OjbW5ubmF+fn5Sq9V+VqvVXwCsA6AZ8QPAGueHfStACWO6urquSSSSJrFYfJokSE9Px+jo6FZdXd0jlUpFdaFEvzi2fwBQEHPnjPApP23wpAAZMSo7Ozt5eHh4JDQ0lA4p6HS6Dbvd/jY3N7cdgJFjTcloRNNZQUEzwS/pneg8AXA1oo5hmKjCwkKUlZUtxcbGygFQ35PUxJiS7imhuyzeLiRkxIsGg0GjUqnSOzo6aBzfq62tfQPgO4CfgTqYvAHYNuLY2FidQCC4ZbVahzIyMp5w7Fc52f2qsa9N3gCQEaM1Gk0RwzD3CwoKbuv1+q8AWE56vxzuK7k3E9LvZERBUVGRsKKiIrO4uHgEADG3BEr63UzoBMYDEAaAxjE53el4f4j5vWe3W/H2HREAfVJ7UQRMel8K+M3goBuP3XvBQQnt+f8nCpwo8A8oSkMwxPsVzgAAAABJRU5ErkJggg==")4 4,auto;
+}
+
+.cursor-pointer{
+    cursor: pointer;
+}
+
+.icon-button{
+    display: flex;
+    justify-content: space-around;
+    width: 120px;
+    padding: 5px 10px;
+    border-radius: 10px;
+}
+.icon-button.delete{
+    background-color: #C64534;
+}
+
+.icon-button.save{
+    background-color: #26C123;
+}
+
+.icon-button .img{
+    width : 30px;
+    height: 30px;
+}
+
+.icon-button .img img{
+    width: 100%;
+    height: 100%;
+}
+
+.icon-button .text{
+    color: white;
+    font-size: 18px;
+    font-style: normal;
+    font-weight: 200;
+    text-transform: capitalize;
+}
+.hover-zoom-animation:hover{
+  transform: scale(1.02);
+}
+.hover-zoom-animation:active{
+    transform: scale(.98);
+  }
+
+.min-height-540px{
+    min-height: 540px;
+}
+
+
+
+@keyframes card_showing {
+    from{
+        transform: scale(0.5);
+    }
+
+    to {
+        transform: scale(1);
+    }
+}

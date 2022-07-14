@@ -34,7 +34,7 @@ export const ProductsCheckbox = ({check,name,id, prod_id,store_id}: any) =>{
                 checked 
                 onChange={(e) =>{
                    a = store.catalogsStore.SetProductStatus(id,prod_id,store_id,store.catalogsStore.GetStatus(id,prod_id,store_id))
-                    console.log(a)
+                    console.log('a',a)
                     setChecking(store.catalogsStore.GetStatus(id,prod_id,store_id))
                     
                     SendUpdateStatus(a.prod_id,a.store,a.status)

@@ -169,17 +169,18 @@ const OrderPage : FC = (  ) => {
             {
                 for( const orderItem of d_order.data.items )
                 {
-                    fetch( "http://localhost:9955/print" , {
-                        method : "POST",
-                        body : JSON.stringify({
-                            orderNumber: d_order.id,
-                            numberOfItemsInOrder: d_order.data.items.length,
-                            productName: orderItem.title,
-                            toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
-                        })
-                    } )
-                    .then( console.log )
-                    .catch( console.log )
+                    try{
+                        await fetch( "http://localhost:9955/print" , {
+                            method : "POST",
+                            body : JSON.stringify({
+                                orderNumber: d_order.id,
+                                numberOfItemsInOrder: d_order.data.items.length,
+                                productName: orderItem.title,
+                                toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
+                            })
+                        } )
+                    }catch(ex){}
+                    
                 }
 
                 

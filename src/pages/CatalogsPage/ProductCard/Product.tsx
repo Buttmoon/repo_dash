@@ -159,7 +159,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
               <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
 
-            <div className="management-row">
+            {/* <div className="management-row">
               <div className="name"> Группа </div>
               <div className="input-field">
                 <Select
@@ -170,7 +170,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                 />
               </div>
               <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
-            </div>
+            </div> */}
 
             <div className="management-row" style={{
                 marginLeft:'-53px'

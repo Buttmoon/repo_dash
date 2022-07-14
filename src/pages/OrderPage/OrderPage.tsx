@@ -12,7 +12,7 @@ import { Chevron } from "components/Icons/Chevron";
 import { observer } from "mobx-react-lite";
 import { OrderCardModal } from "./OrderCardModal/OrderCardModal";
 import { usePersistentStore } from "store";
-import { IOrder } from "store/order-related-stores/orders";
+import { IOrder, IOrderDataItem } from "store/order-related-stores/orders";
 import { OrderService } from "services/catalogs.service";
 
 type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' 
@@ -121,22 +121,35 @@ const OrderPage : FC = (  ) => {
         const orderList : any = await orderService.list()
         const newOrderList = [];
 
+
         for( const order of orderList )
         {
+
+            const items = order.data.items.map( ( it : IOrderDataItem )  => ({
+                        extra_id: it.extra_id,
+                        pickup_point: it.pickup_point,
+                        droppof_point: it.droppof_point,
+                        title: it.title.split("+")[0].trim(),
+                        toppings : it.title.split("+").slice(1),
+                        cost_value: it.cost_value,
+                        cost_currency: it.cost_currency,
+                        quantity: it.quantity
+            }) )
+
             order.data = JSON.parse( order.data );
             newOrderList.push({
                 id :  order.id ,
-                claim_id : order.claim_id,
+                claim_id : order.claimid,
                 data :  {
                     id : order.data.id,
                     corp_client_id : order.data.corp_client_id,
-                    items : order.data.items,
+                    items : items,
                     current_point_id : order.data.current_point_id,
                     status : order.data.status,
                     error_messages : order.data.error_messages,
-                    created_at : order.data.created_ts,
+                    created_at : new Date(order.data.created_ts),
                 },
-                totalPrice : order.data.items.reduce( ( acc , it ) => it.cost_value + acc , 0 ),
+                totalPrice : order.data.items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ),
                 comment : "",
                 type : "",
                 user : {
@@ -147,8 +160,17 @@ const OrderPage : FC = (  ) => {
                 pickup_code : order.data.route_points[0].pickup_code,
             })
         }
-
-
+        const diffList : IOrder[] = store.orderStore.setList(newOrderList);
+        const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
+        setShowedOrders( newOrderList );
+        for( const d_order of diffList )
+        {
+            if( !( d_order.id in printedLabelsIds ) )
+            {
+                
+            }
+        }
+        console.log( orderList );
     }
 
     useEffect( () => switchOrders('все' , null , 1) , [] );

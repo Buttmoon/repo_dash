@@ -177,7 +177,9 @@ const OrderPage : FC = (  ) => {
                             productName: orderItem.title,
                             toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
                         })
-                } )
+                    } )
+                    .then( console.log )
+                    .catch( console.log )
                 }
 
                 
@@ -187,8 +189,8 @@ const OrderPage : FC = (  ) => {
 
     useEffect( () => switchOrders('все' , null , 1) , [] );
     useEffect( () => {
-        getOrderList()
-
+        const intervalId =  setInterval( getOrderList , 60 * 1000 )
+        return () => clearInterval( intervalId );
     } , [] )
 
 
@@ -206,7 +208,7 @@ const OrderPage : FC = (  ) => {
                     <SearchBar value = { searchValue } onChange = {  (value) => { setSearchValue(value) ; switchOrders( showedOrderType , value , 1 ) }  } placeholder = "ID заказа , ID клиента" />
                 </div>
                 <div className="header--export-btn">
-                    <ExportButton csvData = { [] } />
+                    {/* <ExportButton csvData = { [] } /> */}
                 </div>
             </div>
 

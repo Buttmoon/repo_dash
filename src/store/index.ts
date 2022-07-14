@@ -9,6 +9,7 @@ import { Catalogs } from "./catalog-related-stores/catalog_store";
 import { Banners } from "./banners-related-stores/banners";
 import { Shops } from "./shops-related-stores/Shops";
 import { Cards } from "./card-related-stores/cards";
+import { OrderList } from "./order-related-stores/orders";
 
 export type IRootStore = Instance<typeof RootStore>
 
@@ -25,7 +26,8 @@ export const RootStore = types.model('RootStore', {
     cardsStore:types.optional(Cards, {} as any),
     catalogsStore:types.optional(Catalogs, {} as any),
     BannersStore:types.optional(Banners, {} as any),
-    ShopsStore:types.optional(Shops, {})
+    ShopsStore:types.optional(Shops, {}),
+    orderStore : types.optional( OrderList , { list : [] } )
 
 }).actions((self)=>({
     hydrate:()=>{

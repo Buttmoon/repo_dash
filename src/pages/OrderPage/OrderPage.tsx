@@ -162,15 +162,27 @@ const OrderPage : FC = (  ) => {
         }
         const diffList : IOrder[] = store.orderStore.setList(newOrderList);
         const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
-        setShowedOrders( newOrderList );
+        setShowedOrders( store.orderStore.list )
         for( const d_order of diffList )
         {
             if( !( d_order.id in printedLabelsIds ) )
             {
+                for( const orderItem of d_order.data.items )
+                {
+                    fetch( "http://localhost:9955/print" , {
+                        method : "POST",
+                        body : JSON.stringify({
+                            orderNumber: d_order.id,
+                            numberOfItemsInOrder: d_order.data.items.length,
+                            productName: orderItem.title,
+                            toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
+                        })
+                } )
+                }
+
                 
             }
         }
-        console.log( orderList );
     }
 
     useEffect( () => switchOrders('все' , null , 1) , [] );

@@ -94,7 +94,7 @@ export const OrderList = types.model("OrderList" , {
         return self.list.filter( item => item.data.status === "cancelled" )
     },
     getDelivered : () => {
-        return self.list.filter( item => item.data.status === "delivered" )
+        return self.list.filter( item => item.data.status === "delivered" || item.data.status === "delivered_finish"  )
     },
     getInDelivery : () => {
         return self.list.filter( item => item.data.status === "pickuped" )

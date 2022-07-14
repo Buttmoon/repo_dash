@@ -175,11 +175,87 @@ const Catalogs = types.model({
         }
         return a;
     },
+
+    //get another one comp
+    SetGetProductsPropety(
+                    id:number|string,
+                    prod_id:string|number,
+                    array:any,
+                    container:'toppings'|'milk'|'cream'|'temperature'|'tags'|'get'
+    ){
+        let cat;
+        let prod;
+        let a = new Array();
+        if(isAlive(self)){
+            self.Catalogs.map((c,catalogs)=>{
+                if(c.id == id){
+                    cat = catalogs;
+                    c.Products.map((p,products)=>{
+                        if(p.id == prod_id){
+                            prod = products
+                        }
+                    })
+                }
+            })
+            if(array != 'toppings' && array != 'milk' && array != 'cream'&& array != 'temperature' && array != 'tags')  
+         {   
+            if(container == 'toppings'){
+                let b = self.Catalogs[cat].Products[prod].additionalTopping
+                b.push(array)
+                self.Catalogs[cat].Products[prod].additionalTopping = b
+                a = self.Catalogs[cat].Products[prod].additionalTopping
+
+            }else if(container == 'milk'){
+                let b = self.Catalogs[cat].Products[prod].milk
+                b.push(array)
+                self.Catalogs[cat].Products[prod].milk = b
+                a = self.Catalogs[cat].Products[prod].milk
+
+                // self.Catalogs[cat].Products[prod].milk.push(array);
+
+            }else if(container == 'cream'){
+                let b = self.Catalogs[cat].Products[prod].cream
+                b.push(array)
+                self.Catalogs[cat].Products[prod].cream = b
+                a = self.Catalogs[cat].Products[prod].cream
+                // self.Catalogs[cat].Products[prod].cream.push(array);
+
+            }else if(container == 'temperature'){
+                let b = self.Catalogs[cat].Products[prod].temperature
+                b.push(array)
+                self.Catalogs[cat].Products[prod].temperature = b
+                a = self.Catalogs[cat].Products[prod].temperature
+                // self.Catalogs[cat].Products[prod].temperature.push(array);
+
+            }else if(container == 'tags'){
+                let b = self.Catalogs[cat].Products[prod].tags
+                b.push(array)
+                self.Catalogs[cat].Products[prod].tags = b
+                a = self.Catalogs[cat].Products[prod].tags
+                // self.Catalogs[cat].Products[prod].tags.push(array);
+            }
+        }
+
+        else if(container == 'get'){
+            if(array == 'toppings'){
+                console.log('toppings',self.Catalogs[cat].Products[prod].additionalTopping)
+               a = self.Catalogs[cat].Products[prod].additionalTopping
+            }else if(array == 'milk'){
+                a = self.Catalogs[cat].Products[prod].milk
+            }else if(array == 'cream'){
+                a = self.Catalogs[cat].Products[prod].cream
+            }else if(array == 'temperature'){
+                a = self.Catalogs[cat].Products[prod].temperature
+            }else if(array == 'tags'){
+                a = self.Catalogs[cat].Products[prod].tags
+            }
+            // array != 'cream'&& array != 'temperature'&& array != 'tags'
+        }
+        return a;
+        }
+        
+    },
     SetProductStatus(id:number,prod_id:number,store_id:number,status:boolean){
-        console.log('setting status',status)
-        // 
-
-
         let cat;
         let prod;
         let str;

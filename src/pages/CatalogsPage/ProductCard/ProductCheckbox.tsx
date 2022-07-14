@@ -20,7 +20,6 @@ export const ProductsCheckbox = ({check,name,id, prod_id,store_id}: any) =>{
 
     const store = usePersistentStore()
     const [checking,setChecking] = useState<boolean>(store.catalogsStore.GetStatus(id,prod_id,store_id))
-    console.log(store_id,' : ', prod_id, ' : ' ,checking, ' : ' , check)
     return(
         <div className='product-box-wrapper'>
             <span style={{
@@ -34,9 +33,7 @@ export const ProductsCheckbox = ({check,name,id, prod_id,store_id}: any) =>{
                 checked 
                 onChange={(e) =>{
                    a = store.catalogsStore.SetProductStatus(id,prod_id,store_id,store.catalogsStore.GetStatus(id,prod_id,store_id))
-                    console.log('a',a)
                     setChecking(store.catalogsStore.GetStatus(id,prod_id,store_id))
-                    
                     SendUpdateStatus(a.prod_id,a.store,a.status)
                     }
                 }/> 
@@ -46,9 +43,7 @@ export const ProductsCheckbox = ({check,name,id, prod_id,store_id}: any) =>{
                 className='stop-list'
                 onChange={(e)=>{
                     a = store.catalogsStore.SetProductStatus(id,prod_id,store_id,store.catalogsStore.GetStatus(id,prod_id,store_id))
-                    
-                    console.log('cheking ',a)
-
+                    SendUpdateStatus(a.prod_id,a.store,a.status)
                     setChecking(store.catalogsStore.GetStatus(id,prod_id,store_id))
                 }}
                 />

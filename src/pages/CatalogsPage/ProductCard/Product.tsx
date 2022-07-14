@@ -7,6 +7,7 @@ import './DragProductCard.css';
 import { SocketAddress } from 'net';
 import { Checkbox } from '@mui/material';
 import { ProductsCheckbox } from './ProductCheckbox';
+import { PlusIcon } from 'components/Icons/PlusIcon';
 
 
 const customStyles = {
@@ -62,18 +63,20 @@ const customStyles = {
 export const ProductWrapper = ({product,catalog_id}:any) => {
     const store = usePersistentStore();
     const saveBtnHandler = () => {
-        let it = store.catalogsStore.GetCurrProduct(catalog_id,product?.id)
-        it.status.map((s)=>{
-            console.log(s.status, ' : ', s.store.location)
-        })
-        console.log('save',product.name,' == ', it)
+    
     }
 
 
     const [name, setName] = useState<string>(product.name);
+    const [productImage , setProductImage ] = useState<string>(product.img);
+    const [tags,setTags] = useState<any>()
+    const [cream,setCream] = useState<any>()
+    const [temperature,setTemperature] =useState<any>(product.temperature)
+    const [toppings,setToppings] = useState<any>(store.catalogsStore.SetGetProductsPropety(catalog_id,product.id,'toppings','get'))
+    // const [url,setUrl]= useState<string>(product.img)
     const [localTags, setLocalTags] = useState<number[]>();
     const [activePriceModal, setActivePriceModal] = useState<boolean>(false);
-    const [ productImage , setProductImage ] = useState<string>(product.img);
+    
     const [priceItems, setPriceItems] = useState<any>();
     const randomId = () => Math.floor( Math.random() * 1000 )
     const [listCatalogs,setListCatalogs] = useState( store.catalogsStore.GetCatalogsIdName)
@@ -87,7 +90,19 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
         { value: false, label: 'Неактивный' },
       ]
     const [status, setStatus] = useState<any>();
-    
+    useEffect(()=>{
+        let a = '';
+        let c = '';
+        product.cream.map((e)=>{
+            c += e.name+', ';
+        })
+        product.tags.map((e)=>{
+            a+=e+', ';
+        })
+        setCream(c)
+        setTags(a)
+    },[])
+    console.log('product,product', toppings)
     return(
         <div className="drag-product-card--container" >
       <div className="drag-product-card--main-info">
@@ -158,6 +173,135 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
               </div>
               <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
+            <div className="management-row">
+              <div className="name"> Изображение </div>
+              <div className="input-field">
+                <input
+                  type="text"
+                  value={productImage}
+                  onChange={(event) => setProductImage(event.target.value)}
+                //   ref= {nameRef}
+                //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
+                    
+                //   onDoubleClick = { () =>nameRef.current.select()} 
+                />
+              </div>
+              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
+            </div>
+            <div className="management-row">
+              <div className="name"> Теги </div>
+              <div className="input-field">
+                <input
+                  type="text"
+                  value={tags}
+                  onChange={(event) => 
+                    setTags(event.target.value)
+                    //split(',)
+                }
+                //   ref= {nameRef}
+                //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
+                    
+                //   onDoubleClick = { () =>nameRef.current.select()} 
+                />
+              </div>
+              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
+            </div>
+            <div className="management-row">
+              <div className="name"> Обзятельный крем </div>
+              <div className="input-field">
+                <input
+                  type="text"
+                  value={cream}
+                  onChange={(event) => 
+                    setCream(event.target.value)
+                    //split(',)
+                }
+                //   ref= {nameRef}
+                //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
+                    
+                //   onDoubleClick = { () =>nameRef.current.select()} 
+                />
+              </div>
+              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
+            </div>
+            <div className="management-row">
+              <div className="name"> Выбор Температуры </div>
+              <div className="input-field">
+               {
+                 ( Array.isArray(temperature) && temperature.length > 1) ?
+                   <input
+                   type="checkbox"
+                   checked
+                   onChange={(e)=>{
+                       e.target.checked ? setTemperature([{name:'Тёплый'},{name:'Холодный'}]) : setTemperature([])
+                   }}
+                 />
+                 :
+                 <input
+                 type="checkbox"
+                 
+                 onChange={(e)=>{
+                     e.target.checked ? setTemperature([{name:'Тёплый'},{name:'Холодный'}]) : setTemperature([])
+                 }}
+               />
+               }
+              </div>
+              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
+            </div>
+            
+            <div className="management-row">
+              <div className="name"> Топинги </div>
+              <div className="input-field">
+                  {
+                      Array.isArray(store.catalogsStore.SetGetProductsPropety(catalog_id,product.id,'toppings','get')) && store.catalogsStore.SetGetProductsPropety(catalog_id,product.id,'toppings','get').map((e,i)=>(
+                          <div
+                          style={{
+                              display:'flex',
+                              alignItems:'center'
+                          }}
+                          >
+                            <input
+                            type="text"
+                            style={{
+                                width:'40%',
+                            }}
+                            defaultValue={e.toppingName}
+                            placeholder='Наименование'
+
+                            />
+                            <input
+                            type="text"
+                            style={{
+                                width:'40%',
+                            }}
+                            defaultValue={e.price}
+                            placeholder='Цена'
+                            />
+                            {
+                                toppings.length-1 == i ? 
+                                <div
+                               
+                                    onClick={()=>{
+                                        let res ={
+                                            id:Math.round(Math.random()*(999999-1)),
+                                            toppingName:'0',
+                                            price:'0'
+                                        };
+                                        store.catalogsStore.SetGetProductsPropety(catalog_id,product.id,res,'toppings')
+                                        console.log(store.catalogsStore.SetGetProductsPropety(catalog_id,product.id,'toppings','get'))
+
+                                    }}
+                                >
+                                    <PlusIcon/>
+                                </div> : <></>
+                            }
+                          </div>
+                      ))
+                  }
+                
+              </div>
+              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
+            </div>
 
             {/* <div className="management-row">
               <div className="name"> Группа </div>
@@ -190,7 +334,8 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                  options={statusList }
                  defaultValue={statusList.filter( stat => stat.value === status)}
                  onChange={(status) => setStatus(status.value)}
-                /> */}
+                /> */
+                }
               </div>
             </div>
           </div>

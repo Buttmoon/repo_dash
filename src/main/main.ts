@@ -18,6 +18,9 @@ import MenuBuilder from './menu';
 import { resolveHtmlPath } from './util';
 import { minWidth } from '@mui/system';
 import { machine, machineSync } from 'node-unique-machine-id';
+
+import {printLabel , createLabel} from './printerApi'
+
 export default class AppUpdater {
   constructor() {
     log.transports.file.level = 'info';
@@ -85,6 +88,11 @@ const installExtensions = async () => {
     )
     .catch(console.log);
 };
+
+const print = (  ) => {
+
+}
+
 
 const createWindow = async () => {
   if (isDevelopment) {

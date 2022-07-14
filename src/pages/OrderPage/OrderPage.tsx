@@ -12,7 +12,7 @@ import { Chevron } from "components/Icons/Chevron";
 import { observer } from "mobx-react-lite";
 import { OrderCardModal } from "./OrderCardModal/OrderCardModal";
 import { usePersistentStore } from "store";
-import { IOrder } from "store/order-related-stores/orders";
+import { IOrder, IOrderDataItem } from "store/order-related-stores/orders";
 import { OrderService } from "services/catalogs.service";
 
 type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' 
@@ -83,18 +83,18 @@ const OrderPage : FC = (  ) => {
         
 
 
-        // switch(orderType)
-        // {
-        //     case 'все' : filteredArray = store.orderStore.items ; break
-        //     case 'отменено' : filteredArray =  store.orderStore.cancelled ; break;
-        //     case 'доставлено' : filteredArray =  store.orderStore.delivered  ; break;
-        //     case 'в доставке' : filteredArray =  store.orderStore.inDelvery  ; break;
-        // }
+        switch(orderType)
+        {
+            case 'все' : filteredArray = store.orderStore.list ; break
+            case 'отменено' : filteredArray =  store.orderStore.getCancelled() ; break;
+            case 'доставлено' : filteredArray =  store.orderStore.getDelivered()  ; break;
+            case 'в доставке' : filteredArray =  store.orderStore.getInDelivery()  ; break;
+        }
 
-        // if( searchQuery )
-        // {
-        //     filteredArray = filteredArray.filter( order => order.id === +searchQuery || order.userId === +searchQuery )
-        // }
+        if( searchQuery )
+        {
+            filteredArray = filteredArray.filter( order => order.id === +searchQuery || order.user.id === +searchQuery )
+        }
 
         setShowedOrders( filteredArray.slice( ( pageNum - 1 )*count , pageNum * count ) )
         
@@ -121,22 +121,35 @@ const OrderPage : FC = (  ) => {
         const orderList : any = await orderService.list()
         const newOrderList = [];
 
+
         for( const order of orderList )
         {
+
+            const items = order.data.items.map( ( it : IOrderDataItem )  => ({
+                        extra_id: it.extra_id,
+                        pickup_point: it.pickup_point,
+                        droppof_point: it.droppof_point,
+                        title: it.title.split("+")[0].trim(),
+                        toppings : it.title.split("+").slice(1),
+                        cost_value: it.cost_value,
+                        cost_currency: it.cost_currency,
+                        quantity: it.quantity
+            }) )
+
             order.data = JSON.parse( order.data );
             newOrderList.push({
                 id :  order.id ,
-                claim_id : order.claim_id,
+                claim_id : order.claimid,
                 data :  {
                     id : order.data.id,
                     corp_client_id : order.data.corp_client_id,
-                    items : order.data.items,
+                    items : items,
                     current_point_id : order.data.current_point_id,
                     status : order.data.status,
                     error_messages : order.data.error_messages,
-                    created_at : order.data.created_ts,
+                    created_at : new Date(order.data.created_ts),
                 },
-                totalPrice : order.data.items.reduce( ( acc , it ) => it.cost_value + acc , 0 ),
+                totalPrice : order.data.items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ),
                 comment : "",
                 type : "",
                 user : {
@@ -147,14 +160,38 @@ const OrderPage : FC = (  ) => {
                 pickup_code : order.data.route_points[0].pickup_code,
             })
         }
+        const diffList : IOrder[] = store.orderStore.setList(newOrderList);
+        const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
+        setShowedOrders( store.orderStore.list )
+        for( const d_order of diffList )
+        {
+            if( !( d_order.id in printedLabelsIds ) )
+            {
+                for( const orderItem of d_order.data.items )
+                {
+                    try{
+                        await fetch( "http://127.0.0.1:9955/print" , {
+                            method : "POST",
+                            body : JSON.stringify({
+                                orderNumber: d_order.id,
+                                numberOfItemsInOrder: d_order.data.items.length,
+                                productName: orderItem.title,
+                                toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
+                            })
+                        } )
+                    }catch(ex){}
+                    
+                }
 
-
+                
+            }
+        }
     }
 
     useEffect( () => switchOrders('все' , null , 1) , [] );
     useEffect( () => {
-        getOrderList()
-
+        const intervalId =  setInterval( getOrderList , 60 * 1000 )
+        return () => clearInterval( intervalId );
     } , [] )
 
 
@@ -172,7 +209,7 @@ const OrderPage : FC = (  ) => {
                     <SearchBar value = { searchValue } onChange = {  (value) => { setSearchValue(value) ; switchOrders( showedOrderType , value , 1 ) }  } placeholder = "ID заказа , ID клиента" />
                 </div>
                 <div className="header--export-btn">
-                    <ExportButton csvData = { [] } />
+                    {/* <ExportButton csvData = { [] } /> */}
                 </div>
             </div>
 
@@ -214,11 +251,11 @@ const OrderPage : FC = (  ) => {
                 
 
                 
-                {/* <div className="order-page--pagination">
+                <div className="order-page--pagination">
                     <OrderPagePagination 
-                                        count = { Math.ceil(store.orderStore.items.length / count)  } 
+                                        count = { Math.ceil(store.orderStore.list.length / count)  } 
                                         onPageChanged = { (pageNum) => { setPage(pageNum) ; switchOrders(showedOrderType , searchValue , pageNum ) } } />
-                </div> */}
+                </div>
 
 
             </div>

@@ -12,11 +12,12 @@ const OrderErrorMessage = types.model("OrderErrorMessage" , {
     message : types.string
 })
 
-const OrderDataItems = types.model("OrderDataItem" , {
+export const OrderDataItems = types.model("OrderDataItem" , {
     extra_id: types.string,
     pickup_point: types.number,
     droppof_point: types.number,
     title: types.string,
+    toppings : types.array(types.string),
     cost_value: types.string,
     cost_currency: types.string,
     quantity: types.number
@@ -43,16 +44,64 @@ export const Order = types.model("Order" , {
     pickup_code : types.string
 })
 
+type OrderStatusType = "performer_lookup" | "performer_found" | "pickuped" | "delivered" | "delivered_finish" | "cancelled"
+
 export const OrderList = types.model("OrderList" , {
     list : types.optional( types.array( Order ) , [] )
 })
 .actions( self => ({
-    setList : ( orderList : IOrder[] ) => {
-        const castedOrderList :IOrder[] = [];
+    setList : ( orderList : IOrder[] ) =>  {
+        const diffList = []
+        if( orderList.length > self.list.length )
+            {
+                for( let i = 0; i < orderList.length ; i++ )
+                {
+                    const isFound = self.list.find( o => o.id === orderList[i].id )
+                    if( !isFound )
+                    {
+                        diffList.push( orderList[i] )
+                    } 
+                }
+            }
+        if ( self.list.length === orderList.length )
+        {
+            for( let i = 0; i < orderList.length ; i++ )
+                {
+                    const isFound = self.list.find( o => o.id === orderList[i].id )
+                    if( !isFound )
+                    {
+                        diffList.push( orderList[i] )
+                    } 
+                }
+        }
+
+        self.list = cast([...self.list , ...diffList]);
+        localStorage.setItem("printedLabelsIds" , JSON.stringify( [ ...self.list , ...diffList ].map( i => i.id ) ))
+        return diffList
         
+    },
+
+    changeOrderStatus : ( orderId : number , status : OrderStatusType ) => {
+        const orderIndex = self.list.findIndex( o => o.id === orderId );
+        const order = self.list[orderIndex];
+
+        order.data.status = status
+        self.list[orderIndex] = order;
+    }
+}) )
+.views( self => ({
+    getCancelled : () => {
+        return self.list.filter( item => item.data.status === "cancelled" )
+    },
+    getDelivered : () => {
+        return self.list.filter( item => item.data.status === "delivered" || item.data.status === "delivered_finish"  )
+    },
+    getInDelivery : () => {
+        return self.list.filter( item => item.data.status === "pickuped" )
     }
 }) )
 
 export type IOrderList = Instance<typeof OrderList>
 export type IOrder = Instance<typeof Order>
 export type IOrderData = Instance<typeof OrderData>
+export type IOrderDataItem = Instance<typeof OrderDataItems>

@@ -61,7 +61,13 @@ const customStyles = {
 
 export const ProductWrapper = ({product,catalog_id}:any) => {
     const store = usePersistentStore();
-    const saveBtnHandler = () => {}
+    const saveBtnHandler = () => {
+        let it = store.catalogsStore.GetCurrProduct(catalog_id,product?.id)
+        it.status.map((s)=>{
+            console.log(s.status, ' : ', s.store.location)
+        })
+        console.log('save',product.name,' == ', it)
+    }
 
 
     const [name, setName] = useState<string>(product.name);
@@ -81,8 +87,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
         { value: false, label: 'Неактивный' },
       ]
     const [status, setStatus] = useState<any>();
-
-    let checked_s = 'checked';
+    
     return(
         <div className="drag-product-card--container" >
       <div className="drag-product-card--main-info">
@@ -172,7 +177,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
             }}>
               <div className="name"> Статус </div>
               {
-                  Array.isArray(product.status) && product.status.map((e)=>(
+                  Array.isArray(product.status) && store.catalogsStore.GetCurrProduct(catalog_id,product?.id).status.map((e)=>(
                    
                     <ProductsCheckbox check={e.status} name={e.store.location}  id={product.Catalog.id} prod_id={product.id} store_id={e.id} />
 

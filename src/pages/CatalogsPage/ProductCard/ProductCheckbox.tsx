@@ -1,13 +1,26 @@
 import { usePersistentStore } from 'store';
-import React from 'react';
+import React,{useState} from 'react';
 import './DragProductCard.css';
+import { CatalogService } from 'services/catalogs.service';
 
 export const ProductsCheckbox = ({check,name,id, prod_id,store_id}: any) =>{
+    const { machine, hydrate } = usePersistentStore();
+        const catalogsservice =  new CatalogService(machine.ssid);
+
+        const SendUpdateStatus = (prod_id,store_id,status) =>{
+            let answer;
+            try {
+                answer = catalogsservice.ProductStatusCahnge(prod_id,store_id,status)
+                console.log('answer : '+answer)
+            } catch (error) {
+                console.log(error)
+            }
+        }
+    let a : any;
 
     const store = usePersistentStore()
-
-    console.log('name',name,id, prod_id,check)
-
+    const [checking,setChecking] = useState<boolean>(store.catalogsStore.GetStatus(id,prod_id,store_id))
+    console.log(store_id,' : ', prod_id, ' : ' ,checking, ' : ' , check)
     return(
         <div className='product-box-wrapper'>
             <span style={{
@@ -15,23 +28,28 @@ export const ProductsCheckbox = ({check,name,id, prod_id,store_id}: any) =>{
                 textAlign:'center'
             }}>{name.split('1').join('')}</span>
             {
-            check ?  <input 
+            checking ?  <input 
                 type='checkbox' 
                 className='stop-list' 
                 checked 
-                onClick={(e) =>{
+                onChange={(e) =>{
+                   a = store.catalogsStore.SetProductStatus(id,prod_id,store_id,store.catalogsStore.GetStatus(id,prod_id,store_id))
+                    console.log(a)
+                    setChecking(store.catalogsStore.GetStatus(id,prod_id,store_id))
                     
-                    // store.catalogsStore.SetProductStatus(id,prod_id,check)
-                    store.catalogsStore.SetProductStatus(id,prod_id,store_id,check)
-                    console.log(e)}
+                    SendUpdateStatus(a.prod_id,a.store,a.status)
+                    }
                 }/> 
                 : 
             <input  
                 type='checkbox' 
                 className='stop-list'
-                onClick={(e)=>{
-                    store.catalogsStore.SetProductStatus(id,prod_id,store_id,check)
-                    console.log(e)
+                onChange={(e)=>{
+                    a = store.catalogsStore.SetProductStatus(id,prod_id,store_id,store.catalogsStore.GetStatus(id,prod_id,store_id))
+                    
+                    console.log('cheking ',a)
+
+                    setChecking(store.catalogsStore.GetStatus(id,prod_id,store_id))
                 }}
                 />
            

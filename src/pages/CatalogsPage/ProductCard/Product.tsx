@@ -1,4 +1,4 @@
-import React,{useRef,useState} from 'react';
+import React,{useEffect, useRef,useState} from 'react';
 import Select from 'react-select';
 import styled from "@emotion/styled";
 import { observer } from "mobx-react-lite";
@@ -82,10 +82,12 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
         { value: true, label: 'Активный' },
         { value: false, label: 'Неактивный' },
       ]
-    const [status, setStatus] = useState<boolean>(product.status.status);
+    const [status, setStatus] = useState<boolean>();
 
     console.log(product.name,':',product.status)
-    
+    useEffect(()=>{
+     setStatus(product.status.status);
+    })
     let checked_s = 'checked';
     return(
         <div className="drag-product-card--container" >
@@ -178,7 +180,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
               {
                   Array.isArray(product.status) && product.status.map((e)=>(
                    
-                    <ProductsCheckbox check={e.status} name={e.store.location}/>
+                    <ProductsCheckbox check={e.status} name={e.store.location} />
 
                   )
                   )
@@ -300,5 +302,4 @@ const CreateIcon = styled.div``;
 const Image4 = styled.img``;
 const Footer = styled.div``;
 const Annotation = styled.div``;
-
 

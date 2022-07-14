@@ -6,6 +6,7 @@ export class CatalogService {
     socket:BaseService = new BaseService("login");
     private:BaseService;
     ssid: string;
+
     constructor(ssid:string){
     this.ssid = ssid;
     this.private = new BaseService("private", this.ssid);
@@ -16,6 +17,13 @@ export class CatalogService {
                 this.private.emit("catalogs.list", {}).then((res)=>{
                         resolve(res)
                  })
+        })
+    }
+    public  update( product_id: number, store_id: number, payload: any){
+        return new Promise((resolve,reject)=>{
+            this.private.emit("catalogs.update", { product_id, store_id, payload }).then((res)=>{
+                resolve(res)
+            })
         })
     }
 }
@@ -72,6 +80,27 @@ export class CardsService {
         return new Promise((resolve, reject)=>{
                 console.log("ok");
                 this.private.emit("cards.list", {}).then((res)=>{
+                        resolve(res)
+                 }).catch((err) =>{
+                     console.log(err)
+                 })
+        })
+    }
+}
+
+
+export class OrderService {
+    socket:BaseService = new BaseService("login");
+    private:BaseService;
+    ssid: string;
+    constructor(ssid:string){
+    this.ssid = ssid;
+    this.private = new BaseService("private", this.ssid);
+    }
+    public  async list(){
+        return new Promise((resolve, reject)=>{
+                console.log("ok");
+                this.private.emit("claims.list", {}).then((res)=>{
                         resolve(res)
                  }).catch((err) =>{
                      console.log(err)

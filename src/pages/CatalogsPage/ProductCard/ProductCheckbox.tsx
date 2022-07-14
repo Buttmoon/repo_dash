@@ -8,9 +8,21 @@ export const ProductsCheckbox = ({check,name}: any) =>{
             <span style={{
                 fontSize:'10px',
                 textAlign:'center'
-            }}>{name}</span>
+            }}>{name.split('1').join('')}</span>
             {
-            check ?  <input type='checkbox' className='stop-list' checked/> : <input  type='checkbox' className='stop-list'/>
+            check ?  <input 
+                type='checkbox' 
+                className='stop-list' 
+                checked 
+                onChange={(e) =>{console.log(e)}}/> 
+                : 
+            <input  
+                type='checkbox' 
+                className='stop-list'
+                onChange={(e)=>{
+                    console.log(e)
+                }}
+                />
            
             }
         </div>

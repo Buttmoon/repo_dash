@@ -16,7 +16,7 @@ import { CatalogsPage, CatalogPage } from 'pages/CatalogsPage';
 import i18n from "i18next";
 import { useTranslation, initReactI18next } from "react-i18next";
 import { ThemeProvider } from 'theme';
-import { CatalogService, StoresService,BannersService, CardsService } from 'services/catalogs.service';
+import { CatalogService, StoresService,BannersService, CardsService ,OrderService} from 'services/catalogs.service';
 import OrderPage from 'pages/OrderPage/OrderPage';
 // import { TypeBanners } from 'store/banners-related-stores/banners';
 
@@ -49,6 +49,7 @@ export default observer((props) => {
   const storesservice = new StoresService(machine.ssid);
   const bannersservice = new BannersService(machine.ssid);
   const cardsservice = new CardsService(machine.ssid)
+  const orderservice = new OrderService(machine.ssid)
   const stores = usePersistentStore()
 
   const check = () => {
@@ -102,6 +103,11 @@ const loadCards = async ()=>{
      console.log(error)
    }
 }
+const OrderLoads = async () =>{
+  let _order = await orderservice.list();
+  console.log('_order',_order)
+
+}
 
   const checkssid = () => {
     socketIO("private", machine?.ssid).on("tk_save", (res: any) => {
@@ -139,6 +145,7 @@ const loadCards = async ()=>{
         loadStores();
         loadBanners();
         loadCards();
+        OrderLoads();
       } catch (error) {
         console.log('loading error' ,  error)
       }

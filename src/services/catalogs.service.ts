@@ -26,6 +26,18 @@ export class CatalogService {
             })
         })
     }
+    public ProductStatusCahnge(product_id:string|number,store_id:string|number,status:boolean){
+        return new Promise((resolve,reject)=>{
+            this.private.emit("catalogs.productstatus", {
+                product_id:product_id,
+                store_id:store_id,
+                status:status
+            }).then((res)=>{
+                console.log('res',res)
+                resolve(res)
+            })
+        })
+    }
 }
 
 export class StoresService {

@@ -1,5 +1,7 @@
 import { Alert } from '@mui/material';
 import { types, Instance, SnapshotOut, isAlive } from 'mobx-state-tree';
+import { CatalogService } from 'services/catalogs.service';
+import { usePersistentStore } from 'store';
 const Price = types.model({
     id: types.number,
     size: types.string,
@@ -77,13 +79,14 @@ const Catalogs = types.model({
     Catalogs: types.optional(types.array(Catalog), []),
 }).actions((self) => ({
     setCatalogs(payload: any) {
-        console.log(payload)
+        // console.log(payload)
         try {
             self.Catalogs = payload;
         } catch (error) {
              console.log("setCatalogs error:", error);
         }
     },
+    // findOne({ id }: { id: number; }) {
     findOne({ id }: { id: number; }) {
         try {
             let _All = Array().concat(self.Catalogs?.map((e: any) => e.products)).flat();
@@ -123,6 +126,43 @@ const Catalogs = types.model({
             }
         })
     },
+    GetCurrProduct(id:number,prod_id:number){
+        let a: any;
+        if(isAlive(self)){
+            self.Catalogs.map((c,catalogs)=>{
+                if(c.id == id){
+                    c.Products.map((p,products)=>{
+                        if(p.id == prod_id){
+                            a = p
+                        }
+                    })
+                }
+            })
+        }
+        return a;
+    }
+,
+    GetStatus(id:number,prod_id:number,store_id:number){
+        console.log('get_status',id,prod_id)
+        let a : any;
+        if(isAlive(self)){
+            self.Catalogs.map((c,catalogs)=>{
+                if(c.id == id){
+                    c.Products.map((p,products)=>{
+                        if(p.id == prod_id){
+                            p.status.map((s,store)=>{
+                                if(s.id == store_id){
+                                    a = s.status
+                                }
+                            })
+                        }
+                    })
+                }
+            })
+        }
+        return a;
+    }
+,
     ProductsList(id:number){
         let a ;
         // return self.Catalogs.filter( cat => cat.id === id )
@@ -134,8 +174,46 @@ const Catalogs = types.model({
             })
         }
         return a;
-    }
-    ,
+    },
+    SetProductStatus(id:number,prod_id:number,store_id:number,status:boolean){
+        console.log('setting status',status)
+        // 
+
+
+        let cat;
+        let prod;
+        let str;
+        if(isAlive(self)){
+            self.Catalogs.map((c,catalog)=>{
+                if(c.id == id){
+                    cat = catalog;
+                    c.Products.map((p,product)=>{
+                        if(p.id == prod_id){
+                            prod = product;
+                            p.status.map((s,stores)=>{
+                                if(s.id == store_id){
+                                    str = stores;
+                                    console.log(self.Catalogs[catalog].Products[product].status[stores].store.id)
+                                    // console.log(self.Catalogs[catalog].Products[product].name , status)
+                                    console.log(status , ' : ', self.Catalogs[catalog].Products[product].status[stores].status )
+                                    self.Catalogs[catalog].Products[product].status[stores].status = !status
+
+                                }
+                            })
+                        }
+                    })
+                }
+            })
+            return {
+                prod_id:prod_id,
+                store:self.Catalogs[cat].Products[prod].status[str].store.id,
+                status:self.Catalogs[cat].Products[prod].status[str].status
+            }
+            // SendUpdateStatus(prod_id,store_id, self.Catalogs[cat].Products[prod].status[str].status);
+
+
+        }
+    },
     removeProduct(id:number,prod_id: number){
         var curr_prod = new Array();
         let curr_catalog;
@@ -146,7 +224,7 @@ const Catalogs = types.model({
                     e.Products.map((s,b) =>{
                         if(s.id !== prod_id){
                             curr_prod.push(s);
-                            console.log('ok', curr_prod)
+                            // console.log('ok', curr_prod)
                         }
                     })
                 }

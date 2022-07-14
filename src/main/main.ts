@@ -19,7 +19,7 @@ import { resolveHtmlPath } from './util';
 import { minWidth } from '@mui/system';
 import { machine, machineSync } from 'node-unique-machine-id';
 
-import {printLabel , createLabel} from './printerApi'
+// import {printLabel , createLabel} from './printerApi'
 
 export default class AppUpdater {
   constructor() {

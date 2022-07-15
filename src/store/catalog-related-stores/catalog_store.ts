@@ -161,20 +161,81 @@ const Catalogs = types.model({
             })
         }
         return a;
-    }
-,
-    ProductsList(id:number){
-        let a ;
-        // return self.Catalogs.filter( cat => cat.id === id )
-
-        if(isAlive(self)){
-            self.Catalogs.map((e,i)=>{
-                if(e.id == id)
-                    a  = e.Products
-            })
-        }
-        return a;
     },
+    UpdateProduct(id:number,prod_id:number,container:'toppings'|'cream'|'milk'|'tags'|'price'|'oldPrice'|'name'|'temperature'|'img',payload:any){
+        if(isAlive(self))
+            switch (container) {
+                case 'img':
+                    {
+                        self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).img = payload
+
+                    }
+                    break;
+                case 'temperature':
+                    {
+                        self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).temperature = payload
+
+                    }
+                    break;
+                case 'name':
+                    {
+                        self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).name = payload
+                    }
+                    break;
+                case 'toppings':
+                    {
+
+                        if(payload.type == 'name'){
+                            console.log('payload',payload)
+                            console.log( self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).additionalTopping.find(a=>a.id == payload.id).toppingName )
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).additionalTopping.find(a=>a.id == payload.id).toppingName = payload.name
+                        }else if(payload.type == 'price'){
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).additionalTopping.find(a=>a.id == payload.id).price = payload.name
+                        }
+                    }
+                    break;
+                case 'milk':
+                    {
+                        if(payload.type == 'name'){
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).milk.find(a=>a.toppingName == payload.old).toppingName = payload.name
+                        }else if(payload.type == 'price'){
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).milk.find(a=>a.price == payload.old).price = payload.name
+                        }
+                    }
+                case 'cream':
+                    {
+                        self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).cream.find(a=>a.name == payload.old).name = payload.name
+                    }
+                    break;
+                case 'tags':
+                    {
+                        self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).tags[payload.id] = payload.name
+                    }
+                    break;
+                case 'price':
+                    {
+                        if(payload.type == 'size'){
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).size = payload.name
+                        }else if(payload.type == 'price'){
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).price = payload.name
+                        }
+                    }
+                    break;
+                case 'oldPrice':
+                    {
+                        if(payload.type == 'size'){
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).size = payload.name
+                        }else if(payload.type == 'price'){
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).price = payload.name
+                        }
+                    }
+                    break;
+                default:
+                    break;
+            }
+        
+    }
+    ,
     SetEmptyArryaProperty(id:number|string,prod_id:string|number,container:'toppings'|'cream'|'milk'|'tags'|'price'|'oldPrice'){
         if(isAlive(self)){
             switch (container) {
@@ -276,11 +337,63 @@ const Catalogs = types.model({
         }
         self.Catalogs[curr_catalog].Products = curr_prod as any
     },
-    addProduct(id:number,name:string){
+    addProduct(id:number,name:string, shops){
         let new_id = 0;
         let curr_catalog = 0;
         let check = true;
         let prods;
+        // let _All = new Array();
+        let _All = new Array();
+        console.log(shops)
+        Array.isArray(shops) && shops.map((e)=>{
+            console.log('it start');
+            
+            if(_All.length > 0)
+                _All.push({
+                    id:Math.round(Math.random()*(99999-1)),
+                    status:true,
+                    store:{
+                        id: e.id,
+                        image: e.image,
+                        distance: e.distance,
+                        location: e.location,
+                        city: e.city,
+                        street:e.street,
+                        building:e.building,
+                        flat: e.flat,
+                        floor:e.floor,
+                        unit:e.unit,
+                        colse: e.colse,
+                        cordinations: e.cordinations,
+                        open: e.open,
+                        status: e.status,
+                        phone: e.phone
+                    }
+                })
+            else
+                _All[0] ={
+                    id:Math.round(Math.random()*(99999-1)),
+                    status:true,
+                    store:{
+                        id: e.id,
+                        image: e.image,
+                        distance: e.distance,
+                        location: e.location,
+                        city: e.city,
+                        street:e.street,
+                        building:e.building,
+                        flat: e.flat,
+                        floor:e.floor,
+                        unit:e.unit,
+                        colse: e.colse,
+                        cordinations: e.cordinations,
+                        open: e.open,
+                        status: e.status,
+                        phone: e.phone
+                    }
+                } 
+        })
+        console.log('_all',_All)
         if(isAlive(self)){
             self.Catalogs.map((e,i)=>{
                 if(e.id == id){
@@ -298,17 +411,20 @@ const Catalogs = types.model({
                 try {
                     let a ={
                         id: new_id,
-                        // Catalog:types.optional(types.array(ProdCatalog), []),
-                        // Prices: types.optional(types.array(Price), []),
-                        // OldPrices: types.maybeNull(types.array(Price)),
-                        // tags: types.optional(types.array(types.string), []),
+                        Catalog:{
+                            id:Number(id),
+                            name: self.Catalogs.find(e => e.id).name
+                        },
+                        Prices:[],
+                        OldPrices: [],
+                        tags:  [],
                         img: "https://res.cloudinary.com/dxjubrqnd/image/upload/q_auto:eco/v1655716687/pimstea/catalog_200622/Tropical_vibes_2_isswbe.jpg",
                         name: name,
-                        // status:false,
-                        // additionalTopping: types.optional(types.array(Topings),[]),
-                        // cream: types.optional(types.array(ImportantDops), []),
-                        // milk:types.optional(types.array(Milk),[]),
-                        // temperature: types.optional(types.array(ImportantDops), []),
+                        status:_All,
+                        additionalTopping: [],
+                        cream: [],
+                        milk:[],
+                        temperature:  [],
                     }
 
                     self.Catalogs[curr_catalog].Products.push(a)
@@ -408,7 +524,22 @@ const Catalogs = types.model({
                 return error;
             }
         },
-
+        GetCurrProduct(id:number,prod_id:number){
+            try{
+                let _All = self.Catalogs.find(e=>e.id == id).Products.find(p => p.id == prod_id);
+                return _All;
+            }catch(error){
+                return {}
+            }
+        },
+        ProductsList(id:number){
+            try{
+                let _All = Array().concat(self.Catalogs.find(e=>e.id == id).Products);
+                return _All;
+            }catch(error){
+                return []
+            }
+        },
         Catalogslist() {
             return self.Catalogs || [];
         },

@@ -22,31 +22,13 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
         name:"Pims",
         products:[] as any
     })
-    const {catalogsStore} = usePersistentStore()
+    
+    const {catalogsStore,ShopsStore} = usePersistentStore()
 
     const [addTitle,setAddTitle] = useState(''); 
 
-    const [addTopings, setAddTopings] = useState([{
-        id:0,
-        toppingName: '',
-        price: ''
-    }])
 
-    const [addCream, setAddCream] = useState([{
-        name:''
-    }]);
 
-    const [addMilk, setAddMilk]=useState([{
-        toppingName: '',
-        price: ''
-    }]);
-
-    const [addTemperature,setAddTemperature] = useState([{
-        name:''
-    }]);
-    catalogsStore.ProductsList(id).map((e,i)=>{
-        console.log(i,' : ', e.name)
-    })
     useEffect(()=>{
         Array.isArray(catalogsStore.ProductsList(id)) && setShowProduct(true)
 
@@ -75,126 +57,10 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                             }}
                             />
                         </AddContainer>
+                        
                         <AddContainer>
-                            <InputCardTitle 
-                            placeholder="Актуальная Цена"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                             <InputCardTitle 
-                            placeholder="Старая Цена"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                        </AddContainer>
-                        <AddContainer>
-                            <InputCardTitle 
-                            placeholder="Теги"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                        </AddContainer>
-                        <AddContainer>
-                            <InputCardTitle 
-                            placeholder="Температура"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            onClick = {
-                                ()=>{
-                                    let a = addTemperature;
-                                    a.push({
-                                        name:'1'
-                                    })
-                                    setAddTemperature(a);
-                                }
-                            }
-                            />
-                            <InputCardTitle 
-                            placeholder="Температура"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                        </AddContainer>
-                        <AddContainer>
-                            <InputCardTitle 
-                            placeholder="Обязательное молоко"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                            <InputCardTitle 
-                            placeholder="Обязательное молоко"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                        </AddContainer>
-                        <AddContainer>
-                            <InputCardTitle 
-                            placeholder="Обязательный крем"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                            <InputCardTitle 
-                            placeholder="Обязательный крем"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                        </AddContainer>
-                        <AddContainer>
-                            <InputCardTitle 
-                            placeholder="Топинги"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                            <InputCardTitle 
-                            placeholder="Топинги"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
-                        </AddContainer>
-                        <AddContainer>
-                        <InputCardTitle 
-                            placeholder="Статус"
-                            type={'text'} 
-                            onChange={(e)=>{
-                                //  setAddTitle(e.target.value)
-                                
-                            }}
-                            />
                             <AddButton onClick={()=>{
-                              let a = catalogsStore.addProduct(id,addTitle)
+                              let a = catalogsStore.addProduct(id,addTitle,ShopsStore.ListShops())
                                         // setModalError({
                                         //     error: a.error,
                                         //     msg:a.msg
@@ -207,8 +73,7 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                     </AddCardProduct>
                     {
                         showProduct ? 
-// Array.isArray(catalogsStore.ProductsList(id)) && 
-                            catalogsStore.ProductsList(id)?.map(p => (
+                            catalogsStore.ProductsList(id).map(p => (
                                 <DragProductCardRowContainer>
                                     <ProductWrapper product={p} catalog_id={id} />
                                 </DragProductCardRowContainer>
@@ -228,7 +93,7 @@ const DragProductCardRowContainer = styled.div`
     padding: 30px;
     width:auto;
     justify-content: space-between;
-    margin-top:30px;s
+    margin-top:30px;
 `;
 const SelectCardTitle= styled.select`
     width:45%;
@@ -247,12 +112,12 @@ const InputCardTitle= styled.input`
 const AddContainer = styled.div`
     max-height:40px;
     display: flex;
-    justify-content:space-between;
+    justify-content:center;
     align-items:center;
     width: 100%;
 `;
 const AddButton = styled.button`
-    postion:relative;
+    position:relative;
     right: 2%;
     width: 45%;
     height: 30px;
@@ -273,8 +138,8 @@ const Scroller = styled.div`
     overflow: scroll;
 `;
 const AddCardProduct = styled.div`
-    width: 414px;
-    height: 362px;
+    width: 214px;
+    height: 162px;
     padding: 12px;
     border-radius: 27px;
     background-color: #0C0C0C99;

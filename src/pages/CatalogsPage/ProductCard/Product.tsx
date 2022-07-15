@@ -8,6 +8,7 @@ import { SocketAddress } from 'net';
 import { Checkbox } from '@mui/material';
 import { ProductsCheckbox } from './ProductCheckbox';
 import { PlusIcon } from 'components/Icons/PlusIcon';
+import { CatalogService } from 'services/catalogs.service';
 
 
 const customStyles = {
@@ -62,9 +63,7 @@ const customStyles = {
 
 export const ProductWrapper = ({product,catalog_id}:any) => {
     const store = usePersistentStore();
-    const saveBtnHandler = () => {
-    
-    }
+
 
 
     const [name, setName] = useState<string>(product.name);
@@ -84,6 +83,33 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
     const randomId = () => Math.floor( Math.random() * 1000 )
     const [listCatalogs,setListCatalogs] = useState( store.catalogsStore.GetCatalogsIdName)
 
+    const { machine, hydrate } = usePersistentStore();
+    const catalogservise = new CatalogService(machine.ssid)
+
+    const saveBtnHandler = () => {
+        let _product = store.catalogsStore.GetCurrProduct(catalog_id,product.id)
+        console.log(_product)
+        let _answer;
+        _answer = catalogservise.update(
+            
+                _product.id,
+                {
+                name: _product.name,
+                // cream: jsonstring;  // default:"[]"
+                // milk: jsonstring; // default:"[]"
+                // temperature: jsonstring;  // default:"[{\"name\":\"Тёплый\"},{\"name\":\"Холодный\"}]"
+                // img: string;
+                // Prices: Price[];
+                // OldPrices: Price[];
+                // tags: Tag[];
+                // additionalTopping: Topping[]; 
+                }
+        )
+        console.log('')
+        console.log('')
+        console.log('')
+        console.log('answer : '+_answer)
+    }
     function onDelete(catalog_id,prod_id){
         store.catalogsStore.removeProduct(catalog_id,prod_id)
     }
@@ -156,14 +182,16 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                 <input
                   type="text"
                   value={name}
-                  onChange={(event) => setName(event.target.value)}
+                  onChange={(event) => {
+                      setName(event.target.value)
+                      store.catalogsStore.UpdateProduct(catalog_id,product.id,'name',event.target.value)
+                    }}
                 //   ref= {nameRef}
                 //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
                     
                 //   onDoubleClick = { () =>nameRef.current.select()} 
                 />
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
             <div className="management-row">
               <div className="name"> Изображение </div>
@@ -171,14 +199,16 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                 <input
                   type="text"
                   value={productImage}
-                  onChange={(event) => setProductImage(event.target.value)}
+                  onChange={(event) => {
+                      setProductImage(event.target.value)
+                      store.catalogsStore.UpdateProduct(catalog_id,product.id,'img',event.target.value)
+                    }}
                 //   ref= {nameRef}
                 //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
                     
                 //   onDoubleClick = { () =>nameRef.current.select()} 
                 />
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
             <div className="management-row">
               <div className="name"> Выбор Температуры </div>
@@ -188,21 +218,25 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                    <input
                    type="checkbox"
                    checked
+                   style={{ height: '25px'}}
                    onChange={(e)=>{
                        e.target.checked ? setTemperature([{name:'Тёплый'},{name:'Холодный'}]) : setTemperature([])
+                      store.catalogsStore.UpdateProduct(catalog_id,product.id,'temperature', e.target.checked ? [{name:'Тёплый'},{name:'Холодный'}] : [])
+                       
                    }}
                  />
                  :
                  <input
                  type="checkbox"
-                 
+                 style={{ height: '25px'}}
                  onChange={(e)=>{
                      e.target.checked ? setTemperature([{name:'Тёплый'},{name:'Холодный'}]) : setTemperature([])
+                     store.catalogsStore.UpdateProduct(catalog_id,product.id,'temperature', e.target.checked ? [{name:'Тёплый'},{name:'Холодный'}] : [])
+
                  }}
                />
                }
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
             
             <div className="management-row">
@@ -224,7 +258,14 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.toppingName}
                             placeholder='Наименование'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'toppings',{
+                                    id:e.id,
+                                    name:s.target.value,
+                                    type:'name'
+                                })
 
+                            }}
                             />
                             <input
                             type="text"
@@ -233,17 +274,19 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.price}
                             placeholder='Цена'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'toppings',{
+                                    id:e.id,
+                                    name:s.target.value,
+                                    type:'price'
+                                })
+
+                            }}
                             />
                             {
                                 toppings.length-1 == i ? 
                                 <div
-                               
                                     onClick={()=>{
-                                        let res ={
-                                            id:Math.round(Math.random()*(999999-1)),
-                                            toppingName:'0',
-                                            price:'0'
-                                        };
                                         store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'toppings')
                                         setToppings(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'toppings'))
                                     }}
@@ -259,7 +302,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                               alignItems:'center'
                           }}
                           >
-                            <input
+                            {/* <input
                             type="text"
                             style={{
                                 width:'40%',
@@ -275,11 +318,10 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             // defaultValue={e.price}
                             placeholder='Цена'
-                            />
+                            /> */}
                                 <div
                                
                                     onClick={()=>{
-                                       
                                         store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'toppings')
                                         setMilk(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'toppings'))
                                     }}
@@ -292,7 +334,6 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   }
                 
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
             <div className="management-row">
               <div className="name"> Обязательное молоко </div>
@@ -313,7 +354,14 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.toppingName}
                             placeholder='Наименование'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'milk',{
+                                    old:e.toppingName,
+                                    name:s.target.value,
+                                    type:'name'
+                                })
 
+                            }}
                             />
                             <input
                             type="text"
@@ -322,6 +370,14 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.price}
                             placeholder='Цена'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'milk',{
+                                    old:e.price,
+                                    name:s.target.value,
+                                    type:'price'
+                                })
+
+                            }}
                             />
                             {
                                 milk.length-1 == i ? 
@@ -344,7 +400,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                               alignItems:'center'
                           }}
                           >
-                            <input
+                            {/* <input
                             type="text"
                             style={{
                                 width:'40%',
@@ -360,7 +416,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             // defaultValue={e.price}
                             placeholder='Цена'
-                            />
+                            /> */}
                                 <div
                                
                                     onClick={()=>{
@@ -377,7 +433,6 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   }
                 
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
             <div className="management-row">
               <div className="name"> Обязательный крем </div>
@@ -398,7 +453,12 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.name}
                             placeholder='Наименование'
-
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'cream',{
+                                    old:e.name,
+                                    name:s.target.value,
+                                })
+                            }}
                             />
                             {
                                 cream.length-1 == i ? 
@@ -421,7 +481,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                               alignItems:'center'
                           }}
                           >
-                            <input
+                            {/* <input
                             type="text"
                             style={{
                                 width:'40%',
@@ -429,7 +489,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             // defaultValue={e.toppingName}
                             placeholder='Наименование'
 
-                            />
+                            /> */}
                                 <div
                                
                                     onClick={()=>{
@@ -446,7 +506,6 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   }
                 
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
             <div className="management-row">
               <div className="name"> Актуальная Цена </div>
@@ -467,7 +526,14 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.price}
                             placeholder='Цена'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'price',{
+                                    id:e.id,
+                                    name:s.target.value,
+                                    type:'price'
+                                })
 
+                            }}
                             />
                             <input
                             type="text"
@@ -476,13 +542,20 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.size}
                             placeholder='Объем'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'price',{
+                                    id:e.id,
+                                    name:s.target.value,
+                                    type:'size'
+                                })
+
+                            }}
                             />
                             {
                                 price.length-1 == i ? 
                                 <div
                                
                                     onClick={()=>{
-                                       
                                         store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'price')
                                         setPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'price'))
                                     }}
@@ -498,7 +571,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                               alignItems:'center'
                           }}
                           >
-                            <input
+                            {/* <input
                             type="text"
                             style={{
                                 width:'40%',
@@ -514,7 +587,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             // defaultValue={e.price}
                             placeholder='Объем'
-                            />
+                            /> */}
                                 <div
                                
                                     onClick={()=>{
@@ -531,7 +604,6 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   }
                 
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
             <div className="management-row">
               <div className="name"> Старая Цена </div>
@@ -552,7 +624,14 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.price}
                             placeholder='Цена'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'oldPrice',{
+                                    id:e.id,
+                                    name:s.target.value,
+                                    type:'price'
+                                })
 
+                            }}
                             />
                             <input
                             type="text"
@@ -561,6 +640,14 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e.size}
                             placeholder='Объем'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'oldPrice',{
+                                    id:e.id,
+                                    name:s.target.value,
+                                    type:'size'
+                                })
+
+                            }}
                             />
                             {
                                 price.length-1 == i ? 
@@ -582,7 +669,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                               alignItems:'center'
                           }}
                           >
-                            <input
+                            {/* <input
                             type="text"
                             style={{
                                 width:'40%',
@@ -598,7 +685,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             // defaultValue={e.price}
                             placeholder='Объем'
-                            />
+                            /> */}
                                 <div
                                
                                     onClick={()=>{
@@ -615,7 +702,6 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   }
                 
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
             <div className="management-row">
               <div className="name">Теги</div>
@@ -636,7 +722,13 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             defaultValue={e}
                             placeholder='Наименование'
+                            onChange={(s)=>{
+                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'tags',{
+                                    id:i,
+                                    name:s.target.value,
+                                })
 
+                            }}
                             />
                             {
                                 tags.length-1 == i ? 
@@ -659,7 +751,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                               alignItems:'center'
                           }}
                           >
-                            <input
+                            {/* <input
                             type="text"
                             style={{
                                 width:'40%',
@@ -667,7 +759,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             // defaultValue={e.toppingName}
                             placeholder='Наименование'
 
-                            />
+                            /> */}
                                 <div
                                
                                     onClick={()=>{
@@ -684,22 +776,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   }
                 
               </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
             </div>
-
-            {/* <div className="management-row">
-              <div className="name"> Группа </div>
-              <div className="input-field">
-                <Select
-                 // styles={customStyles}
-                 // options={listCatalogs}
-                  //defaultValue={ stat => stat.id === catalog_id}
-                //   onChange={(category) => setCategoryId(category.value)}
-                />
-              </div>
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
-            </div> */}
-
             <div className="management-row" style={{
                 marginLeft:'-53px'
             }}>
@@ -712,122 +789,14 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   )
                   )
               }
-              <div className="input-field">
-                {/* <Select
-                 styles={customStyles}
-                 options={statusList }
-                 defaultValue={statusList.filter( stat => stat.value === status)}
-                 onChange={(status) => setStatus(status.value)}
-                /> */
-                }
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-
-      <div className="drag-product-card--additional-info">
-        <div className="management-items">
-          <div className="management-row">
-            <div className="name"> Описание </div>
-            <div className="input-field">
-              <input
-                type="text"
-              //  value={description}
-                onChange ={(event) => {}
-                  //  setDescription(event.target.value)
-                }
-                //ref= { descriptionRef}
-                onDoubleClick = { () => {}}
-                   // descriptionRef.current.select() 
-                
-                onClick = { () => {
-                    // window.getSelection().removeAllRanges() ; descriptionRef.current.focus() 
-                    } }
-              />
-            </div>
-            <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
-          </div>
-          <div className="management-row">
-            <div className="name"> Теги </div>
-            <div className="input-field">
-              <Select
-                isMulti
-                closeMenuOnSelect={false}
-                styles={ customStyles}
-                // options={store.tags.items.map( tag => ({ value : tag.id , label : tag.name }) )}
-                // defaultValue = {  product.tags.map( tag => ({ value : tag.id , label : tag.name }) )  }
-                placeholder="Теги..."
-                onChange={(tags, actionMeta) =>{}
-                //   setLocalTags( tags.map( tag => tag.value ) )
-                }
-              />
-            </div>
-            <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
-          </div>
-
-          <div className="management-row management-row--price mt-10">
-            <div className="name"> Цена </div>
-            <div className="input-field mt-10">
-              {/* <PriceField
-                priceItems={priceItems}
-                onChange={(priceItems) => setPriceItems( priceItems )}
-                setActivePriceFieldModal={setActivePriceModal}
-              />
-              <AddPriceFieldModal
-                active={activePriceModal}
-                setActive={setActivePriceModal}
-                onCreate={onPriceCreated}
-              /> */}
-            </div>
-            <div className="create-price"> 
-                
-              <div className="updated-at"> <span>П.ред. 12/12/22, 12:47.</span></div>
               
-              <div className="create-icon" onClick = { () => setActivePriceModal(true) } >
-                   <img 
-             // src={ /*plusCircle*/ } 
-              alt="" /> </div>
-
-            
             </div>
           </div>
         </div>
       </div>
 
       <div className="footer">
-                <div className="annotation"> <span> *П.ред. - Последний раз редактировалось </span> </div>
       </div>
     </div>
     )
 }
-const DragProductCardContainer = styled.div``; 
-const DragProductCardMainInfo = styled.div``;
-const Image = styled.div``;
-const ImgSrc = styled.img``;
-const ChangeImageCursorPointer = styled.div``;
-const Input = styled.input``;
-const Body = styled.div``;
-const ControlButtons = styled.div``;
-const IconButtonDeleteCursorPointer = styled.div``;
-const Icon = styled.div``;
-const Image2 = styled.img``;
-const Text =styled.div``;
-const IconButtonSaveCursorPointer = styled.div``;
-const Icon2 = styled.div``;
-const Image3 = styled.img``;
-const Text2 =styled.div``;
-const ManagementItems = styled.div``;
-const ManagementRow = styled.div``;
-const Name = styled.div``;
-const InputField = styled.div``;
-const Text3 = styled.input``;
-const DragProductCardAdditionalInfo = styled.div``;
-const ManagmentRowManagmentRowPriceMt10 = styled.div``;
-const InputFieldMt10 = styled.div``;
-const CreatePrice = styled.div``;
-const CreateIcon = styled.div``;
-const Image4 = styled.img``;
-const Footer = styled.div``;
-const Annotation = styled.div``;
-

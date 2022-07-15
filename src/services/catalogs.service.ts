@@ -19,9 +19,10 @@ export class CatalogService {
                  })
         })
     }
-    public  update( product_id: number, store_id: number, payload: any){
+    public  update( product_id:number|string, payload: any){
         return new Promise((resolve,reject)=>{
-            this.private.emit("catalogs.update", { product_id, store_id, payload }).then((res)=>{
+            this.private.emit("catalogs.update", { product_id,payload }).then((res)=>{
+                console.log('res',res)
                 resolve(res)
             })
         })

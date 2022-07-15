@@ -118,9 +118,12 @@ const OrderPage : FC = (  ) => {
     // }
 
     const getOrderList = async () => {
+        console.log( "GetOrderList pre-orderList" )
         const orderList : any = await orderService.list()
+        console.log( "GetOrderList post-orderList" , orderList )
         const newOrderList = [];
 
+        console.log( "GetOrderList" )
 
         for( const order of orderList )
         {
@@ -161,8 +164,11 @@ const OrderPage : FC = (  ) => {
             })
         }
         const diffList : IOrder[] = store.orderStore.setList(newOrderList);
+        console.log("DiffList" , diffList)
         const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
-        setShowedOrders( store.orderStore.list )
+        if( diffList.length ){
+            setShowedOrders( store.orderStore.list )
+        }
         for( const d_order of diffList )
         {
             if( !( d_order.id in printedLabelsIds ) )
@@ -179,20 +185,18 @@ const OrderPage : FC = (  ) => {
                                 toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
                             })
                         } )
-                    }catch(ex){}
-                    
+                    }catch(ex){
+                        console.log("Print Error")
+                    }
                 }
-
-                
             }
         }
     }
 
+
+    setInterval( () => getOrderList() , 30 * 1000 )
+
     useEffect( () => switchOrders('все' , null , 1) , [] );
-    useEffect( () => {
-        const intervalId =  setInterval( getOrderList , 60 * 1000 )
-        return () => clearInterval( intervalId );
-    } , [] )
 
 
     return (
@@ -225,25 +229,28 @@ const OrderPage : FC = (  ) => {
                     </div>
 
                     <table>
-                        <tr className="table--head" >
-                            <td onClick = { () => sortOrdersBy('id' , !sortOrderIdAsc , setSortOrderIdAsc ) } > Ид. Заказа <Chevron className = { sortOrderIdAsc ? 'rotate-0' : 'rotate-180' } /> </td>
-                            <td onClick = { () => sortOrdersBy('userId' , !sortUserIdAsc , setSortUserIdAsc ) }  > Ид. Клиента <Chevron className = { sortUserIdAsc ? 'rotate-0' : 'rotate-180' } /></td>
-                            <td onClick = { () => sortOrdersBy('createdAt' , !sortDateAsc , setSortDateAsc ) } > Дата  <Chevron className = { sortDateAsc ? 'rotate-0' : 'rotate-180' } /></td>
-                            <td> Код Курьера </td>
-                            <td> Тип Заказа </td>
-                            <td onClick = { () => sortOrdersBy('totalPrice' , !sortTotalPriceAsc , setSortTotalPriceAsc ) } > Сумма покупки <Chevron className = { sortTotalPriceAsc ? 'rotate-0' : 'rotate-180' } /></td>
-                            <td></td>
-                            <td onClick = { () => sortOrdersBy('status' , !sortStatusAsc , setSortStatusAsc ) }> Статус <Chevron className = { sortStatusAsc ? 'rotate-0' : 'rotate-180' } /> </td>
-                        </tr>
-
-                        {
-                            showedOrders.map( order => <OrderTableRow 
-                                                            key = { order.id } 
-                                                            order={order} 
-                                                            showModalWindow = {() => setShowModal(true)} 
-                                                            setOrder={setModalOrder} 
-                                                        />)
-                        }
+                        <thead>
+                            <tr className="table--head" >
+                                <td onClick = { () => sortOrdersBy('id' , !sortOrderIdAsc , setSortOrderIdAsc ) } > Ид. Заказа <Chevron className = { sortOrderIdAsc ? 'rotate-0' : 'rotate-180' } /> </td>
+                                <td onClick = { () => sortOrdersBy('userId' , !sortUserIdAsc , setSortUserIdAsc ) }  > Ид. Клиента <Chevron className = { sortUserIdAsc ? 'rotate-0' : 'rotate-180' } /></td>
+                                <td onClick = { () => sortOrdersBy('createdAt' , !sortDateAsc , setSortDateAsc ) } > Дата  <Chevron className = { sortDateAsc ? 'rotate-0' : 'rotate-180' } /></td>
+                                <td> Код Курьера </td>
+                                <td> Тип Заказа </td>
+                                <td onClick = { () => sortOrdersBy('totalPrice' , !sortTotalPriceAsc , setSortTotalPriceAsc ) } > Сумма покупки <Chevron className = { sortTotalPriceAsc ? 'rotate-0' : 'rotate-180' } /></td>
+                                <td></td>
+                                <td onClick = { () => sortOrdersBy('status' , !sortStatusAsc , setSortStatusAsc ) }> Статус <Chevron className = { sortStatusAsc ? 'rotate-0' : 'rotate-180' } /> </td>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {
+                                showedOrders.map( order => <OrderTableRow 
+                                                                key = { order.id } 
+                                                                order={order} 
+                                                                showModalWindow = {() => setShowModal(true)} 
+                                                                setOrder={setModalOrder} 
+                                                            />)
+                            }
+                        </tbody>
 
                     </table>
 

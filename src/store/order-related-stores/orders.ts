@@ -98,6 +98,9 @@ export const OrderList = types.model("OrderList" , {
     },
     getInDelivery : () => {
         return self.list.filter( item => item.data.status === "pickuped" )
+    },
+    getList : () => {
+        return self.list.map( l => l );
     }
 }) )
 

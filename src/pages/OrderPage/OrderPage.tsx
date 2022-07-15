@@ -120,7 +120,7 @@ const OrderPage : FC = (  ) => {
     const getOrderList = async () => {
         console.log( "GetOrderList pre-orderList" )
         const orderList : any = await orderService.list()
-        console.log( "GetOrderList post-orderList" , orderList )
+        console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
         const newOrderList = [];
 
         console.log( "GetOrderList" )

@@ -75,6 +75,18 @@ export const OrderList = types.model("OrderList" , {
                 }
         }
 
+        if( orderList.length < self.list.length )
+        {
+            for( const ol of orderList )
+            {
+                const isFound = self.list.find( o => o.id === ol.id );
+                if( !isFound )
+                {
+                    diffList.push( ol )
+                } 
+            }
+        }
+
         self.list = cast([...self.list , ...diffList]);
         localStorage.setItem("printedLabelsIds" , JSON.stringify( [ ...self.list , ...diffList ].map( i => i.id ) ))
         return diffList

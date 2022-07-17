@@ -14,6 +14,7 @@ import { OrderCardModal } from "./OrderCardModal/OrderCardModal";
 import { usePersistentStore } from "store";
 import { IOrder, IOrderDataItem } from "store/order-related-stores/orders";
 import { OrderService } from "services/catalogs.service";
+import { BaseService } from "services/base.service";
 
 type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' 
 
@@ -118,8 +119,8 @@ const OrderPage : FC = (  ) => {
     // }
 
     const getOrderList = async () => {
-        console.log( "GetOrderList pre-orderList" )
-        const orderList : any = await orderService.list()
+        console.log( "GetOrderList pre-orderList" ,  )
+        const orderList : any = await orderService.all()
         console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
         const newOrderList = [];
 
@@ -127,7 +128,7 @@ const OrderPage : FC = (  ) => {
 
         for( const order of orderList )
         {
-
+            order.data = JSON.parse( order.data );
             const items = order.data.items.map( ( it : IOrderDataItem )  => ({
                         extra_id: it.extra_id,
                         pickup_point: it.pickup_point,
@@ -139,7 +140,6 @@ const OrderPage : FC = (  ) => {
                         quantity: it.quantity
             }) )
 
-            order.data = JSON.parse( order.data );
             newOrderList.push({
                 id :  order.id ,
                 claim_id : order.claimid,
@@ -155,10 +155,15 @@ const OrderPage : FC = (  ) => {
                 totalPrice : order.data.items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ),
                 comment : "",
                 type : "",
+                // user : {
+                //     id : order.user.id,
+                //     phone : order.user.phone,
+                //     username : order.user.username
+                // },
                 user : {
-                    id : order.user.id,
-                    phone : order.user.phone,
-                    username : order.user.username
+                    id : Math.round( Math.random() * 100 ),
+                    phone : "123123123",
+                    username : "12e123123"
                 },
                 pickup_code : order.data.route_points[0].pickup_code,
             })
@@ -193,8 +198,13 @@ const OrderPage : FC = (  ) => {
         }
     }
 
+    const emittor = new BaseService("private" , store.machine.ssid);
 
     setInterval( () => getOrderList() , 30 * 1000 )
+
+    useEffect( () => {
+        emittor.emit("user.getlist" , console.log ).catch(console.log).then(console.log)
+    }, [] )
 
     useEffect( () => switchOrders('все' , null , 1) , [] );
 

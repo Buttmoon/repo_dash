@@ -6,7 +6,7 @@ export interface ResponseInterface{
     result ?: any,
     error ?: any
 }
-export type events = 'licence.activate'|'licence.check'|'machine.login'|'catalogs.list'|'store.list'|'banners.list'|'cards.list'| "catalogs.update"|'claims.list'|'catalogs.productstatus'
+export type events = 'licence.activate'|'licence.check'|'machine.login'|'catalogs.list'|'store.list'|'banners.list'|'cards.list'| "catalogs.update"|'claims.list'|'catalogs.productstatus' | "user.getlist" | "cards.all" | "claims.all"
 export class BaseService{
     ssid : string;
     public type: "login"|"private";

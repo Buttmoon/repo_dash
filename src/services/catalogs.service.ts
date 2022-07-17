@@ -148,4 +148,11 @@ export class OrderService {
                  })
         })
     }
+    public async all(){
+        return new Promise( ( resolve , reject ) => {
+            this.private.emit("claims.all" , {})
+            .then( resolve )
+            .catch( reject )
+        } )
+    }
 }

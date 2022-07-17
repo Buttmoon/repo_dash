@@ -29,14 +29,7 @@ export const CatalogsPage = observer(({ match, location, history, ...props }: an
     }
 
     useEffect(() => {
-        catalogsStore.Catalogslist().map((s, i) => {
-            s.Products.map((e)=>{
-                e.status.map((a)=>{
-                 
-
-                })
-            })
-        })
+        
 }
     , [])
     return (
@@ -111,9 +104,9 @@ export const CatalogsPage = observer(({ match, location, history, ...props }: an
                                                 }} >
                                                     <ImageAndStatus>
                                                         <Image src={p.img} />
-                                                        <Status status={p.status[0].status}>
+                                                        {/* <Status status={p.status[0].status}>
                                                             {p?.status[0].status ? t("active") : t("inactive")}
-                                                        </Status>
+                                                        </Status> */}
                                                     </ImageAndStatus>
                                                     <TitleProduct>
                                                     {

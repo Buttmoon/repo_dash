@@ -8,6 +8,7 @@ import catalogs from "./dummy";
 import { useTheme } from "theme";
 import { usePersistentStore } from 'store';
 import { ProductWrapper } from "./ProductCard/Product";
+import { CatalogService } from "services/catalogs.service";
 
 
 
@@ -27,7 +28,8 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
 
     const [addTitle,setAddTitle] = useState(''); 
 
-
+    const { machine, hydrate } = usePersistentStore();
+    const catalogservise = new CatalogService(machine.ssid)
 
     useEffect(()=>{
         Array.isArray(catalogsStore.ProductsList(id)) && setShowProduct(true)
@@ -61,10 +63,31 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                         <AddContainer>
                             <AddButton onClick={()=>{
                               let a = catalogsStore.addProduct(id,addTitle,ShopsStore.ListShops())
-                                        // setModalError({
-                                        //     error: a.error,
-                                        //     msg:a.msg
-                                        // })
+                              let _product ;
+                              
+                              if(a.id){{
+                                _product = catalogsStore.GetCurrProduct(id,a.id)
+                                let _answer;
+    
+                                _answer = catalogservise.createProduct(
+                                        id,
+                                        [34, 35, 31, 32, 33, 29, 30],
+                                        {
+                                        name: _product.name,
+                                        cream: JSON.stringify(_product.cream),  // default:"[]"
+                                        milk: JSON.stringify(_product.milk), // default:"[]"
+                                        temperature: JSON.stringify(_product.temperature), // default:"[{\"name\":\"Тёплый\"},{\"name\":\"Холодный\"}]"
+                                        img: _product.img,
+                                        Prices: _product.Prices,
+                                        OldPrices:_product.OldPrices ,
+                                        tags: _product.tags,
+                                        additionalTopping: _product.additionalTopping
+                                        }
+                                )
+
+                            }
+                                
+                            }
                                     
                             }}>
                                 Добавить

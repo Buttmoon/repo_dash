@@ -22,6 +22,28 @@ export class CatalogService {
     public  update( product_id:number|string, payload: any){
         return new Promise((resolve,reject)=>{
             this.private.emit("catalogs.update", { product_id,payload }).then((res)=>{
+                console.log(' ')
+                console.log(' ')
+                console.log('res',res)
+                resolve(res)
+            })
+        })
+    }
+    public  createProduct( catalog_id:string|number,stores_ids:any, payload: any){
+        return new Promise((resolve,reject)=>{
+            this.private.emit("catalogs.createproduct", {catalog_id, stores_ids,payload }).then((res)=>{
+                console.log(' ')
+                console.log(' ')
+                console.log('res',res)
+                resolve(res)
+            })
+        })
+    }
+
+    public  deleteProduct(product_id:number|string){
+        return new Promise((resolve,reject)=>{
+            this.private.emit("catalogs.deleteproduct", {product_id}).then((res)=>{
+                console.log(' ', product_id)
                 console.log('res',res)
                 resolve(res)
             })

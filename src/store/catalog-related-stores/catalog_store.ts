@@ -433,6 +433,7 @@ const Catalogs = types.model({
                 }
                 
                 return {
+                    id:new_id,
                     msg:'Ok',
                     error:false
                 }
@@ -500,6 +501,7 @@ const Catalogs = types.model({
             console.log('error',error)
         }
         return {
+            id:new_id,
             msg:'Ok',
             error:false
         };

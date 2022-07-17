@@ -90,19 +90,20 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
         let _product = store.catalogsStore.GetCurrProduct(catalog_id,product.id)
         console.log(_product)
         let _answer;
+    
+        // console.log(JSON.stringify(_product.temperature))
         _answer = catalogservise.update(
-            
                 _product.id,
                 {
                 name: _product.name,
-                // cream: jsonstring;  // default:"[]"
-                // milk: jsonstring; // default:"[]"
-                // temperature: jsonstring;  // default:"[{\"name\":\"Тёплый\"},{\"name\":\"Холодный\"}]"
-                // img: string;
-                // Prices: Price[];
-                // OldPrices: Price[];
-                // tags: Tag[];
-                // additionalTopping: Topping[]; 
+                cream: JSON.stringify(_product.cream),  // default:"[]"
+                milk: JSON.stringify(_product.milk), // default:"[]"
+                temperature: JSON.stringify(_product.temperature), // default:"[{\"name\":\"Тёплый\"},{\"name\":\"Холодный\"}]"
+                img: _product.img,
+                Prices: _product.Prices,
+                OldPrices:_product.OldPrices ,
+                tags: _product.tags,
+                additionalTopping: _product.additionalTopping
                 }
         )
         console.log('')
@@ -111,7 +112,12 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
         console.log('answer : '+_answer)
     }
     function onDelete(catalog_id,prod_id){
+
+        console.log(prod_id)
+        let _product  = catalogservise.deleteProduct(prod_id)
+
         store.catalogsStore.removeProduct(catalog_id,prod_id)
+        console.log('delete : ', _product)
     }
     const statusList = [
         { value: true, label: 'Активный' },

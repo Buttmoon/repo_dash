@@ -156,3 +156,29 @@ export class OrderService {
         } )
     }
 }
+
+export class InplaceService {
+    socket:BaseService = new BaseService("login");
+    private:BaseService;
+    ssid: string;
+    constructor(ssid:string){
+    this.ssid = ssid;
+    this.private = new BaseService("private", this.ssid);
+    }
+    public  async list() : Promise<IOrder[]>{
+        return new Promise((resolve, reject)=>{
+                this.private.emit("inplace.list", {}).then((res : IOrder[])=>{
+                        resolve(res)
+                 }).catch((err) =>{
+                     console.log(err)
+                 })
+        })
+    }
+    public async all(){
+        return new Promise( ( resolve , reject ) => {
+            this.private.emit("inplace.all" , {})
+            .then( resolve )
+            .catch( reject )
+        } )
+    }
+}

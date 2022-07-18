@@ -13,7 +13,7 @@ import { observer } from "mobx-react-lite";
 import { OrderCardModal } from "./OrderCardModal/OrderCardModal";
 import { usePersistentStore } from "store";
 import { IOrder, IOrderDataItem } from "store/order-related-stores/orders";
-import { OrderService } from "services/catalogs.service";
+import { InplaceService, OrderService } from "services/catalogs.service";
 import { BaseService } from "services/base.service";
 
 type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' 
@@ -118,13 +118,19 @@ const OrderPage : FC = (  ) => {
     //     return resp
     // }
 
+    const getInplaceList = async () => {
+        const inplaceService = new InplaceService(store.machine.ssid);
+        const inplaceList  = await inplaceService.list()
+        
+    }
+
     const getOrderList = async () => {
-        console.log( "GetOrderList pre-orderList" ,  )
+        //console.log( "GetOrderList pre-orderList" ,  )
         const orderList : any = await orderService.all()
-        console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
+       // console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
         const newOrderList = [];
 
-        console.log( "GetOrderList" )
+        //console.log( "GetOrderList" )
 
         for( const order of orderList )
         {
@@ -154,7 +160,7 @@ const OrderPage : FC = (  ) => {
                 },
                 totalPrice : order.data.items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ),
                 comment : "",
-                type : "",
+                type : "Доставка",
                 // user : {
                 //     id : order.user.id,
                 //     phone : order.user.phone,
@@ -171,17 +177,18 @@ const OrderPage : FC = (  ) => {
         const diffList : IOrder[] = store.orderStore.setList(newOrderList);
         console.log("DiffList" , diffList)
         const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
-        if( diffList.length ){
-            setShowedOrders( store.orderStore.list )
-        }
+        
+        setShowedOrders( store.orderStore.list )
         for( const d_order of diffList )
         {
+            console.log( d_order )
             if( !( d_order.id in printedLabelsIds ) )
             {
+                console.log( "Entrace -------" )
                 for( const orderItem of d_order.data.items )
                 {
                     try{
-                        await fetch( "http://127.0.0.1:9955/print" , {
+                        const a = await fetch( "http://127.0.0.1:9955/print" , {
                             method : "POST",
                             body : JSON.stringify({
                                 orderNumber: d_order.id,
@@ -190,8 +197,9 @@ const OrderPage : FC = (  ) => {
                                 toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
                             })
                         } )
+                        console.log(a);
                     }catch(ex){
-                        console.log("Print Error")
+                        console.log("Print Error--------------")
                     }
                 }
             }

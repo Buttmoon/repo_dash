@@ -546,8 +546,20 @@ const Catalogs = types.model({
             }
         },
         getProductStatus(){
-            let stat = self.Catalogs[0].Products[0].status
-            return stat;
+            let stat = self.Catalogs[2].Products[1].status
+            let send = new Array<{
+                status:boolean,
+                store:any
+
+            }>();
+            stat.map((e)=>{
+                send.push({
+                    status:true,
+                    store:e.store
+                })
+            })
+            console.log(send)
+            return send;
         },
         Catalogslist() {
             return self.Catalogs || [];

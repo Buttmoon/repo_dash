@@ -34,7 +34,7 @@ export class CatalogService {
             this.private.emit("catalogs.createproduct", {catalog_id, stores_ids,payload }).then((res)=>{
                 console.log(' ')
                 console.log(' ')
-                console.log('res',res)
+                console.log('create: ' , res)
                 resolve(res)
             })
         })

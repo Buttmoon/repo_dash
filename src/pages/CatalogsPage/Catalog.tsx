@@ -73,6 +73,7 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                                         id,
                                         [34, 35, 31, 32, 33, 29, 30],
                                         {
+                                        status:catalogsStore.getProductStatus(),
                                         name: _product.name,
                                         cream: JSON.stringify(_product.cream),  // default:"[]"
                                         milk: JSON.stringify(_product.milk), // default:"[]"

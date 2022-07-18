@@ -329,7 +329,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                                
                                     onClick={()=>{
                                         store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'toppings')
-                                        setMilk(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'toppings'))
+                                        setToppings(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'toppings'))
                                     }}
                                 >
                                     <PlusIcon/>
@@ -361,6 +361,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             defaultValue={e.toppingName}
                             placeholder='Наименование'
                             onChange={(s)=>{
+                                console.log(s.target.value, e.toppingName)
                                 store.catalogsStore.UpdateProduct(catalog_id,product.id,'milk',{
                                     old:e.toppingName,
                                     name:s.target.value,
@@ -533,6 +534,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             defaultValue={e.price}
                             placeholder='Цена'
                             onChange={(s)=>{
+                                // console.log(s.target.value , e.id)
                                 store.catalogsStore.UpdateProduct(catalog_id,product.id,'price',{
                                     id:e.id,
                                     name:s.target.value,
@@ -558,7 +560,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             />
                             {
-                                price.length-1 == i ? 
+                                price.length-1 == i && price.length <= 2 ? 
                                 <div
                                
                                     onClick={()=>{
@@ -611,7 +613,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                 
               </div>
             </div>
-            <div className="management-row">
+            {/* <div className="management-row">
               <div className="name"> Старая Цена </div>
               <div className="input-field">
                   { 
@@ -656,7 +658,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             />
                             {
-                                price.length-1 == i ? 
+                                price.length-1 == i && price.length <= 2? 
                                 <div
                                
                                     onClick={()=>{
@@ -691,7 +693,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             }}
                             // defaultValue={e.price}
                             placeholder='Объем'
-                            /> */}
+                            /> 
                                 <div
                                
                                     onClick={()=>{
@@ -708,8 +710,8 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   }
                 
               </div>
-            </div>
-            <div className="management-row">
+            </div> */}
+            {/* <div className="management-row">
               <div className="name">Теги</div>
               <div className="input-field">
                   { 
@@ -765,7 +767,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                             // defaultValue={e.toppingName}
                             placeholder='Наименование'
 
-                            /> */}
+                            /> 
                                 <div
                                
                                     onClick={()=>{
@@ -782,7 +784,7 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                   }
                 
               </div>
-            </div>
+            </div> */}
             <div className="management-row" style={{
                 marginLeft:'-53px'
             }}>

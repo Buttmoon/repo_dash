@@ -62,10 +62,8 @@ const Products = types.model({
     cream: types.optional(types.array(ImportantDops), []),
     milk:types.optional(types.array(Milk),[]),
     temperature: types.optional(types.array(ImportantDops), []),
-
-    // product_id: types.number,
+   // product_id: types.number,
     // count: types.optional(types.number, 1),
-    
 
 })
 const Catalog = types.model({
@@ -163,6 +161,7 @@ const Catalogs = types.model({
         return a;
     },
     UpdateProduct(id:number,prod_id:number,container:'toppings'|'cream'|'milk'|'tags'|'price'|'oldPrice'|'name'|'temperature'|'img',payload:any){
+        
         if(isAlive(self))
             switch (container) {
                 case 'img':
@@ -196,12 +195,14 @@ const Catalogs = types.model({
                     break;
                 case 'milk':
                     {
+                        console.log('paylad',payload)
                         if(payload.type == 'name'){
                             self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).milk.find(a=>a.toppingName == payload.old).toppingName = payload.name
                         }else if(payload.type == 'price'){
                             self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).milk.find(a=>a.price == payload.old).price = payload.name
                         }
                     }
+                    break;
                 case 'cream':
                     {
                         self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).cream.find(a=>a.name == payload.old).name = payload.name
@@ -214,19 +215,21 @@ const Catalogs = types.model({
                     break;
                 case 'price':
                     {
+                        console.log('price',payload)
                         if(payload.type == 'size'){
                             self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).size = payload.name
                         }else if(payload.type == 'price'){
-                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).price = payload.name
+                           console.log( self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).price = payload.name)
                         }
                     }
                     break;
                 case 'oldPrice':
                     {
+                        console.log(payload)
                         if(payload.type == 'size'){
-                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).size = payload.name
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).OldPrices.find(a=>a.id == payload.id).size = payload.name
                         }else if(payload.type == 'price'){
-                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).Prices.find(a=>a.id == payload.id).price = payload.name
+                            self.Catalogs.find(e=>e.id==id).Products.find(p =>p.id == prod_id).OldPrices.find(a=>a.id == payload.id).price = payload.name
                         }
                     }
                     break;
@@ -541,6 +544,10 @@ const Catalogs = types.model({
             }catch(error){
                 return []
             }
+        },
+        getProductStatus(){
+            let stat = self.Catalogs[0].Products[0].status
+            return stat;
         },
         Catalogslist() {
             return self.Catalogs || [];

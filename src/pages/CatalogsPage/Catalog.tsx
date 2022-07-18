@@ -68,8 +68,9 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                               if(a.id){{
                                 _product = catalogsStore.GetCurrProduct(id,a.id)
                                 let _answer;
-    
-                                _answer = catalogservise.createProduct(
+                                console.log('click')
+                                console.log(catalogsStore.getProductStatus())
+                                _answer  = catalogservise.createProduct(
                                         id,
                                         [34, 35, 31, 32, 33, 29, 30],
                                         {
@@ -82,9 +83,11 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                                         Prices: _product.Prices,
                                         OldPrices:_product.OldPrices ,
                                         tags: _product.tags,
-                                        additionalTopping: _product.additionalTopping
+                                        additionalTopping: _product.additionalTopping,
+                                        catalog_id:id
                                         }
                                 )
+                                console.log(_answer)
 
                             }
                                 

@@ -12,6 +12,7 @@ import { resize } from 'tools/fingerprint';
 import { LogoutRounded } from "@mui/icons-material"
 import styled from "@emotion/styled";
 import { usePersistentStore } from 'store';
+import { CatalogService } from 'services/catalogs.service';
 
 export const Menu : FC = ( { children , ...props } ) => {
 
@@ -41,19 +42,31 @@ export const Menu : FC = ( { children , ...props } ) => {
         event.stopPropagation();
         event.preventDefault();
     }
+    // const { machine, hydrate } = usePersistentStore();
+
+    const catalogsservice =  new CatalogService(machine.ssid);
+    
+    const loadCatalogs = async ()=>{
+        let _catalogs = await catalogsservice.list();
+        // console.log('catalogs', _catalogs)
+       stores.catalogsStore.setCatalogs(_catalogs);
+     }
    
     return (
         <div className="menu--container fixBorders">
-                <Link onDoubleClick={maximize} style={{
+                <div onDoubleClick={maximize} style={{
                     userSelect:"none",
                     // MozWindowDragging:"unset"
-                }} to="/" onClick={() => setSelectedItem('Главная')}  > 
+                }}  onClick={() => {
+                    loadCatalogs()
+                    // setSelectedItem('Главная')
+                    }} > 
                     {/* <div className="menu--main" onClick={() => setSelectedItem('Главная страница')}>
                         <img src={airplayIcon} alt="" />
                         <span>Главная страница</span>
                     </div> */}
                     <HomeSvgIcon className = "draggable"  />
-                </Link>
+                </div>
 
             <DragScrollProvider threshold={0.015} >
                 {({ onMouseDown, ref }) => (

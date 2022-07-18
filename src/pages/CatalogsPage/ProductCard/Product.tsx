@@ -103,7 +103,8 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                 Prices: _product.Prices,
                 OldPrices:_product.OldPrices ,
                 tags: _product.tags,
-                additionalTopping: _product.additionalTopping
+                additionalTopping: _product.additionalTopping,
+                status:_product.status
                 }
         )
         console.log('')

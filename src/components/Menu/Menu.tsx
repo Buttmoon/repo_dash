@@ -20,6 +20,7 @@ export const Menu : FC = ( { children , ...props } ) => {
     const [ selectedItem , setSelectedItem ] = useState<string>('');
     const [ draggable , setDraggable ] = useState<boolean>(false);
     const { machine } = usePersistentStore()
+    const stores = usePersistentStore();
     const maximize = ()=>{
         resize(window.screen.availWidth, window.screen.availHeight).then(()=>{
             console.log("main resize");

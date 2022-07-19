@@ -138,16 +138,17 @@ const OrderPage : FC = (  ) => {
             let items = []
             order.data = JSON.parse( order.data );
             if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items )  ){
-            items = order.data.items.map( ( it : IOrderDataItem )  => ({
-                        extra_id: it.extra_id,
-                        pickup_point: it.pickup_point,
-                        droppof_point: it.droppof_point,
-                        title: it.title.split("+")[0].trim(),
-                        toppings : it.title.split("+").slice(1),
-                        cost_value: it.cost_value,
-                        cost_currency: it.cost_currency,
-                        quantity: it.quantity
-            }) )}
+                items = order.data.items.map( ( it : IOrderDataItem )  => ({
+                            extra_id: it.extra_id,
+                            pickup_point: it.pickup_point,
+                            droppof_point: it.droppof_point,
+                            title: it.title.split("+")[0].trim(),
+                            toppings : it.title.split("+").slice(1),
+                            cost_value: it.cost_value,
+                            cost_currency: it.cost_currency,
+                            quantity: it.quantity
+                }) )
+            }
 
             let data  = {}
             if ( order.data.hasOwnProperty("id") )

@@ -12,7 +12,7 @@ import { Chevron } from "components/Icons/Chevron";
 import { observer } from "mobx-react-lite";
 import { OrderCardModal } from "./OrderCardModal/OrderCardModal";
 import { usePersistentStore } from "store";
-import { IOrder, IOrderDataItem } from "store/order-related-stores/orders";
+import { IOrder, IOrderData, IOrderDataItem } from "store/order-related-stores/orders";
 import { InplaceService, OrderService } from "services/catalogs.service";
 import { BaseService } from "services/base.service";
 
@@ -161,7 +161,7 @@ const OrderPage : FC = (  ) => {
                     status : order.data.status,
                     error_messages : order.data.error_messages,
                     created_at : new Date(order.data.created_ts),
-                }
+                } 
             }
             else
             {
@@ -169,11 +169,11 @@ const OrderPage : FC = (  ) => {
                     id : "",
                     corp_client_id : "",
                     items : [],
-                    current_point_id : "",
+                    current_point_id : 0,
                     status : "",
-                    error_messages : [],
+                    error_messages : [ {  code : "0x00000" , message : "Test Error" } ],
                     created_at : new Date(),
-                }
+                }as IOrderData
             }
 
             newOrderList.push({

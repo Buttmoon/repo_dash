@@ -127,15 +127,18 @@ const OrderPage : FC = (  ) => {
     const getOrderList = async () => {
         //console.log( "GetOrderList pre-orderList" ,  )
         const orderList : any = await orderService.all()
-       // console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
+
+       console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
         const newOrderList = [];
 
         //console.log( "GetOrderList" )
 
         for( const order of orderList )
         {
+            let items = []
             order.data = JSON.parse( order.data );
-            const items = order.data.items.map( ( it : IOrderDataItem )  => ({
+            if ( order?.data.hasOwnProperty("items")){
+            items = order.data.items.map( ( it : IOrderDataItem )  => ({
                         extra_id: it.extra_id,
                         pickup_point: it.pickup_point,
                         droppof_point: it.droppof_point,
@@ -144,12 +147,12 @@ const OrderPage : FC = (  ) => {
                         cost_value: it.cost_value,
                         cost_currency: it.cost_currency,
                         quantity: it.quantity
-            }) )
+            }) )}
 
-            newOrderList.push({
-                id :  order.id ,
-                claim_id : order.claimid,
-                data :  {
+            let data  = {}
+            if ( order.data.hasOwnProperty("id") )
+            {
+                data = {
                     id : order.data.id,
                     corp_client_id : order.data.corp_client_id,
                     items : items,
@@ -157,8 +160,26 @@ const OrderPage : FC = (  ) => {
                     status : order.data.status,
                     error_messages : order.data.error_messages,
                     created_at : new Date(order.data.created_ts),
-                },
-                totalPrice : order.data.items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ),
+                }
+            }
+            else
+            {
+                data = {
+                    id : "",
+                    corp_client_id : "",
+                    items : [],
+                    current_point_id : "",
+                    status : "",
+                    error_messages : [],
+                    created_at : new Date(),
+                }
+            }
+
+            newOrderList.push({
+                id :  order.id ,
+                claim_id : order.claimid,
+                data,
+                totalPrice : items.length ? items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ) : 0,
                 comment : "",
                 type : "Доставка",
                 // user : {
@@ -171,14 +192,14 @@ const OrderPage : FC = (  ) => {
                     phone : "123123123",
                     username : "12e123123"
                 },
-                pickup_code : order.data.route_points[0].pickup_code,
+                pickup_code : order?.data.hasOwnProperty("route_points") ? order.data.route_points[0].pickup_code : "",
             })
         }
         const diffList : IOrder[] = store.orderStore.setList(newOrderList);
         console.log("DiffList" , diffList)
         const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
         
-        setShowedOrders( store.orderStore.list )
+        switchOrders()
         for( const d_order of diffList )
         {
             console.log( d_order )

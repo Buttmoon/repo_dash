@@ -80,6 +80,7 @@ const Catalogs = types.model({
         // console.log(payload)
         try {
             self.Catalogs = payload;
+            return true
         } catch (error) {
              console.log("setCatalogs error:", error);
         }

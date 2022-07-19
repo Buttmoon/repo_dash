@@ -30,6 +30,12 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
 
     const { machine, hydrate } = usePersistentStore();
     const catalogservise = new CatalogService(machine.ssid)
+    // const catalogsservice =  new CatalogService(machine.ssid);
+    const loadCatalogs = async ()=>{
+        let _catalogs = await catalogservise.list();
+        if(_catalogs)
+        setShowProduct(catalogsStore.setCatalogs(_catalogs))
+     }
 
     useEffect(()=>{
         Array.isArray(catalogsStore.ProductsList(id)) && setShowProduct(true)
@@ -61,41 +67,59 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                         </AddContainer>
                         
                         <AddContainer>
-                            <AddButton onClick={()=>{
-                              let a = catalogsStore.addProduct(id,addTitle,ShopsStore.ListShops())
-                              let _product ;
-                              
-                              if(a.id){{
-                                _product = catalogsStore.GetCurrProduct(id,a.id)
-                                let _answer;
-                                console.log('click')
-                                console.log(catalogsStore.getProductStatus())
-                                _answer  = catalogservise.createProduct(
-                                        id,
-                                        [34, 35, 31, 32, 33, 29, 30],
-                                        {
-                                        status:catalogsStore.getProductStatus(),
-                                        name: _product.name,
-                                        cream: JSON.stringify(_product.cream),  // default:"[]"
-                                        milk: JSON.stringify(_product.milk), // default:"[]"
-                                        temperature: JSON.stringify(_product.temperature), // default:"[{\"name\":\"Тёплый\"},{\"name\":\"Холодный\"}]"
-                                        img: _product.img,
-                                        Prices: _product.Prices,
-                                        OldPrices:_product.OldPrices ,
-                                        tags: _product.tags,
-                                        additionalTopping: _product.additionalTopping,
-                                        catalog_id:id
-                                        }
-                                )
-                                console.log(_answer)
-
-                            }
-                                
-                            }
-                                    
-                            }}>
+                           {
+                               addTitle ?
+                               <AddButton 
+                               onClick={()=>{
+                                 let a = catalogsStore.addProduct(id,addTitle,ShopsStore.ListShops())
+                                 let _product ;
+                                 let list_shops = new Array<any>();
+                                 let list_ids = new Array<any>();
+                                 
+                                 ShopsStore.ListShops().map((e)=>{
+                                   list_ids.push(e.id)
+                                   list_shops.push({
+                                       status:true,
+                                       store:e
+                                   })
+                                 })
+                                 if(a.id){{
+                                   _product = catalogsStore.GetCurrProduct(id,a.id)
+                                   let _answer;
+   
+                                   _answer  = catalogservise.createProduct(
+                                           id,
+                                           list_ids,
+                                           {
+                                           status:list_shops,
+                                           name: _product.name,
+                                           cream: JSON.stringify(_product.cream),  // default:"[]"
+                                           milk: JSON.stringify(_product.milk), // default:"[]"
+                                           temperature: JSON.stringify(_product.temperature), // default:"[{\"name\":\"Тёплый\"},{\"name\":\"Холодный\"}]"
+                                           img: _product.img,
+                                           Prices: _product.Prices,
+                                           OldPrices:_product.OldPrices ,
+                                           tags: _product.tags,
+                                           additionalTopping: _product.additionalTopping,
+                                           catalog_id:id
+                                           }
+                                   )
+                                   setShowProduct(false)
+                                   loadCatalogs()
+                                           
+                               }
+                                   
+                               }
+                                       
+                               }}>
+                                   Добавить
+                               </AddButton> : 
+                               <AddButton 
+                               disabled
+                            >
                                 Добавить
                             </AddButton>
+                           }
                         </AddContainer>
                     </AddCardProduct>
                     {

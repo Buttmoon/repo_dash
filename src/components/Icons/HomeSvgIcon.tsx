@@ -31,7 +31,7 @@ function HomeSvgIcon(props: React.SVGProps<SVGSVGElement>) {
               fontWeight: "bold",
               fontStyle: "normal"
           }}>
-          Главная страница
+          Обновить каталог
           </span>
           </foreignObject>
       <path

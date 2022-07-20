@@ -19,6 +19,7 @@ export class CatalogService {
                  })
         })
     }
+
     public  update( product_id:number|string, payload: any){
         return new Promise((resolve,reject)=>{
             this.private.emit("catalogs.update", { product_id,payload }).then((res)=>{
@@ -34,7 +35,7 @@ export class CatalogService {
             this.private.emit("catalogs.createproduct", {catalog_id, stores_ids,payload }).then((res)=>{
                 console.log(' ')
                 console.log(' ')
-                console.log('res',res)
+                console.log('create: ' , res)
                 resolve(res)
             })
         })
@@ -151,6 +152,32 @@ export class OrderService {
     public async all(){
         return new Promise( ( resolve , reject ) => {
             this.private.emit("claims.all" , {})
+            .then( resolve )
+            .catch( reject )
+        } )
+    }
+}
+
+export class InplaceService {
+    socket:BaseService = new BaseService("login");
+    private:BaseService;
+    ssid: string;
+    constructor(ssid:string){
+    this.ssid = ssid;
+    this.private = new BaseService("private", this.ssid);
+    }
+    public  async list() : Promise<IOrder[]>{
+        return new Promise((resolve, reject)=>{
+                this.private.emit("inplace.list", {}).then((res : IOrder[])=>{
+                        resolve(res)
+                 }).catch((err) =>{
+                     console.log(err)
+                 })
+        })
+    }
+    public async all(){
+        return new Promise( ( resolve , reject ) => {
+            this.private.emit("inplace.all" , {})
             .then( resolve )
             .catch( reject )
         } )

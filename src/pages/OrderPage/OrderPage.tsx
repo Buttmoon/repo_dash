@@ -12,8 +12,8 @@ import { Chevron } from "components/Icons/Chevron";
 import { observer } from "mobx-react-lite";
 import { OrderCardModal } from "./OrderCardModal/OrderCardModal";
 import { usePersistentStore } from "store";
-import { IOrder, IOrderDataItem } from "store/order-related-stores/orders";
-import { OrderService } from "services/catalogs.service";
+import { IOrder, IOrderData, IOrderDataItem } from "store/order-related-stores/orders";
+import { InplaceService, OrderService } from "services/catalogs.service";
 import { BaseService } from "services/base.service";
 
 type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' 
@@ -118,32 +118,42 @@ const OrderPage : FC = (  ) => {
     //     return resp
     // }
 
+    const getInplaceList = async () => {
+        const inplaceService = new InplaceService(store.machine.ssid);
+        const inplaceList  = await inplaceService.list()
+        
+    }
+
     const getOrderList = async () => {
-        console.log( "GetOrderList pre-orderList" ,  )
+        //console.log( "GetOrderList pre-orderList" ,  )
         const orderList : any = await orderService.all()
-        console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
+
+       console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
         const newOrderList = [];
 
-        console.log( "GetOrderList" )
+        //console.log( "GetOrderList" )
 
         for( const order of orderList )
         {
+            let items = []
             order.data = JSON.parse( order.data );
-            const items = order.data.items.map( ( it : IOrderDataItem )  => ({
-                        extra_id: it.extra_id,
-                        pickup_point: it.pickup_point,
-                        droppof_point: it.droppof_point,
-                        title: it.title.split("+")[0].trim(),
-                        toppings : it.title.split("+").slice(1),
-                        cost_value: it.cost_value,
-                        cost_currency: it.cost_currency,
-                        quantity: it.quantity
-            }) )
+            if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items )  ){
+                items = order.data.items.map( ( it : IOrderDataItem )  => ({
+                            extra_id: it.extra_id,
+                            pickup_point: it.pickup_point,
+                            droppof_point: it.droppof_point,
+                            title: it.title.split("+")[0].trim(),
+                            toppings : it.title.split("+").slice(1),
+                            cost_value: it.cost_value,
+                            cost_currency: it.cost_currency,
+                            quantity: it.quantity
+                }) )
+            }
 
-            newOrderList.push({
-                id :  order.id ,
-                claim_id : order.claimid,
-                data :  {
+            let data  = {}
+            if ( order.data.hasOwnProperty("id") )
+            {
+                data = {
                     id : order.data.id,
                     corp_client_id : order.data.corp_client_id,
                     items : items,
@@ -151,10 +161,28 @@ const OrderPage : FC = (  ) => {
                     status : order.data.status,
                     error_messages : order.data.error_messages,
                     created_at : new Date(order.data.created_ts),
-                },
-                totalPrice : order.data.items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ),
+                } 
+            }
+            else
+            {
+                data = {
+                    id : "",
+                    corp_client_id : "",
+                    items : [],
+                    current_point_id : 0,
+                    status : "",
+                    error_messages : [ {  code : "0x00000" , message : "Test Error" } ],
+                    created_at : new Date(),
+                }as IOrderData
+            }
+
+            newOrderList.push({
+                id :  order.id ,
+                claim_id : order.claimid,
+                data,
+                totalPrice : items.length ? items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ) : 0,
                 comment : "",
-                type : "",
+                type : "Доставка",
                 // user : {
                 //     id : order.user.id,
                 //     phone : order.user.phone,
@@ -165,23 +193,24 @@ const OrderPage : FC = (  ) => {
                     phone : "123123123",
                     username : "12e123123"
                 },
-                pickup_code : order.data.route_points[0].pickup_code,
+                pickup_code : order?.data.hasOwnProperty("route_points") ? order.data.route_points[0].pickup_code : "",
             })
         }
         const diffList : IOrder[] = store.orderStore.setList(newOrderList);
         console.log("DiffList" , diffList)
         const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
-        if( diffList.length ){
-            setShowedOrders( store.orderStore.list )
-        }
+        
+        switchOrders()
         for( const d_order of diffList )
         {
+            console.log( d_order )
             if( !( d_order.id in printedLabelsIds ) )
             {
+                console.log( "Entrace -------" )
                 for( const orderItem of d_order.data.items )
                 {
                     try{
-                        await fetch( "http://127.0.0.1:9955/print" , {
+                        const a = await fetch( "http://127.0.0.1:9955/print" , {
                             method : "POST",
                             body : JSON.stringify({
                                 orderNumber: d_order.id,
@@ -190,8 +219,9 @@ const OrderPage : FC = (  ) => {
                                 toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
                             })
                         } )
+                        console.log(a);
                     }catch(ex){
-                        console.log("Print Error")
+                        console.log("Print Error--------------")
                     }
                 }
             }

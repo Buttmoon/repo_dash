@@ -10,6 +10,7 @@ import { Banners } from "./banners-related-stores/banners";
 import { Shops } from "./shops-related-stores/Shops";
 import { Cards } from "./card-related-stores/cards";
 import { OrderList } from "./order-related-stores/orders";
+import { InplaceList } from "./inplace-related-stores/inplace";
 
 export type IRootStore = Instance<typeof RootStore>
 
@@ -18,7 +19,8 @@ const initialState = {
     cardsStore:{},
     catalogsStore:{},
     BannersStore:{},
-    ShopsStore:{}
+    ShopsStore:{},
+    InplaceStore:{}
 }
 export const RootStore = types.model('RootStore', {
     machine: types.optional(MachineModel, {} as any),
@@ -27,7 +29,8 @@ export const RootStore = types.model('RootStore', {
     catalogsStore:types.optional(Catalogs, {} as any),
     BannersStore:types.optional(Banners, {} as any),
     ShopsStore:types.optional(Shops, {}),
-    orderStore : types.optional( OrderList , { list : [] } )
+    orderStore : types.optional( OrderList , { list : [] } ),
+    InplaceStore: types.optional(InplaceList, {list : [] })
 
 }).actions((self)=>({
     hydrate:()=>{

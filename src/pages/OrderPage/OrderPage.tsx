@@ -129,8 +129,22 @@ const OrderPage : FC = (  ) => {
     
     const getInplaceList = async () => {
         const inplaceList = await inplaceService.list()
-        console.log( `getInplaceList post-inplaceList ${new Date()} ` , inplaceList )
-        const newInplaceList =[]
+        console.log('yeap')
+        for(const inplace_order of inplaceList){
+            let items = [];
+            if(inplace_order.status == 'accepted'){
+                inplace_order.data = JSON.parse(JSON.parse(inplace_order.data))
+                store.InplaceStore.setList(inplace_order)
+            }
+        }
+        const acceptedInplaceOrders = store.InplaceStore.ListInplaceOrder();
+        Array.isArray(acceptedInplaceOrders) && acceptedInplaceOrders.map((e)=>{
+            store.InplaceStore.UpdateProductStatus(e.uuid,'printed')
+        })
+        console.log('checking for save',acceptedInplaceOrders)
+
+        
+        // const update = await inplaceService.update(uuid,data,status)
         
     }
     const getOrderList = async () => {
@@ -139,10 +153,10 @@ const OrderPage : FC = (  ) => {
         const orderAll : any = await orderService.all()
 
        console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
-       Array.isArray(orderAll) && orderAll.map((e)=>{
-       console.log( `GetOrderAll post-orderList ${new Date()} ` , JSON.parse(e.data) )
+    //    Array.isArray(orderAll) && orderAll.map((e)=>{
+    //    console.log( `GetOrderAll post-orderList ${new Date()} ` , JSON.parse(e.data) )
 
-       })
+    //    })
        const newOrderList = [];
 
        
@@ -157,7 +171,7 @@ const OrderPage : FC = (  ) => {
                             extra_id: it.extra_id,
                             pickup_point: it.pickup_point,
                             droppof_point: it.droppof_point,
-                            title: it.title.split("+")[0].trim(),
+                            title: it.title.split("+")[0].trim() + ' ' + 'DEL',
                             toppings : it.title.split("+").slice(1),
                             cost_value: it.cost_value,
                             cost_currency: it.cost_currency,
@@ -266,9 +280,8 @@ const OrderPage : FC = (  ) => {
 
     // Раскоментируешъ как переделаешь обратно на DiffList
     useEffect( () => {
-        // AudioPlay();
         console.log('Waiting for orders')
-        setInterval(  getOrderList , 60 * 1000  )
+        // setInterval(  getOrderList , 60 * 1000  )
         setInterval(  getInplaceList , 60 * 1000  )
     } )
 

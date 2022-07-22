@@ -29,7 +29,7 @@ export const CatalogsPage = observer(({ match, location, history, ...props }: an
     }
 
     useEffect(() => {
-        
+
 }
     , [])
     return (

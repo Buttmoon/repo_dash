@@ -271,6 +271,7 @@
     "react-slide-routes": "^2.0.0",
     "regenerator-runtime": "^0.13.9",
     "socket.io-client": "2",
+    "use-sound": "^4.0.1",
     "xlsx": "^0.17.4"
   },
   "devEngines": {

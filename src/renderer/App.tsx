@@ -171,11 +171,11 @@ const OrderLoads = async () =>{
             <>
               <Menu />
               <Switch>
-                <Route exact path={"/"} component={withRouter(OrderPage)}/>
+                <Route exact path={"/"} component={withRouter(CatalogPage)}/>
                 <Route exact path="/catlg" component={withRouter(CatalogsPage)} />
                 <Route exact path={"/catlg/:id"} component={withRouter(CatalogPage)} />
                 <Route exact path={"/orders"} component={withRouter(OrderPage)}/>
-                <Redirect exact to="/orders" />
+                <Redirect exact to="/catlg" />
               </Switch>
             </>
             :

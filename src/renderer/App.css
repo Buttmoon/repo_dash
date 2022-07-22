@@ -16,12 +16,12 @@
 :root{
     font-family: 'Roboto-Regular';
     font-style: normal;
-    user-select: none;
+    /* user-select: none; */
 }
 
 * {
-    user-select: none;
-    -webkit-user-drag: none;
+    /* user-select: none; */
+    /* -webkit-user-drag: none; */
 }
 /* ::-webkit-scrollbar{
     width : 12px;
@@ -40,16 +40,16 @@
     border-radius: 37px;
 } */
 .draggable {
-    -webkit-user-select: none;
-    user-select: none;
-    -webkit-app-region: drag;
+    /* -webkit-user-select: none; */
+    /* user-select: none; */
+    /* -webkit-app-region: drag; */
   }
 
 .base-container p {
-    user-select: none;
+    /* user-select: none; */
 }
 .base-container span {
-    user-select: none;
+    /* user-select: none; */
 }
 .ml-10{
     margin-left: 10px;

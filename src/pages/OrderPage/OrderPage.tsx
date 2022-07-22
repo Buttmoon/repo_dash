@@ -2,9 +2,8 @@
 import { ExportButton } from "components/ExportButton/ExportButton";
 import { EditIcon } from "components/Icons/EditIcon";
 import { SearchBar } from "components/SearchBar/SearchBar";
-import React, { FC, useEffect, useState } from "react";
-
-
+import React, { FC, useEffect, useState,Component } from "react";
+import useSound from "use-sound";
 import './OrderPage.css'
 import { OrderTableRow } from "./OrderTableRow/OrderTableRow";
 import { OrderPagePagination } from "./OrderPagePagination/OrderPagePagination";
@@ -15,13 +14,16 @@ import { usePersistentStore } from "store";
 import { IOrder, IOrderData, IOrderDataItem } from "store/order-related-stores/orders";
 import { InplaceService, OrderService } from "services/catalogs.service";
 import { BaseService } from "services/base.service";
+// import yameto from "../../assets/yameto.mp3";
 
+// import "../../../assets/yameto.mp3"
 type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' 
 
 const OrderPage : FC = (  ) => {
 
     const store = usePersistentStore();
     const orderService = new OrderService( store.machine.ssid );
+    const inplaceService = new InplaceService(store.machine.ssid);
 
     const [ searchValue , setSearchValue ] = useState<string>('');
     const [ showedOrders , setShowedOrders ] = useState<IOrder[]>([])
@@ -40,6 +42,13 @@ const OrderPage : FC = (  ) => {
 
     const [ page , setPage ] = useState<number>(1);
     const [ count , setCount ] = useState<number>(12);
+
+    function Notification(){
+        const player = new Audio("https://zvukogram.com/mp3/cats/1363/yamete_kudasai.mp3")
+        console.log('try to sound')
+        player.play().catch((e)=>console.log('error:',e))
+        return 
+    }
 
     const sortOrdersBy = ( sortProp : string , sortTypeState : boolean , setSortTypeState : React.Dispatch<React.SetStateAction<boolean>> ) => {
         if(  sortProp in  showedOrders[0] && showedOrders.length > 1)
@@ -117,27 +126,33 @@ const OrderPage : FC = (  ) => {
     //     }
     //     return resp
     // }
-
+    
     const getInplaceList = async () => {
-        const inplaceService = new InplaceService(store.machine.ssid);
-        const inplaceList  = await inplaceService.list()
+        const inplaceList = await inplaceService.list()
+        console.log( `getInplaceList post-inplaceList ${new Date()} ` , inplaceList )
+        const newInplaceList =[]
         
     }
-
     const getOrderList = async () => {
         //console.log( "GetOrderList pre-orderList" ,  )
-        const orderList : any = await orderService.all()
+        const orderList : any = await orderService.list()
+        const orderAll : any = await orderService.all()
 
        console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
-        const newOrderList = [];
+       Array.isArray(orderAll) && orderAll.map((e)=>{
+       console.log( `GetOrderAll post-orderList ${new Date()} ` , JSON.parse(e.data) )
 
+       })
+       const newOrderList = [];
+
+       
         //console.log( "GetOrderList" )
 
         for( const order of orderList )
         {
             let items = []
             order.data = JSON.parse( order.data );
-            if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items )  ){
+            if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items ) && order.data.eta  ){
                 items = order.data.items.map( ( it : IOrderDataItem )  => ({
                             extra_id: it.extra_id,
                             pickup_point: it.pickup_point,
@@ -151,7 +166,7 @@ const OrderPage : FC = (  ) => {
             }
 
             let data  = {}
-            if ( order.data.hasOwnProperty("id") )
+            if ( order.data.hasOwnProperty("id")  && order.data.hasOwnProperty('items'))
             {
                 data = {
                     id : order.data.id,
@@ -163,19 +178,19 @@ const OrderPage : FC = (  ) => {
                     created_at : new Date(order.data.created_ts),
                 } 
             }
-            else
-            {
-                data = {
-                    id : "",
-                    corp_client_id : "",
-                    items : [],
-                    current_point_id : 0,
-                    status : "",
-                    error_messages : [ {  code : "0x00000" , message : "Test Error" } ],
-                    created_at : new Date(),
-                }as IOrderData
-            }
-
+            // else
+            // {
+            //     data = {
+            //         id : "",
+            //         corp_client_id : "",
+            //         items : [],
+            //         current_point_id : 0,
+            //         status : "",
+            //         error_messages : [ {  code : "0x00000" , message : "Test Error" } ],
+            //         created_at : new Date(),
+            //     }as IOrderData
+            // }
+            if(data && data.hasOwnProperty('status'))
             newOrderList.push({
                 id :  order.id ,
                 claim_id : order.claimid,
@@ -196,47 +211,68 @@ const OrderPage : FC = (  ) => {
                 pickup_code : order?.data.hasOwnProperty("route_points") ? order.data.route_points[0].pickup_code : "",
             })
         }
-        const diffList : IOrder[] = store.orderStore.setList(newOrderList);
-        console.log("DiffList" , diffList)
-        const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
         
-        switchOrders()
-        for( const d_order of diffList )
+        const diffList : IOrder[]  = store.orderStore.setList(newOrderList);
+        console.log("DiffList" , diffList)
+        console.log("DiffList" , newOrderList)
+        const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
+
+        switchOrders("все" , null , 1)
+        
+    
+        // for( const d_order of newOrderList )
+        //for testing newOrderList ,after dis  use printedLabelIds
+        if(diffList && diffList.length > 0)
+        for( const d_order of  diffList )
         {
-            console.log( d_order )
-            if( !( d_order.id in printedLabelsIds ) )
-            {
+            // if( !( d_order.id in printedLabelsIds ) )
+            // {
+                console.log( d_order )
+
                 console.log( "Entrace -------" )
+                if( !( d_order.id in printedLabelsIds ))
                 for( const orderItem of d_order.data.items )
                 {
-                    try{
-                        const a = await fetch( "http://127.0.0.1:9955/print" , {
-                            method : "POST",
-                            body : JSON.stringify({
-                                orderNumber: d_order.id,
-                                numberOfItemsInOrder: d_order.data.items.length,
-                                productName: orderItem.title,
-                                toppingList: orderItem.toppings.map( oi => ({ name : oi , count : 1 }) )
-                            })
-                        } )
-                        console.log(a);
-                    }catch(ex){
-                        console.log("Print Error--------------")
+                    console.log('d_order.data.items.quantity',orderItem.quantity ,' : ', orderItem)
+                    for(let  quantity=0; quantity<orderItem.quantity;quantity++){
+                        console.log(quantity)
+                        try{
+                            Notification();
+                            console.log(quantity , d_order)
+                            console.log('pechat')
+                            const a = await fetch( "http://localhost:9955/print" , {
+                                method : "POST",
+                                mode : "no-cors",
+                                body : JSON.stringify({
+                                    orderNumber: d_order.pickup_code ,
+                                    numberOfItemsInOrder: d_order.data.items.length,
+                                    productName: orderItem.title,
+                                    toppingList: Array.isArray(orderItem.toppings) ?  orderItem.toppings.map( oi => ({ name : oi , count : 1 }) ) : null
+                                })
+                            } )
+                            console.log(a);
+                        }catch(ex){
+                            console.log("Print Error--------------",ex)
+                        }
                     }
                 }
-            }
+            // }
         }
     }
 
-    const emittor = new BaseService("private" , store.machine.ssid);
-
-    setInterval( () => getOrderList() , 30 * 1000 )
-
-    useEffect( () => {
-        emittor.emit("user.getlist" , console.log ).catch(console.log).then(console.log)
-    }, [] )
-
     useEffect( () => switchOrders('все' , null , 1) , [] );
+    // useEffect( () => {getOrderList()} , [] )
+    
+
+    // Раскоментируешъ как переделаешь обратно на DiffList
+    useEffect( () => {
+        // AudioPlay();
+        console.log('Waiting for orders')
+        setInterval(  getOrderList , 60 * 1000  )
+        setInterval(  getInplaceList , 60 * 1000  )
+    } )
+
+
 
 
     return (
@@ -300,6 +336,7 @@ const OrderPage : FC = (  ) => {
                 
                 <div className="order-page--pagination">
                     <OrderPagePagination 
+                                        startPage={page}
                                         count = { Math.ceil(store.orderStore.list.length / count)  } 
                                         onPageChanged = { (pageNum) => { setPage(pageNum) ; switchOrders(showedOrderType , searchValue , pageNum ) } } />
                 </div>

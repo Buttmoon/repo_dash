@@ -169,6 +169,7 @@ export class InplaceService {
     public  async list() : Promise<IOrder[]>{
         return new Promise((resolve, reject)=>{
                 this.private.emit("inplace.list", {}).then((res : IOrder[])=>{
+                        console.log('inplace',res)
                         resolve(res)
                  }).catch((err) =>{
                      console.log(err)

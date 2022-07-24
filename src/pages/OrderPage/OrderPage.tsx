@@ -138,9 +138,10 @@ const OrderPage : FC = (  ) => {
             }
         }
         const acceptedInplaceOrders = store.InplaceStore.ListInplaceOrder();
-        Array.isArray(acceptedInplaceOrders) && acceptedInplaceOrders.map((e)=>{
-            store.InplaceStore.UpdateProductStatus(e.uuid,'printed')
-        })
+        // make it all printed
+        // Array.isArray(acceptedInplaceOrders) && acceptedInplaceOrders.map((e)=>{
+        //     store.InplaceStore.UpdateProductStatus(e.uuid,'printed')
+        // })
         console.log('checking for save',acceptedInplaceOrders)
 
         

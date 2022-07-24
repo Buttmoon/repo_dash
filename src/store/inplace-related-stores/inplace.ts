@@ -64,11 +64,7 @@ export const InplaceList = types.model("InplaceList",{
             })
         }
         if(number){
-            console.log(number , status)
-            console.log('')
             self.list[number].status = status;
-            console.log(self.list[number].status)
-
         }
     }
 })).views((self)=>({

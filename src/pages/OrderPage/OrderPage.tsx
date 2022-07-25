@@ -17,7 +17,7 @@ import { BaseService } from "services/base.service";
 // import yameto from "../../assets/yameto.mp3";
 
 // import "../../../assets/yameto.mp3"
-type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' 
+type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' | 'с собой'
 
 const OrderPage : FC = (  ) => {
 
@@ -80,25 +80,18 @@ const OrderPage : FC = (  ) => {
         }
     }
     
-
-    
-
     const switchOrders = ( orderType : OrderType = 'все' , searchQuery ?: string , pageNum ?: number ) => {
         
         setShowedOrderType( orderType );
 
         let filteredArray : IOrder[] = [];
-
-
-        
-
-
         switch(orderType)
         {
             case 'все' : filteredArray = store.orderStore.list ; break
             case 'отменено' : filteredArray =  store.orderStore.getCancelled() ; break;
             case 'доставлено' : filteredArray =  store.orderStore.getDelivered()  ; break;
             case 'в доставке' : filteredArray =  store.orderStore.getInDelivery()  ; break;
+            // case 'С собой':
         }
 
         if( searchQuery )
@@ -110,30 +103,13 @@ const OrderPage : FC = (  ) => {
         
         
 
-    }
-
-
-    // const prettyData = (  ) => {
-    //     const resp = [];
-    //     for( const order of store.orderStore.list )
-    //     {
-    //         resp.push( {
-    //             ...order,
-    //             type : order.type.name,
-    //             status : order.status.name,
-    //             products : order.products.map( prod => prod.product.name ).join(',')  
-    //         } )
-    //     }
-    //     return resp
-    // }
-    
+    }    
     const getInplaceList = async () => {
         const inplaceList = await inplaceService.list()
         console.log('yeap')
         for(const inplace_order of inplaceList){
             let items = [];
             let json_data = inplace_order.data;
-            // console.log(json_data)
             if(inplace_order.status == 'accepted'){
                 inplace_order.data = JSON.parse(JSON.parse(inplace_order.data))
                 store.InplaceStore.setList(inplace_order,json_data)
@@ -143,24 +119,15 @@ const OrderPage : FC = (  ) => {
         const acceptedInplaceOrders2 = store.InplaceStore.ListOfCurrentStatus('printed');
         const update = (uuid,data,status) =>{
             let _answer = inplaceService.update(uuid,data,status)
-            // console.log(_answer)
         }
-        // make it all printed
-        Array.isArray(inplaceList) && inplaceList.map((e)=>{
-            console.log('----check')
-            console.log('----check')
-            console.log('----check')
-            console.log('----check')
-            // update(e.uuid,e.data,'printed')
-            store.InplaceStore.UpdateProductStatus(e.uuid,'printed')
-        })
+        // Array.isArray(inplaceList) && inplaceList.map((e)=>{
+        //     store.InplaceStore.UpdateProductStatus(e.uuid,'printed')
+        // })
 
         for(const order of acceptedInplaceOrders ){
-            // console.log(order)
             let quantity = 0;
             let items = [];
             for(const product of order.data.items){
-                // console.log(product.count)
                 quantity += product.count;
                 let toppings = [];
                 if(Array.isArray(product.options))
@@ -178,7 +145,6 @@ const OrderPage : FC = (  ) => {
                 items.push({
                     count: product.count,
                     orderNumber: order.data.orderid ,
-                    // numberOfItemsInOrder: d_order.data.items.length,
                     productName: product.name,
                     toppingList: toppings ? toppings : null
                 })
@@ -199,37 +165,20 @@ const OrderPage : FC = (  ) => {
                         //         toppingList: print.toppingList
                         //     })
                         // } )
-
-                        // console.log(a);
                     }catch(ex){
                         console.log("Print Error--------------",ex)
                     }
                 }
             }
             store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
-        
         }
-        console.log(store.InplaceStore.ListInplaceOrder())
-
-        console.log('sss')
-        // const update = await inplaceService.update(uuid,data,status)
-        
     }
     const getOrderList = async () => {
-        //console.log( "GetOrderList pre-orderList" ,  )
         const orderList : any = await orderService.list()
         const orderAll : any = await orderService.all()
 
        console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
-    //    Array.isArray(orderAll) && orderAll.map((e)=>{
-    //    console.log( `GetOrderAll post-orderList ${new Date()} ` , JSON.parse(e.data) )
-
-    //    })
        const newOrderList = [];
-
-       
-        //console.log( "GetOrderList" )
-
         for( const order of orderList )
         {
             let items = []
@@ -260,18 +209,6 @@ const OrderPage : FC = (  ) => {
                     created_at : new Date(order.data.created_ts),
                 } 
             }
-            // else
-            // {
-            //     data = {
-            //         id : "",
-            //         corp_client_id : "",
-            //         items : [],
-            //         current_point_id : 0,
-            //         status : "",
-            //         error_messages : [ {  code : "0x00000" , message : "Test Error" } ],
-            //         created_at : new Date(),
-            //     }as IOrderData
-            // }
             if(data && data.hasOwnProperty('status'))
             newOrderList.push({
                 id :  order.id ,
@@ -301,27 +238,16 @@ const OrderPage : FC = (  ) => {
 
         switchOrders("все" , null , 1)
         
-    
-        // for( const d_order of newOrderList )
-        //for testing newOrderList ,after dis  use printedLabelIds
         if(diffList && diffList.length > 0)
         for( const d_order of  diffList )
         {
-            // if( !( d_order.id in printedLabelsIds ) )
-            // {
-                console.log( d_order )
-
-                console.log( "Entrace -------" )
                 if( !( d_order.id in printedLabelsIds ))
                 for( const orderItem of d_order.data.items )
                 {
-                    console.log('d_order.data.items.quantity',orderItem.quantity ,' : ', orderItem)
                     for(let  quantity=0; quantity<orderItem.quantity;quantity++){
                     
                         try{
                             Notification();
-                            console.log(quantity , d_order)
-                            console.log('pechat')
                             const a = await fetch( "http://localhost:9955/print" , {
                                 method : "POST",
                                 mode : "no-cors",
@@ -332,23 +258,16 @@ const OrderPage : FC = (  ) => {
                                     toppingList: Array.isArray(orderItem.toppings) ?  orderItem.toppings.map( oi => ({ name : oi , count : 1 }) ) : null
                                 })
                             } )
-                            console.log(a);
                         }catch(ex){
                             console.log("Print Error--------------",ex)
                         }
                     }
                 }
-            // }
         }
     }
 
     useEffect( () => switchOrders('все' , null , 1) , [] );
-    // useEffect( () => {getOrderList()} , [] )
-    
-
-    // Раскоментируешъ как переделаешь обратно на DiffList
     useEffect( () => {
-        console.log('Waiting for orders')
         // setInterval(  getOrderList , 60 * 1000  )
         setInterval(  getInplaceList , 60 * 1000  )
     } )
@@ -383,6 +302,7 @@ const OrderPage : FC = (  ) => {
                         <div className={ showedOrderType === 'отменено' ?  "tab selected" : "tab" } onClick = { () => switchOrders('отменено' , searchValue, 1) } > Отмененные </div>
                         <div className={ showedOrderType === 'доставлено' ?  "tab selected" : "tab" } onClick = { () => switchOrders('доставлено' , searchValue, 1) } > Доставленные </div>
                         <div className={ showedOrderType === 'в доставке' ?  "tab selected" : "tab" } onClick = { () => switchOrders('в доставке' , searchValue, 1) } > В Доставке </div>
+                        <div className={ showedOrderType === 'с собой' ?  "tab selected" : "tab" } onClick = { () => switchOrders('с собой' , searchValue, 1) } > С собой </div>
                     </div>
 
                     <table>

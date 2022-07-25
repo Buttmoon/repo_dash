@@ -176,14 +176,33 @@ export class InplaceService {
                  })
         })
     }
-    public  async update(uuid:string,data:any,status:string) : Promise<any>{
-        let payload = {
-            data:data,
-            status:status
-        }
+    public  async update(uuid:string,data:any|null,status:string) : Promise<any>{
+        let payload ;
+        if(data == null)
+            payload = {
+                data:data,
+                status:status
+            }
+        else
+            payload ={
+                status:status
+            }
         return new Promise((resolve, reject)=>{
                 this.private.emit("inplace.update", {uuid,payload}).then((res : any)=>{
                         console.log('inplace update',res)
+                        console.log('inplace update',res)
+                        console.log('-----')
+                        console.log('-----')
+                        console.log('-----')
+                        console.log('-----')
+                        console.log('-----')
+                        console.log('inplace update',res)
+                        console.log('-----')
+                        console.log('-----')
+                        console.log('-----')
+                        console.log('-----')
+                        console.log('-----')
+
                         resolve(res)
                  }).catch((err) =>{
                      console.log(err)

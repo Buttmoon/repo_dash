@@ -132,19 +132,85 @@ const OrderPage : FC = (  ) => {
         console.log('yeap')
         for(const inplace_order of inplaceList){
             let items = [];
+            let json_data = inplace_order.data;
+            // console.log(json_data)
             if(inplace_order.status == 'accepted'){
                 inplace_order.data = JSON.parse(JSON.parse(inplace_order.data))
-                store.InplaceStore.setList(inplace_order)
+                store.InplaceStore.setList(inplace_order,json_data)
             }
         }
-        const acceptedInplaceOrders = store.InplaceStore.ListInplaceOrder();
+        const acceptedInplaceOrders = store.InplaceStore.ListOfCurrentStatus('accepted');
+        const acceptedInplaceOrders2 = store.InplaceStore.ListOfCurrentStatus('printed');
+        const update = (uuid,data,status) =>{
+            let _answer = inplaceService.update(uuid,data,status)
+            // console.log(_answer)
+        }
         // make it all printed
-        // Array.isArray(acceptedInplaceOrders) && acceptedInplaceOrders.map((e)=>{
-        //     store.InplaceStore.UpdateProductStatus(e.uuid,'printed')
-        // })
-        console.log('checking for save',acceptedInplaceOrders)
+        Array.isArray(inplaceList) && inplaceList.map((e)=>{
+            console.log('----check')
+            console.log('----check')
+            console.log('----check')
+            console.log('----check')
+            // update(e.uuid,e.data,'printed')
+            store.InplaceStore.UpdateProductStatus(e.uuid,'printed')
+        })
 
+        for(const order of acceptedInplaceOrders ){
+            // console.log(order)
+            let quantity = 0;
+            let items = [];
+            for(const product of order.data.items){
+                // console.log(product.count)
+                quantity += product.count;
+                let toppings = [];
+                if(Array.isArray(product.options))
+                    for(const options of product.options){
+                        toppings.push({
+                            name:options.name,
+                            count:1,
+                        })
+                    }
+                else
+                    toppings.push({
+                        name:'Без Топпингов',
+                        count:1
+                    })
+                items.push({
+                    count: product.count,
+                    orderNumber: order.data.orderid ,
+                    // numberOfItemsInOrder: d_order.data.items.length,
+                    productName: product.name,
+                    toppingList: toppings ? toppings : null
+                })
+
+            }
+            for(const print of items){
+                for(let i = 0;i<print.count;i++){
+                    try{
+                        console.log(print)
+                        // Notification();
+                        // const a = await fetch( "http://localhost:9955/print" , {
+                        //     method : "POST",
+                        //     mode : "no-cors",
+                        //     body : JSON.stringify({
+                        //         orderNumber: print.orderNumber,
+                        //         numberOfItemsInOrder: quantity,
+                        //         productName: print.productName,
+                        //         toppingList: print.toppingList
+                        //     })
+                        // } )
+
+                        // console.log(a);
+                    }catch(ex){
+                        console.log("Print Error--------------",ex)
+                    }
+                }
+            }
+            store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
         
+        }
+        console.log(store.InplaceStore.ListInplaceOrder())
+
         // const update = await inplaceService.update(uuid,data,status)
         
     }
@@ -250,7 +316,7 @@ const OrderPage : FC = (  ) => {
                 {
                     console.log('d_order.data.items.quantity',orderItem.quantity ,' : ', orderItem)
                     for(let  quantity=0; quantity<orderItem.quantity;quantity++){
-                        console.log(quantity)
+                    
                         try{
                             Notification();
                             console.log(quantity , d_order)

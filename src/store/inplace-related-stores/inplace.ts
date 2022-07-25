@@ -26,18 +26,23 @@ const InplaceData = types.model("InplaceData",{
 const Inplace = types.model("Inplace",{
     uuid:types.string,
     status:types.string,
-    data:InplaceData
+    data:InplaceData,
+    data2:types.maybeNull(types.string)
 })
 
 interface InplaceType extends Instance<typeof Inplace>{ }
 export const InplaceList = types.model("InplaceList",{
     list: types.optional(types.array(Inplace),[])
 }).actions((self)=>({
-    setList(payload: InplaceType){
-
+    setList(payload: InplaceType ,json_data:string){
         if(isAlive(self)){
             if(self.list.length == 0){
-                self.list.push(payload)
+                self.list.push({
+                    uuid : payload.uuid,
+                    status: payload.status,
+                    data: payload.data,
+                    data2: json_data
+                })
             }else{
                 let bool = true;
                 self.list.map((e)=>{
@@ -45,7 +50,12 @@ export const InplaceList = types.model("InplaceList",{
                         bool = false;
                 })
                 if(bool)
-                    self.list.push(payload)
+                    self.list.push({
+                        uuid : payload.uuid,
+                        status: payload.status,
+                        data: payload.data,
+                        data2: json_data
+                    })
             }
         }
         // console.log('pal',payload)
@@ -54,7 +64,7 @@ export const InplaceList = types.model("InplaceList",{
         isAlive(self) ? self.list = [] as any : null;
       },
     UpdateProductStatus(uuid:string,status:string){
-        console.log(uuid,status)
+        // console.log(uuid,status)
         let number ;
         if(isAlive(self) && self.list && self.list.length > 0){
             self.list.map((e,i)=>{
@@ -64,6 +74,7 @@ export const InplaceList = types.model("InplaceList",{
             })
         }
         if(number){
+            // console.log(self.list[number])
             self.list[number].status = status;
         }
     }
@@ -75,10 +86,10 @@ export const InplaceList = types.model("InplaceList",{
             return []
         }
     },
-    ListOfAccepted(){
+    ListOfCurrentStatus(status:"accepted"|"printed"|"waiting"|"finished"|"cancelled"|"coocking"){
         let product =[] ;
         self.list.map((e)=>{
-            if(e.status == "accepted"){
+            if(e.status == status){
                 product.push(e)
             }
         })

@@ -211,6 +211,7 @@ const OrderPage : FC = (  ) => {
         }
         console.log(store.InplaceStore.ListInplaceOrder())
 
+        console.log('sss')
         // const update = await inplaceService.update(uuid,data,status)
         
     }

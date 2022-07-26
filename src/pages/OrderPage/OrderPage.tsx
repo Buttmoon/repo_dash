@@ -116,7 +116,6 @@ const OrderPage : FC = (  ) => {
             }
         }
         const acceptedInplaceOrders = store.InplaceStore.ListOfCurrentStatus('accepted');
-        const acceptedInplaceOrders2 = store.InplaceStore.ListOfCurrentStatus('printed');
         const update = (uuid,data,status) =>{
             let _answer = inplaceService.update(uuid,data,status)
         }
@@ -170,7 +169,44 @@ const OrderPage : FC = (  ) => {
                     }
                 }
             }
-            store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
+            // store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
+            console.log('orders : ', order)
+            let new_items_list = [];
+            for(const item_c of items){
+                console.log(items)
+            }
+            let new_to_push = {
+                id:0,
+                claim_id:order.uuid,
+                data:{
+                    id:order.data.orderid,
+                    corp_client_id:'---',
+                    // items: 
+                        // extra_id: types.string,
+                        // pickup_point: types.number,
+                        // droppof_point: types.number,
+                        // title: types.string,
+                        // toppings : types.array(types.string),
+                        // cost_value: types.string,
+                        // cost_currency: types.string,
+                        // quantity: types.number
+                    current_point_id:0,
+                    status:order.status,
+                    error_messages:[],
+                    created_at: order.data.date
+                },
+                // totalPrice
+                comment: ' - ',
+                type: 'Самовывоз',
+                user:{
+                    id: 0,
+                    username:order.data.user_name,
+                    phone:order.data.user_phone
+                } ,
+                picup_code:order.data.orderid
+            
+            }
+
         }
     }
     const getOrderList = async () => {

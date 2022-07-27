@@ -304,7 +304,7 @@ const OrderPage : FC = (  ) => {
 
     useEffect( () => switchOrders('все' , null , 1) , [] );
     useEffect( () => {
-        // setInterval(  getOrderList , 60 * 1000  )
+        setInterval(  getOrderList , 60 * 1000  )
         setInterval(  getInplaceList , 60 * 1000  )
     } )
 

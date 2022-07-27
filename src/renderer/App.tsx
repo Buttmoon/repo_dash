@@ -134,9 +134,9 @@ const OrderLoads = async () =>{
   useEffect(() => {
     let rootelem = document.getElementsByClassName("base-container") as any;
     if (online && rootelem[0]) {
-      rootelem[0].style.backgroundColor = "#13202F"
+      rootelem[0].style.backgroundColor = "#FF9153"
     } else {
-      rootelem[0].style.backgroundColor = "#13202F00"
+      rootelem[0].style.backgroundColor = "#FF9153"
     }
     //loading catalogs
     if(online){

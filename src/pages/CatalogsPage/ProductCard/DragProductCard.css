@@ -31,6 +31,8 @@
     /* left: calc( var( --drag-product-card--image-width ) * -0.25); */
     
     border-radius: 24px;
+    width: 240px;
+    height: 210px;
 
     /* width: var( --drag-product-card--image-width ); */
     /* height: var( --drag-product-card--image-height ); */
@@ -49,6 +51,7 @@
     /* background-color: #ccc; */
     width: 100%;
     position: relative;
+    align-items: flex-end;
     left: -35px;
 }
 
@@ -78,7 +81,7 @@
 
 
 .drag-product-card--container .management-items{
-    width: 100%;
+    width:80%;
     /* border: 1px solid red; */
     margin-top: 25px;
 }

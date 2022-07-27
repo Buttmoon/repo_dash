@@ -30,7 +30,7 @@ width: fit-content;
     100% { transform: rotate(360deg); }
   }
 .login-form{
-    background-color: #13202F;
+    background-color: #FF9153;
     border-radius: 40px;
     
     width : 452px;

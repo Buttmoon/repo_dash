@@ -268,8 +268,8 @@ const OrderPage : FC = (  ) => {
         }
         
         const diffList : IOrder[]  = store.orderStore.setList(newOrderList);
-        console.log("DiffList" , diffList)
-        console.log("DiffList" , newOrderList)
+        // console.log("DiffList" , diffList)
+        // console.log("DiffList" , newOrderList)
         const printedLabelsIds : number[] = JSON.parse(localStorage.getItem("printedLabelsIds"));
 
         switchOrders("все" , null , 1)

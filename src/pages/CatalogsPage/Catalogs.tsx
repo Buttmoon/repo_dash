@@ -73,7 +73,7 @@ export const CatalogsPage = observer(({ match, location, history, ...props }: an
                                 
                             }}/>
                             <AddButton 
-                            disabled
+                            // disabled
                             onClick={()=>{
                               let a = catalogsStore.addCatalog(addTitle)
                                         setModalError({

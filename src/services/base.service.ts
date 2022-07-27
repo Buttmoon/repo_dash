@@ -7,7 +7,7 @@ export interface ResponseInterface{
     error ?: any
 }
 
-export type events = 'licence.activate'|'licence.check'|'machine.login'|'catalogs.list'|'store.list'|'banners.list'|'cards.list'| "catalogs.update"|'claims.list'|'catalogs.productstatus'|"catalogs.createproduct"|'catalogs.deleteproduct'| "user.getlist" | "cards.all" | "claims.all" | "inplace.list" |"inplace.update"
+export type events = 'licence.activate'|'licence.check'|'machine.login'|'catalogs.list'|'store.list'|'banners.list'|'cards.list'| "catalogs.update"|'claims.list'|'catalogs.productstatus'|"catalogs.createproduct"|'catalogs.deleteproduct'| "user.getlist" | "cards.all" | "claims.all" | "inplace.list" |"inplace.update"|"catalogs.createcatalog"
 
 export class BaseService{
     ssid : string;

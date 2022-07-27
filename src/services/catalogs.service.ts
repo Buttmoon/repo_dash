@@ -50,6 +50,17 @@ export class CatalogService {
             })
         })
     }
+    public  createCatalog(name:string){
+        return new Promise((resolve,reject)=>{
+            this.private.emit("catalogs.createcatalog", {payload:{
+                name:name
+            }}).then((res)=>{
+                // console.log(' ', product_id)
+                console.log('res',res)
+                resolve(res)
+            })
+        })
+    }
     public ProductStatusCahnge(product_id:string|number,store_id:string|number,status:boolean){
         return new Promise((resolve,reject)=>{
             this.private.emit("catalogs.productstatus", {

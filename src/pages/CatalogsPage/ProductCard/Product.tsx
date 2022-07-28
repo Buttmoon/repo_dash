@@ -91,12 +91,12 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
     let _answer;
 
     // console.log(JSON.stringify(_product.temperature)
-    console.log('prod', getSnapshot(_product.tags));
+    // console.log('prod', getSnapshot(_product.tags));
     let tags = [];
     _product.tags.map((e) => {
-        tags.push({name: e})
-    })
-    console.log(tags)
+      tags.push({ name: e });
+    });
+    // console.log(tags);
     _answer = catalogservise.update(_product.id, {
       name: _product.name,
       cream: JSON.stringify(_product.cream), // default:"[]"
@@ -109,15 +109,9 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
       additionalTopping: _product.additionalTopping,
       status: _product.status,
     });
-    _answer.then(() => {
-      let _list_ = catalogservise.list();
-      _list_.then((res) => {
-        console.log('list', res);
-      });
-    });
-    console.log('');
-    console.log('');
-    console.log('');
+    // console.log('');
+    // console.log('');
+    // console.log('');
   };
   function onDelete(catalog_id, prod_id) {
     console.log(prod_id);

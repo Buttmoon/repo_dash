@@ -170,11 +170,11 @@ const OrderPage : FC = (  ) => {
                 }
             }
             // store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
-            console.log('orders : ', order)
+            // console.log('orders : ', order)
             let new_items_list = [];
-            for(const item_c of items){
-                console.log(items)
-            }
+            // for(const item_c of items){
+            //     console.log(items)
+            // }
             let new_to_push = {
                 id:0,
                 claim_id:order.uuid,

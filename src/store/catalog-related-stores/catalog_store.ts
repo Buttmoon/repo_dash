@@ -300,6 +300,7 @@ const Catalogs = types
                     (p) => p.id == prod_id
                   ).description = payload;
             }
+            break;
           default:
             break;
         }

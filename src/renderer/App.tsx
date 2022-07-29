@@ -52,6 +52,10 @@ export default observer((props) => {
   const orderservice = new OrderService(machine.ssid)
   const stores = usePersistentStore()
 
+  useEffect( () => {
+    stores.orderStore.flush(),
+    stores.InplaceStore.flush()
+  })
   const check = () => {
     FP().then((deviceid) => {
       if (deviceid) {
@@ -68,7 +72,7 @@ export default observer((props) => {
 
   const loadCatalogs = async ()=>{
     let _catalogs = await catalogsservice.list();
-    console.log('catalogs', _catalogs)
+    // console.log('catalogs', _catalogs)
 
    stores.catalogsStore.setCatalogs(_catalogs);
  }
@@ -76,7 +80,7 @@ export default observer((props) => {
   let _stores;
    try {
       _stores = await storesservice.list();
-      console.log('stores', _stores)
+    //   console.log('stores', _stores)
       stores.ShopsStore.pushAllShops(_stores)
    } catch (error) {
      console.log(error)
@@ -105,13 +109,13 @@ const loadCards = async ()=>{
 }
 const OrderLoads = async () =>{
   let _order = await orderservice.list();
-  console.log('_order',_order)
+//   console.log('_order',_order)
 
 }
 
   const checkssid = () => {
     socketIO("private", machine?.ssid).on("tk_save", (res: any) => {
-      console.log(res);
+    //   console.log(res);
       if (res.tk) {
         machine.setSsid(res.tk)
         setOnline(true)
@@ -136,7 +140,7 @@ const OrderLoads = async () =>{
     if (online && rootelem[0]) {
       rootelem[0].style.backgroundColor = "#FF9153"
     } else {
-      rootelem[0].style.backgroundColor = "#FF9153"
+      rootelem[0].style.backgroundColor = "#13202F00"
     }
     //loading catalogs
     if(online){

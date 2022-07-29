@@ -108,6 +108,7 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
       tags: tags,
       additionalTopping: _product.additionalTopping,
       status: _product.status,
+      description: _product.description,
     });
     // console.log('');
     // console.log('');

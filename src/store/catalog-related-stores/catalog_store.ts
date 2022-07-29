@@ -81,7 +81,9 @@ const Catalogs = types
     setCatalogs(payload: any) {
       // console.log(payload)
       try {
-        self.Catalogs = payload;
+        self.Catalogs = payload.sort((a: any, b: any) => {
+            return a.id - b.id
+        });
         return true;
       } catch (error) {
         console.log('setCatalogs error:', error);

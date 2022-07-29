@@ -49,8 +49,18 @@ export const Menu : FC = ( { children , ...props } ) => {
     
     const loadCatalogs = async ()=>{
         let _catalogs = await catalogsservice.list();
-        // console.log('catalogs', _catalogs)
-       stores.catalogsStore.setCatalogs(_catalogs);
+        console.log('---');
+        console.log('---');
+        console.log('---');
+        console.log('---');
+        console.log('---');
+        console.log('catalogs', _catalogs)
+        console.log('---');
+        console.log('---');
+        console.log('---');
+        console.log('---');
+        console.log('---');
+        stores.catalogsStore.setCatalogs(_catalogs);
      }
    
     return (

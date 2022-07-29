@@ -1,4 +1,4 @@
-import { flow, Instance, types , cast } from 'mobx-state-tree';
+import { flow, Instance, types , cast ,isAlive} from 'mobx-state-tree';
 
 
 const User = types.model("User" , {
@@ -34,7 +34,7 @@ const OrderData = types.model("OrderData" , {
 })
 
 export const Order = types.model("Order" , {
-    id : types.number,
+    id : types.optional(types.number,0),
     claim_id : types.string,
     data :  OrderData,
     totalPrice : types.number,
@@ -50,8 +50,12 @@ export const OrderList = types.model("OrderList" , {
     list : types.optional( types.array( Order ) , [] )
 })
 .actions( self => ({
-    setList : ( orderList : IOrder[] ) =>  {
+    setList : ( orderList : any ) =>  {
+            
+            console.log('setup',orderList);
+            
         const diffList = []
+        if(orderList.type != 'Самовывоз' ){
         if( orderList.length > self.list.length )
             {
                 for( let i = 0; i < orderList.length ; i++ )
@@ -89,10 +93,27 @@ export const OrderList = types.model("OrderList" , {
 
         self.list = cast([...self.list , ...diffList]);
         localStorage.setItem("printedLabelsIds" , JSON.stringify( [ ...self.list , ...diffList ].map( i => i.id ) ))
-        return diffList
+        return diffList}
+        else{
+            if(self.list.length == 0){
+                self.list.push(orderList)
+            }else{
+                let bool = true;
+                self.list.map((e)=>{
+                    if(e.claim_id == orderList.claim_id){
+                        bool = false;
+                    }
+                })
+                console.log(bool)
+                if(bool)
+                    self.list.push(orderList)
+            }            
+        }
         
     },
-
+    flush() {
+        isAlive(self) ? self.list = [] as any : null;
+      },
     changeOrderStatus : ( orderId : number , status : OrderStatusType ) => {
         const orderIndex = self.list.findIndex( o => o.id === orderId );
         const order = self.list[orderIndex];
@@ -111,6 +132,10 @@ export const OrderList = types.model("OrderList" , {
     getInDelivery : () => {
         return self.list.filter( item => item.data.status === "pickuped" )
     },
+    getInplace : () =>{
+        return self.list.filter( item => item.type === "Самовывоз" )
+    }
+    ,
     getList : () => {
         return self.list
     }

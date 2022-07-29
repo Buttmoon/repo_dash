@@ -17,7 +17,7 @@ import { BaseService } from "services/base.service";
 // import yameto from "../../assets/yameto.mp3";
 
 // import "../../../assets/yameto.mp3"
-type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' | 'с собой'
+type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' | 'С собой'
 
 const OrderPage : FC = (  ) => {
 
@@ -91,7 +91,7 @@ const OrderPage : FC = (  ) => {
             case 'отменено' : filteredArray =  store.orderStore.getCancelled() ; break;
             case 'доставлено' : filteredArray =  store.orderStore.getDelivered()  ; break;
             case 'в доставке' : filteredArray =  store.orderStore.getInDelivery()  ; break;
-            // case 'С собой':
+            case 'С собой' : filteredArray = store.orderStore.getInplace() ; break;
         }
 
         if( searchQuery )
@@ -105,8 +105,60 @@ const OrderPage : FC = (  ) => {
 
     }    
     const getInplaceList = async () => {
+        let Items_to_Add = [];
         const inplaceList = await inplaceService.list()
         console.log('yeap')
+        inplaceList.map((e)=>{
+                let totalPrice = 0;
+                let push_items = [];
+                let a = JSON.parse(JSON.parse(e.data))
+                if(Array.isArray(a.items)){
+                    a.items.map((i)=>{
+                        let options = [];
+                        i.options.map((o)=>{
+                            options.push(o.name)
+                        })
+                        push_items.push({
+                            extra_id: i.product_id,
+                            pickup_point: 0,
+                            droppof_point: 0,
+                            title: i.name,
+                            toppings : options,
+                            cost_value:i.price,
+                            cost_currency: 'RUB',
+                            quantity: i.count
+                        })
+                        console.log(i.price)
+                        totalPrice += Number(i.price)
+                    })
+                }
+                let ad = {
+                    id:19990,
+                    claim_id:e.uuid,
+                    data:{
+                        id:a.orderid,
+                        corp_client_id:'---',
+                        items:push_items,
+                        current_point_id:0,
+                        status:e.status,
+                        error_messages:[],
+                        created_at: new Date()
+                    },
+                    totalPrice:totalPrice,
+                    comment:'---',
+                    type: 'Самовывоз',
+                    user:{
+                        id:0,
+                        username:a.user_name,
+                        phone:a.user_phone
+                    },
+                    pickup_code:a.orderid
+                }
+                
+                store.orderStore.setList(ad)
+
+        })
+
         for(const inplace_order of inplaceList){
             let items = [];
             let json_data = inplace_order.data;
@@ -170,44 +222,17 @@ const OrderPage : FC = (  ) => {
                 }
             }
             // store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
-            console.log('orders : ', order)
-            let new_items_list = [];
-            for(const item_c of items){
-                console.log(items)
-            }
-            let new_to_push = {
-                id:0,
-                claim_id:order.uuid,
-                data:{
-                    id:order.data.orderid,
-                    corp_client_id:'---',
-                    // items: 
-                        // extra_id: types.string,
-                        // pickup_point: types.number,
-                        // droppof_point: types.number,
-                        // title: types.string,
-                        // toppings : types.array(types.string),
-                        // cost_value: types.string,
-                        // cost_currency: types.string,
-                        // quantity: types.number
-                    current_point_id:0,
-                    status:order.status,
-                    error_messages:[],
-                    created_at: order.data.date
-                },
-                // totalPrice
-                comment: ' - ',
-                type: 'Самовывоз',
-                user:{
-                    id: 0,
-                    username:order.data.user_name,
-                    phone:order.data.user_phone
-                } ,
-                picup_code:order.data.orderid
-            
-            }
-
         }
+        console.log('===');
+        console.log('===');
+        console.log('===');
+        console.log('===');
+        
+        console.log(store.orderStore.getList());
+        console.log('===');
+        console.log('===');
+        console.log('===');
+        
     }
     const getOrderList = async () => {
         const orderList : any = await orderService.list()
@@ -304,7 +329,9 @@ const OrderPage : FC = (  ) => {
 
     useEffect( () => switchOrders('все' , null , 1) , [] );
     useEffect( () => {
-        setInterval(  getOrderList , 60 * 1000  )
+        console.log('tik tik');
+        
+        // setInterval(  getOrderList , 60 * 1000  )
         setInterval(  getInplaceList , 60 * 1000  )
     } )
 
@@ -338,7 +365,7 @@ const OrderPage : FC = (  ) => {
                         <div className={ showedOrderType === 'отменено' ?  "tab selected" : "tab" } onClick = { () => switchOrders('отменено' , searchValue, 1) } > Отмененные </div>
                         <div className={ showedOrderType === 'доставлено' ?  "tab selected" : "tab" } onClick = { () => switchOrders('доставлено' , searchValue, 1) } > Доставленные </div>
                         <div className={ showedOrderType === 'в доставке' ?  "tab selected" : "tab" } onClick = { () => switchOrders('в доставке' , searchValue, 1) } > В Доставке </div>
-                        <div className={ showedOrderType === 'с собой' ?  "tab selected" : "tab" } onClick = { () => switchOrders('с собой' , searchValue, 1) } > С собой </div>
+                        <div className={ showedOrderType === 'С собой' ?  "tab selected" : "tab" } onClick = { () => switchOrders('С собой' , searchValue, 1) } > С собой </div>
                     </div>
 
                     <table>

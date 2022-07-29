@@ -43,7 +43,6 @@ export default observer((props) => {
 
   const [themeName, setThemeName] = useState<"main" | "dark" | "light">('main');
   const [online, setOnline] = useState<boolean>(false);
-  const store = usePersistentStore();
   const { machine, hydrate } = usePersistentStore();
   const catalogsservice =  new CatalogService(machine.ssid);
   const storesservice = new StoresService(machine.ssid);
@@ -51,6 +50,9 @@ export default observer((props) => {
   const cardsservice = new CardsService(machine.ssid)
   const orderservice = new OrderService(machine.ssid)
   const stores = usePersistentStore()
+
+  //seting up Kostil
+  // stores.KastilStore.setKastil()
 
   useEffect( () => {
     stores.orderStore.flush(),

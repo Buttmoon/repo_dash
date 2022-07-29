@@ -115,9 +115,10 @@ export const OrderList = types.model("OrderList" , {
                     if(change_status){
                         self.list[change_status.number].data.status = change_status.status
                     }
-    
-                    if(bool)
+                    console.log(orderList)
+                    if(bool){
                         self.list.push(orderList)
+                    }
                 }           
             } 
         }

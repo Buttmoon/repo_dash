@@ -49,17 +49,6 @@ export const Menu : FC = ( { children , ...props } ) => {
     
     const loadCatalogs = async ()=>{
         let _catalogs = await catalogsservice.list();
-        console.log('---');
-        console.log('---');
-        console.log('---');
-        console.log('---');
-        console.log('---');
-        console.log('catalogs', _catalogs)
-        console.log('---');
-        console.log('---');
-        console.log('---');
-        console.log('---');
-        console.log('---');
         stores.catalogsStore.setCatalogs(_catalogs);
      }
    
@@ -98,11 +87,11 @@ export const Menu : FC = ( { children , ...props } ) => {
                         </div>
                     </Link>
 
-                    <Link to="/" onDragStart = { cancelDragging } >
+                    {/* <Link to="/" onDragStart = { cancelDragging } >
                         <div className={ selectedItem === 'Приложение' ? "menu--item selected ml-10" : "menu--item ml-10" } onClick={() => setSelectedItem('Приложение')}>
                              <span>Приложение</span> 
                         </div>
-                    </Link>
+                    </Link> */}
 
                     {/* <Link to="/" onDragStart = { cancelDragging } >
                         <div className={ selectedItem === 'Доставка' ? "menu--item selected ml-10" : "menu--item ml-10" } onClick={() => setSelectedItem('Доставка')}>

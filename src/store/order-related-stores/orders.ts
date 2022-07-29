@@ -95,19 +95,31 @@ export const OrderList = types.model("OrderList" , {
         localStorage.setItem("printedLabelsIds" , JSON.stringify( [ ...self.list , ...diffList ].map( i => i.id ) ))
         return diffList}
         else{
-            if(self.list.length == 0){
-                self.list.push(orderList)
-            }else{
-                let bool = true;
-                self.list.map((e)=>{
-                    if(e.claim_id == orderList.claim_id){
-                        bool = false;
-                    }
-                })
-                console.log(bool)
-                if(bool)
+            if(orderList.data){
+                if(self.list.length == 0){
                     self.list.push(orderList)
-            }            
+                }else{
+                    let bool = true;
+                    let change_status:any;
+                    self.list.map((e,i)=>{
+                        if(e.claim_id == orderList.claim_id){
+                            if(e.data.status != orderList.data.status){
+                                change_status = {
+                                    status: orderList.data.status,
+                                    number: i
+                                }
+                            }
+                            bool = false;
+                        }
+                    })
+                    if(change_status){
+                        self.list[change_status.number].data.status = change_status.status
+                    }
+    
+                    if(bool)
+                        self.list.push(orderList)
+                }           
+            } 
         }
         
     },
@@ -120,6 +132,17 @@ export const OrderList = types.model("OrderList" , {
 
         order.data.status = status
         self.list[orderIndex] = order;
+    },
+    UpdateStatusInplace(uuid,type,status,){
+        if(type === 'Самовывоз'){
+            console.log(status)
+            const orderIndex = self.list.findIndex( e => e.claim_id == uuid)
+            const order = self.list[orderIndex]
+            
+            order.data.status = status
+            self.list[orderIndex] = order;
+        }
+
     }
 }) )
 .views( self => ({

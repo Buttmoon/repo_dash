@@ -10,6 +10,7 @@ interface OrderCardModalProps{
 
 export const OrderCardModal : FC<OrderCardModalProps> = ({ active , setActive , order }) => {
 
+    console.log(order)
     return (
         <div 
             className= {  active ?  "order-card-modal--container active" : "order-card-modal--container" } 
@@ -36,6 +37,16 @@ export const OrderCardModal : FC<OrderCardModalProps> = ({ active , setActive , 
                     <div className="text"> { order.totalPrice + " ₽" }  </div>
                 </div>
 
+                {
+                    order.type == 'Самовывоз' ? 
+                        <div className="content-row"> 
+                            <div className="label"> Клиент : </div>
+                            <div className="text"> { order.user.username + ' '+ order.user.phone }  </div>
+                        </div>
+                    :
+                    <></>
+
+                }
                 <div className="content-row align-start"> 
                     <div className="label"> Комментарий : </div>
                     <div className="text"> <span>{ order.comment }</span>  </div>

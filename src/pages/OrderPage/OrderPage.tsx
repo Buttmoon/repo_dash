@@ -105,7 +105,6 @@ const OrderPage : FC = (  ) => {
 
     }    
     const getInplaceList = async () => {
-        let Items_to_Add = [];
         const inplaceList = await inplaceService.list()
         console.log('yeap')
         inplaceList.map((e)=>{
@@ -160,20 +159,18 @@ const OrderPage : FC = (  ) => {
         })
 
         for(const inplace_order of inplaceList){
-            let items = [];
             let json_data = inplace_order.data;
-            if(inplace_order.status == 'accepted'){
+            
                 inplace_order.data = JSON.parse(JSON.parse(inplace_order.data))
                 store.InplaceStore.setList(inplace_order,json_data)
-            }
+            
         }
         const acceptedInplaceOrders = store.InplaceStore.ListOfCurrentStatus('accepted');
-        const update = (uuid,data,status) =>{
-            let _answer = inplaceService.update(uuid,data,status)
+        const update = async (uuid,data,status) =>{
+            let _answer = await inplaceService.update(uuid,data,status)
+            console.log('updated: ', _answer)
         }
-        // Array.isArray(inplaceList) && inplaceList.map((e)=>{
-        //     store.InplaceStore.UpdateProductStatus(e.uuid,'printed')
-        // })
+
 
         for(const order of acceptedInplaceOrders ){
             let quantity = 0;
@@ -201,38 +198,35 @@ const OrderPage : FC = (  ) => {
                 })
 
             }
+            let print_it:boolean;
             for(const print of items){
                 for(let i = 0;i<print.count;i++){
                     try{
                         console.log(print)
-                        // Notification();
-                        // const a = await fetch( "http://localhost:9955/print" , {
-                        //     method : "POST",
-                        //     mode : "no-cors",
-                        //     body : JSON.stringify({
-                        //         orderNumber: print.orderNumber,
-                        //         numberOfItemsInOrder: quantity,
-                        //         productName: print.productName,
-                        //         toppingList: print.toppingList
-                        //     })
-                        // } )
+                        Notification();
+                        const a = await fetch( "http://localhost:9955/print" , {
+                            method : "POST",
+                            mode : "no-cors",
+                            body : JSON.stringify({
+                                orderNumber: print.orderNumber,
+                                numberOfItemsInOrder: quantity,
+                                productName: print.productName,
+                                toppingList: print.toppingList
+                            })
+                        } )
+                        if(a)
+                            print_it = true;
                     }catch(ex){
                         console.log("Print Error--------------",ex)
                     }
                 }
             }
-            // store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
+            console.log('update status',order)
+            if(print_it){
+                store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
+                update(order.uuid,order.data2,'printed')
+            }
         }
-        console.log('===');
-        console.log('===');
-        console.log('===');
-        console.log('===');
-        
-        console.log(store.orderStore.getList());
-        console.log('===');
-        console.log('===');
-        console.log('===');
-        
     }
     const getOrderList = async () => {
         const orderList : any = await orderService.list()
@@ -330,7 +324,6 @@ const OrderPage : FC = (  ) => {
     useEffect( () => switchOrders('все' , null , 1) , [] );
     useEffect( () => {
         console.log('tik tik');
-        
         // setInterval(  getOrderList , 60 * 1000  )
         setInterval(  getInplaceList , 60 * 1000  )
     } )
@@ -408,9 +401,11 @@ const OrderPage : FC = (  ) => {
 
             </div>
 
-            
+            {
+                modalOrder ? <OrderCardModal active={showModal} setActive={setShowModal} order={modalOrder} /> : <></>
+            }
 
-            {/* <OrderCardModal active={showModal} setActive={setShowModal} order={modalOrder} /> */}
+            
 
         </div>
 

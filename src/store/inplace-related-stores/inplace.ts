@@ -94,6 +94,10 @@ export const InplaceList = types.model("InplaceList",{
             }
         })
         return product
+    },
+    GetOne(uuid){
+        console.log(self.list)
+        return self.list.find((e)=> e.uuid == uuid)
     }
 }))
 

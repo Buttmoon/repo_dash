@@ -52,6 +52,10 @@ export default observer((props) => {
   const orderservice = new OrderService(machine.ssid)
   const stores = usePersistentStore()
 
+  useEffect( () => {
+    stores.orderStore.flush(),
+    stores.InplaceStore.flush()
+  })
   const check = () => {
     FP().then((deviceid) => {
       if (deviceid) {

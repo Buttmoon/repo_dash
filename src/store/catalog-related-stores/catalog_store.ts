@@ -81,9 +81,7 @@ const Catalogs = types
     setCatalogs(payload: any) {
       // console.log(payload)
       try {
-        self.Catalogs = payload.sort((a: any, b: any) => {
-            return a.id - b.id
-        });
+        self.Catalogs = payload
         return true;
       } catch (error) {
         console.log('setCatalogs error:', error);
@@ -435,63 +433,12 @@ const Catalogs = types
       self.Catalogs[curr_catalog].Products = curr_prod as any;
     },
     addProduct(id: number, name: string) {
-      let new_id = 0;
+      let new_id = 1;
       let curr_catalog = 0;
       let check = true;
       let prods;
       // let _All = new Array();
       let _All = new Array();
-    //   console.log(shops);
-    //   Array.isArray(shops) &&
-    //     shops.map((e) => {
-    //       console.log('it start');
-
-    //       if (_All.length > 0)
-    //         _All.push({
-    //           id: Math.round(Math.random() * (99999 - 1)),
-    //           status: true,
-    //           store: {
-    //             id: e.id,
-    //             image: e.image,
-    //             distance: e.distance,
-    //             location: e.location,
-    //             city: e.city,
-    //             street: e.street,
-    //             building: e.building,
-    //             flat: e.flat,
-    //             floor: e.floor,
-    //             unit: e.unit,
-    //             colse: e.colse,
-    //             cordinations: e.cordinations,
-    //             open: e.open,
-    //             status: e.status,
-    //             phone: e.phone,
-    //           },
-    //         });
-    //       else
-    //         _All[0] = {
-    //           id: Math.round(Math.random() * (99999 - 1)),
-    //           status: true,
-    //           store: {
-    //             id: e.id,
-    //             image: e.image,
-    //             distance: e.distance,
-    //             location: e.location,
-    //             city: e.city,
-    //             street: e.street,
-    //             building: e.building,
-    //             flat: e.flat,
-    //             floor: e.floor,
-    //             unit: e.unit,
-    //             colse: e.colse,
-    //             cordinations: e.cordinations,
-    //             open: e.open,
-    //             status: e.status,
-    //             phone: e.phone,
-    //           },
-    //         };
-    //     });
-    //   console.log('_all', _All);
 
       if (isAlive(self)) {
         self.Catalogs.map((e, i) => {
@@ -522,6 +469,7 @@ const Catalogs = types
               cream: [],
               milk: [],
               temperature: [],
+              description: "",
             };
 
             self.Catalogs[curr_catalog].Products.push(a);

@@ -56,7 +56,7 @@ export const CatalogPage = observer(
                   type={'text'}
                   onChange={(e) => {
                     setAddTitle(e.target.value);
-                    console.log(addTitle);
+                    // console.log(addTitle);
                   }}
                 />
               </AddContainer>
@@ -66,22 +66,28 @@ export const CatalogPage = observer(
                   <AddButton
                     onClick={() => {
                       let a = catalogsStore.addProduct(id, addTitle);
+                      console.log(a);
                       let _product;
                       let list_shops = new Array<any>();
                       let list_ids = new Array<any>();
 
-                      //   ShopsStore.ListShops().map((e) => {
-                      //     list_ids.push(e.id);
-                      //     list_shops.push({
-                      //       status: true,
-                      //       store: e,
-                      //     });
-                      //   });
+                      ShopsStore.ListShops().map((e) => {
+                        list_ids.push(e.id);
+                        list_shops.push({
+                          status: true,
+                          store: e,
+                        });
+                      });
+                      console.log(id)
                       if (a.id) {
                         {
                           _product = catalogsStore.GetCurrProduct(id, a.id);
                           let _answer;
-
+                          console.log(_product)
+                          let tags = [];
+                          _product.tags.map((e: string) => {
+                            tags.push({ name: e });
+                          });
                           _answer = catalogservise.createProduct(id, list_ids, {
                             status: list_shops,
                             name: _product.name,
@@ -91,11 +97,12 @@ export const CatalogPage = observer(
                             img: _product.img,
                             Prices: _product.Prices,
                             OldPrices: _product.OldPrices,
-                            tags: _product.tags,
+                            tags: tags,
                             additionalTopping: _product.additionalTopping,
                             catalog_id: id,
+                            description: _product.description,
                           });
-                          setShowProduct(true);
+                          setShowProduct(false);
                           loadCatalogs();
                         }
                       }

@@ -24,7 +24,7 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
         products:[] as any
     })
     
-    const {catalogsStore,ShopsStore} = usePersistentStore()
+    const {catalogsStore,ShopsStore,KastilStore} = usePersistentStore()
 
     const [addTitle,setAddTitle] = useState(''); 
 
@@ -41,6 +41,7 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
         Array.isArray(catalogsStore.ProductsList(id)) && setShowProduct(true)
 
     },[])
+
     // console.log('addTemperature',addTemperature)
     return (
         <>

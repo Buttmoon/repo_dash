@@ -33,7 +33,7 @@ export const RootStore = types.model('RootStore', {
     ShopsStore:types.optional(Shops, {}),
     orderStore : types.optional( OrderList , { list : [] } ),
     InplaceStore: types.optional(InplaceList, {list : [] }),
-    KastilStore:types.optional(Kastil,'')
+    KastilStore:types.optional(Kastil, {name:''} as any)
 
 }).actions((self)=>({
     hydrate:()=>{

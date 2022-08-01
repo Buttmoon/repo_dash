@@ -1,6 +1,11 @@
 import * as React from "react";
+import { usePersistentStore } from "store";
 
 function HomeSvgIcon(props: React.SVGProps<SVGSVGElement>) {
+  const stores = usePersistentStore();
+  stores.KastilStore.setKastil('Башня Империя')
+
+  console.log(stores.KastilStore.name)
   return (
     <svg
       width={257}
@@ -31,7 +36,7 @@ function HomeSvgIcon(props: React.SVGProps<SVGSVGElement>) {
               fontWeight: "bold",
               fontStyle: "normal"
           }}>
-          Обновить каталог
+            {stores.KastilStore.GetKostil()}
           </span>
           </foreignObject>
       <path

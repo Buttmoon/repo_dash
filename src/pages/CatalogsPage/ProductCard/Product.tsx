@@ -86,13 +86,13 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
     const { machine, hydrate } = usePersistentStore();
     const catalogservise = new CatalogService(machine.ssid)
 
-    const saveBtnHandler = () => {
+    const saveBtnHandler = async () => {
         let _product = store.catalogsStore.GetCurrProduct(catalog_id,product.id)
         console.log(_product)
         let _answer;
     
         // console.log(JSON.stringify(_product.temperature))
-        _answer = catalogservise.update(
+        _answer =await catalogservise.update(
                 _product.id,
                 {
                 name: _product.name,
@@ -112,10 +112,10 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
         console.log('')
         console.log('answer : '+_answer)
     }
-    function onDelete(catalog_id,prod_id){
+    async function  onDelete(catalog_id,prod_id){
 
         console.log(prod_id)
-        let _product  = catalogservise.deleteProduct(prod_id)
+        let _product  = await catalogservise.deleteProduct(prod_id)
 
         store.catalogsStore.removeProduct(catalog_id,prod_id)
         console.log('delete : ', _product)

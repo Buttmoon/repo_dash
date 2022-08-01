@@ -105,12 +105,15 @@ const OrderPage : FC = (  ) => {
 
     }    
     const getInplaceList = async () => {
+        let location : any;
         const inplaceList = await inplaceService.list()
         console.log('yeap')
         inplaceList.map((e)=>{
                 let totalPrice = 0;
                 let push_items = [];
                 let a = JSON.parse(JSON.parse(e.data))
+                console.log(a);
+                location = a.location
                 if(Array.isArray(a.items)){
                     a.items.map((i)=>{
                         let options = [];
@@ -153,8 +156,8 @@ const OrderPage : FC = (  ) => {
                     },
                     pickup_code:a.orderid
                 }
-                
-                store.orderStore.setList(ad)
+                if(location == store.KastilStore.GetKostil())
+                    store.orderStore.setList(ad)
 
         })
 
@@ -162,7 +165,8 @@ const OrderPage : FC = (  ) => {
             let json_data = inplace_order.data;
             
                 inplace_order.data = JSON.parse(JSON.parse(inplace_order.data))
-                store.InplaceStore.setList(inplace_order,json_data)
+                if(inplace_order.data.location == store.KastilStore.GetKostil())
+                    store.InplaceStore.setList(inplace_order,json_data)
             
         }
         const acceptedInplaceOrders = store.InplaceStore.ListOfCurrentStatus('accepted');
@@ -231,25 +235,27 @@ const OrderPage : FC = (  ) => {
     const getOrderList = async () => {
         const orderList : any = await orderService.list()
         const orderAll : any = await orderService.all()
-
+ // data.route_points[0].address.description
        console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
        const newOrderList = [];
         for( const order of orderList )
         {
             let items = []
             order.data = JSON.parse( order.data );
-            if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items ) && order.data.eta  ){
-                items = order.data.items.map( ( it : IOrderDataItem )  => ({
-                            extra_id: it.extra_id,
-                            pickup_point: it.pickup_point,
-                            droppof_point: it.droppof_point,
-                            title: it.title.split("+")[0].trim() + ' ' + 'DEL',
-                            toppings : it.title.split("+").slice(1),
-                            cost_value: it.cost_value,
-                            cost_currency: it.cost_currency,
-                            quantity: it.quantity
-                }) )
-            }
+            if(Array.isArray(order.data.route_points) &&  order.data.route_points[0].address.description.includes(store.KastilStore.name)){
+                console.log('yyyyyyyyyyyyyy')
+                if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items ) && order.data.eta  ){
+                    items = order.data.items.map( ( it : IOrderDataItem )  => ({
+                                extra_id: it.extra_id,
+                                pickup_point: it.pickup_point,
+                                droppof_point: it.droppof_point,
+                                title: it.title.split("+")[0].trim() + ' ' + 'DEL',
+                                toppings : it.title.split("+").slice(1),
+                                cost_value: it.cost_value,
+                                cost_currency: it.cost_currency,
+                                quantity: it.quantity
+                    }) )
+                }
 
             let data  = {}
             if ( order.data.hasOwnProperty("id")  && order.data.hasOwnProperty('items'))
@@ -284,6 +290,7 @@ const OrderPage : FC = (  ) => {
                 },
                 pickup_code : order?.data.hasOwnProperty("route_points") ? order.data.route_points[0].pickup_code : "",
             })
+        }
         }
         
         const diffList : IOrder[]  = store.orderStore.setList(newOrderList);

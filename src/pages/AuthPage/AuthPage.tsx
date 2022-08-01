@@ -64,6 +64,11 @@ export default observer(({ children, ...props }) => {
         resize(452, 455).then(() => {
             console.log("login resize");
         })
+        //kastil
+        store.KastilStore.flush()
+        // store.KastilStore.setKastil('Администратор')
+        store.KastilStore.setKastil('Башня Империя')
+
         return () => {
             resize(window.screen.availWidth, window.screen.availHeight).then(() => {
                 console.log("main resize");

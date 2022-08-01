@@ -13,7 +13,7 @@ export const OrderCardModal: FC<OrderCardModalProps> = ({
   setActive,
   order,
 }) => {
-//   console.log(order);
+  console.log(order);
   return (
     <div
       className={
@@ -73,8 +73,8 @@ export const OrderCardModal: FC<OrderCardModalProps> = ({
           <table className="products">
             <thead>
               <tr>
-                <th align="center"> Наименование </th>
-                <th align="center"> Объем </th>
+                <th align="center"> Позициии </th>
+                {/* <th align="center"> Объем </th> */}
               </tr>
             </thead>
             {order.data.items.map((prod) => (

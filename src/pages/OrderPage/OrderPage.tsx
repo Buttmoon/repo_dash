@@ -17,6 +17,8 @@ import {
 } from 'store/order-related-stores/orders';
 import { InplaceService, OrderService } from 'services/catalogs.service';
 import { BaseService } from 'services/base.service';
+import styled from '@emotion/styled';
+import DailyReport from './DailyReport/DailyReport';
 // import yameto from "../../assets/yameto.mp3";
 
 // import "../../../assets/yameto.mp3"
@@ -43,6 +45,7 @@ const OrderPage: FC = () => {
     store.orderStore.list[0]
   );
 
+  const [openDailyReport, setOpenDailyReport] = useState(false);
   const [page, setPage] = useState<number>(1);
   const [count, setCount] = useState<number>(12);
 
@@ -246,7 +249,7 @@ const OrderPage: FC = () => {
           }
         }
       }
-    //   console.log('update status', order);
+      //   console.log('update status', order);
       if (print_it) {
         store.InplaceStore.UpdateProductStatus(order.uuid, 'printed');
         update(order.uuid, order.data2, 'printed');
@@ -379,7 +382,9 @@ const OrderPage: FC = () => {
             placeholder="ID заказа , ID клиента"
           />
         </div>
+
         <div className="header--export-btn">
+          <ReportButton onClick={() => setOpenDailyReport(true)}>Отчет за день</ReportButton>
           {/* <ExportButton csvData = { [] } /> */}
         </div>
       </div>
@@ -498,7 +503,7 @@ const OrderPage: FC = () => {
               </tr>
             </thead>
             <tbody>
-              {showedOrders.map((order) => (
+              {showedOrders.reverse().map((order) => (
                 <OrderTableRow
                   key={order.id}
                   order={order}
@@ -531,8 +536,22 @@ const OrderPage: FC = () => {
       ) : (
         <></>
       )}
+    {
+        openDailyReport ?  <DailyReport setOpen={setOpenDailyReport} orders={showedOrders}/> : <></>
+    }
     </div>
   );
 };
 
 export default observer(OrderPage);
+
+const ReportButton = styled.button`
+  width: 150px;
+  height: 40px;
+  border-radius: 25px;
+  border: unset;
+  background-color: green;
+  color: white;
+  border: 1px solid black;
+  cursor: pointer;
+`;

@@ -58,7 +58,7 @@ export const CatalogsPage = observer(
               <></>
             )}
 
-            <CardAddWrapper>
+            {/* <CardAddWrapper>
               <AddCardText>Добавить Категорию</AddCardText>
               <AddContainer>
                 <InputCardTitle
@@ -81,7 +81,7 @@ export const CatalogsPage = observer(
                   Добавить
                 </AddButton>
               </AddContainer>
-            </CardAddWrapper>
+            </CardAddWrapper> */}
             {catalogsStore.Catalogslist().map((s, i) => (
               <CardWrapper
                 key={'ctlg' + i}

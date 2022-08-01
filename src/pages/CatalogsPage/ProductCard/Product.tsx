@@ -160,7 +160,9 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
           
         </div>
         <div className="body">
-          <div className="control-buttons">
+          {
+            store.KastilStore.name == 'Администратор' ? 
+            <div className="control-buttons">
             <div className="icon-button delete cursor-pointer" onClick={() => { console.log('delete-product') ; onDelete(catalog_id,product.id) }}>
               <div className="icon">
                 <img 
@@ -182,6 +184,9 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
               <div className="text"> Сохранить </div>
             </div>
           </div>
+          :
+          <></>
+          }
           <div className="management-items">
             <div className="management-row">
               <div className="name"> Наименование </div>
@@ -200,600 +205,610 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
                 />
               </div>
             </div>
-            <div className="management-row">
-              <div className="name"> Изображение </div>
-              <div className="input-field">
-                <input
-                  type="text"
-                  value={productImage}
-                  onChange={(event) => {
-                      setProductImage(event.target.value)
-                      store.catalogsStore.UpdateProduct(catalog_id,product.id,'img',event.target.value)
-                    }}
-                //   ref= {nameRef}
-                //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
-                    
-                //   onDoubleClick = { () =>nameRef.current.select()} 
-                />
+            {
+                store.KastilStore.name == 'Администратор' ?
+                <><div className="management-row">
+                <div className="name"> Изображение </div>
+                <div className="input-field">
+                  <input
+                    type="text"
+                    value={productImage}
+                    onChange={(event) => {
+                        setProductImage(event.target.value)
+                        store.catalogsStore.UpdateProduct(catalog_id,product.id,'img',event.target.value)
+                      }}
+                  //   ref= {nameRef}
+                  //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
+                      
+                  //   onDoubleClick = { () =>nameRef.current.select()} 
+                  />
+                </div>
               </div>
-            </div>
-            <div className="management-row">
-              <div className="name"> Выбор Температуры </div>
-              <div className="input-field">
-               {
-                 ( Array.isArray(temperature) && temperature.length > 1) ?
+              <div className="management-row">
+                <div className="name"> Выбор Температуры </div>
+                <div className="input-field">
+                 {
+                   ( Array.isArray(temperature) && temperature.length > 1) ?
+                     <input
+                     type="checkbox"
+                     checked
+                     style={{ height: '25px'}}
+                     onChange={(e)=>{
+                         e.target.checked ? setTemperature([{name:'Тёплый'},{name:'Холодный'}]) : setTemperature([])
+                        store.catalogsStore.UpdateProduct(catalog_id,product.id,'temperature', e.target.checked ? [{name:'Тёплый'},{name:'Холодный'}] : [])
+                         
+                     }}
+                   />
+                   :
                    <input
                    type="checkbox"
-                   checked
                    style={{ height: '25px'}}
                    onChange={(e)=>{
                        e.target.checked ? setTemperature([{name:'Тёплый'},{name:'Холодный'}]) : setTemperature([])
-                      store.catalogsStore.UpdateProduct(catalog_id,product.id,'temperature', e.target.checked ? [{name:'Тёплый'},{name:'Холодный'}] : [])
-                       
+                       store.catalogsStore.UpdateProduct(catalog_id,product.id,'temperature', e.target.checked ? [{name:'Тёплый'},{name:'Холодный'}] : [])
+  
                    }}
                  />
-                 :
-                 <input
-                 type="checkbox"
-                 style={{ height: '25px'}}
-                 onChange={(e)=>{
-                     e.target.checked ? setTemperature([{name:'Тёплый'},{name:'Холодный'}]) : setTemperature([])
-                     store.catalogsStore.UpdateProduct(catalog_id,product.id,'temperature', e.target.checked ? [{name:'Тёплый'},{name:'Холодный'}] : [])
-
-                 }}
-               />
-               }
+                 }
+                </div>
               </div>
-            </div>
-            
-            <div className="management-row">
-              <div className="name"> Топинги </div>
-              <div className="input-field">
-                  {
-                       Array.isArray(toppings) && toppings.length > 0 ?
-                      toppings.map((e,i)=>(
-                          <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            <input
-                            type="text"
+              
+              <div className="management-row">
+                <div className="name"> Топинги </div>
+                <div className="input-field">
+                    {
+                         Array.isArray(toppings) && toppings.length > 0 ?
+                        toppings.map((e,i)=>(
+                            <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.toppingName}
-                            placeholder='Наименование'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'toppings',{
-                                    id:e.id,
-                                    name:s.target.value,
-                                    type:'name'
-                                })
-
-                            }}
-                            />
-                            <input
-                            type="text"
+                            >
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.toppingName}
+                              placeholder='Наименование'
+                              onChange={(s)=>{
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'toppings',{
+                                      id:e.id,
+                                      name:s.target.value,
+                                      type:'name'
+                                  })
+  
+                              }}
+                              />
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.price}
+                              placeholder='Цена'
+                              onChange={(s)=>{
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'toppings',{
+                                      id:e.id,
+                                      name:s.target.value,
+                                      type:'price'
+                                  })
+  
+                              }}
+                              />
+                              {
+                                  toppings.length-1 == i ? 
+                                  <div
+                                      onClick={()=>{
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'toppings')
+                                          setToppings(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'toppings'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
+                              }
+                            </div>
+                        )) :
+                        <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.price}
-                            placeholder='Цена'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'toppings',{
-                                    id:e.id,
-                                    name:s.target.value,
-                                    type:'price'
-                                })
-
-                            }}
-                            />
-                            {
-                                toppings.length-1 == i ? 
-                                <div
-                                    onClick={()=>{
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'toppings')
-                                        setToppings(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'toppings'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
-                            }
-                          </div>
-                      )) :
-                      <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            {/* <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.toppingName}
-                            placeholder='Наименование'
-
-                            />
-                            <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.price}
-                            placeholder='Цена'
-                            /> */}
-                                <div
-                               
-                                    onClick={()=>{
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'toppings')
-                                        setToppings(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'toppings'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> 
-                            
-                          </div>
-
-                  }
-                
+                            >
+                              {/* <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.toppingName}
+                              placeholder='Наименование'
+  
+                              />
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.price}
+                              placeholder='Цена'
+                              /> */}
+                                  <div
+                                 
+                                      onClick={()=>{
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'toppings')
+                                          setToppings(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'toppings'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> 
+                              
+                            </div>
+  
+                    }
+                  
+                </div>
               </div>
-            </div>
-            <div className="management-row">
-              <div className="name"> Обязательное молоко </div>
-              <div className="input-field">
-                  { 
-                    Array.isArray(milk) && milk.length > 0 ?
-                       milk.map((e,i)=>(
-                          <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            <input
-                            type="text"
+              <div className="management-row">
+                <div className="name"> Обязательное молоко </div>
+                <div className="input-field">
+                    { 
+                      Array.isArray(milk) && milk.length > 0 ?
+                         milk.map((e,i)=>(
+                            <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.toppingName}
-                            placeholder='Наименование'
-                            onChange={(s)=>{
-                                console.log(s.target.value, e.toppingName)
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'milk',{
-                                    old:e.toppingName,
-                                    name:s.target.value,
-                                    type:'name'
-                                })
-
-                            }}
-                            />
-                            <input
-                            type="text"
+                            >
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.toppingName}
+                              placeholder='Наименование'
+                              onChange={(s)=>{
+                                  console.log(s.target.value, e.toppingName)
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'milk',{
+                                      old:e.toppingName,
+                                      name:s.target.value,
+                                      type:'name'
+                                  })
+  
+                              }}
+                              />
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.price}
+                              placeholder='Цена'
+                              onChange={(s)=>{
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'milk',{
+                                      old:e.price,
+                                      name:s.target.value,
+                                      type:'price'
+                                  })
+  
+                              }}
+                              />
+                              {
+                                  milk.length-1 == i ? 
+                                  <div
+                                 
+                                      onClick={()=>{
+                                         
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'milk')
+                                          setMilk(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'milk'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
+                              }
+                            </div>
+                        )) :
+                        <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.price}
-                            placeholder='Цена'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'milk',{
-                                    old:e.price,
-                                    name:s.target.value,
-                                    type:'price'
-                                })
-
-                            }}
-                            />
-                            {
-                                milk.length-1 == i ? 
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'milk')
-                                        setMilk(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'milk'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
-                            }
-                          </div>
-                      )) :
-                      <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            {/* <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.toppingName}
-                            placeholder='Наименование'
-
-                            />
-                            <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.price}
-                            placeholder='Цена'
-                            /> */}
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'milk')
-                                        setMilk(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'milk'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> 
-                            
-                          </div>
-
-                  }
-                
+                            >
+                              {/* <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.toppingName}
+                              placeholder='Наименование'
+  
+                              />
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.price}
+                              placeholder='Цена'
+                              /> */}
+                                  <div
+                                 
+                                      onClick={()=>{
+                                         
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'milk')
+                                          setMilk(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'milk'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> 
+                              
+                            </div>
+  
+                    }
+                  
+                </div>
               </div>
-            </div>
-            <div className="management-row">
-              <div className="name"> Обязательный крем </div>
-              <div className="input-field">
-                  { 
-                    Array.isArray(cream) && cream.length > 0 ?
-                       cream.map((e,i)=>(
-                          <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            <input
-                            type="text"
+              <div className="management-row">
+                <div className="name"> Обязательный крем </div>
+                <div className="input-field">
+                    { 
+                      Array.isArray(cream) && cream.length > 0 ?
+                         cream.map((e,i)=>(
+                            <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.name}
-                            placeholder='Наименование'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'cream',{
-                                    old:e.name,
-                                    name:s.target.value,
-                                })
-                            }}
-                            />
-                            {
-                                cream.length-1 == i ? 
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'cream')
-                                        setCream(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'cream'))
-                                    }}
-                                >
-                                   <PlusIcon/>
-                                </div> :  <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
-                            }
-                          </div>
-                      )) :
-                      <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            {/* <input
-                            type="text"
+                            >
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.name}
+                              placeholder='Наименование'
+                              onChange={(s)=>{
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'cream',{
+                                      old:e.name,
+                                      name:s.target.value,
+                                  })
+                              }}
+                              />
+                              {
+                                  cream.length-1 == i ? 
+                                  <div
+                                 
+                                      onClick={()=>{
+                                         
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'cream')
+                                          setCream(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'cream'))
+                                      }}
+                                  >
+                                     <PlusIcon/>
+                                  </div> :  <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
+                              }
+                            </div>
+                        )) :
+                        <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            // defaultValue={e.toppingName}
-                            placeholder='Наименование'
-
-                            /> */}
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'cream')
-                                        setCream(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'cream'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> 
-                            
-                          </div>
-
-                  }
-                
+                            >
+                              {/* <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.toppingName}
+                              placeholder='Наименование'
+  
+                              /> */}
+                                  <div
+                                 
+                                      onClick={()=>{
+                                         
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'cream')
+                                          setCream(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'cream'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> 
+                              
+                            </div>
+  
+                    }
+                  
+                </div>
               </div>
-            </div>
-            <div className="management-row">
-              <div className="name"> Актуальная Цена </div>
-              <div className="input-field">
-                  { 
-                    Array.isArray(price) && price.length > 0 ?
-                       price.map((e,i)=>(
-                          <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            <input
-                            type="text"
+              <div className="management-row">
+                <div className="name"> Актуальная Цена </div>
+                <div className="input-field">
+                    { 
+                      Array.isArray(price) && price.length > 0 ?
+                         price.map((e,i)=>(
+                            <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.price}
-                            placeholder='Цена'
-                            onChange={(s)=>{
-                                // console.log(s.target.value , e.id)
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'price',{
-                                    id:e.id,
-                                    name:s.target.value,
-                                    type:'price'
-                                })
-
-                            }}
-                            />
-                            <input
-                            type="text"
+                            >
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.price}
+                              placeholder='Цена'
+                              onChange={(s)=>{
+                                  // console.log(s.target.value , e.id)
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'price',{
+                                      id:e.id,
+                                      name:s.target.value,
+                                      type:'price'
+                                  })
+  
+                              }}
+                              />
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.size}
+                              placeholder='Объем'
+                              onChange={(s)=>{
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'price',{
+                                      id:e.id,
+                                      name:s.target.value,
+                                      type:'size'
+                                  })
+  
+                              }}
+                              />
+                              {
+                                  price.length-1 == i && price.length <= 2 ? 
+                                  <div
+                                 
+                                      onClick={()=>{
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'price')
+                                          setPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'price'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
+                              }
+                            </div>
+                        )) :
+                        <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.size}
-                            placeholder='Объем'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'price',{
-                                    id:e.id,
-                                    name:s.target.value,
-                                    type:'size'
-                                })
-
-                            }}
-                            />
-                            {
-                                price.length-1 == i && price.length <= 2 ? 
-                                <div
-                               
-                                    onClick={()=>{
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'price')
-                                        setPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'price'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
-                            }
-                          </div>
-                      )) :
-                      <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            {/* <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.toppingName}
-                            placeholder='Цена'
-
-                            />
-                            <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.price}
-                            placeholder='Объем'
-                            /> */}
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'price')
-                                        setPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'price'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> 
-                            
-                          </div>
-
-                  }
-                
+                            >
+                              {/* <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.toppingName}
+                              placeholder='Цена'
+  
+                              />
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.price}
+                              placeholder='Объем'
+                              /> */}
+                                  <div
+                                 
+                                      onClick={()=>{
+                                         
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'price')
+                                          setPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'price'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> 
+                              
+                            </div>
+  
+                    }
+                  
+                </div>
               </div>
-            </div>
-            {/* <div className="management-row">
-              <div className="name"> Старая Цена </div>
-              <div className="input-field">
-                  { 
-                    Array.isArray(oldPrice) && oldPrice.length > 0 ?
-                    oldPrice.map((e,i)=>(
-                          <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            <input
-                            type="text"
+              {/* <div className="management-row">
+                <div className="name"> Старая Цена </div>
+                <div className="input-field">
+                    { 
+                      Array.isArray(oldPrice) && oldPrice.length > 0 ?
+                      oldPrice.map((e,i)=>(
+                            <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.price}
-                            placeholder='Цена'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'oldPrice',{
-                                    id:e.id,
-                                    name:s.target.value,
-                                    type:'price'
-                                })
-
-                            }}
-                            />
-                            <input
-                            type="text"
+                            >
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.price}
+                              placeholder='Цена'
+                              onChange={(s)=>{
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'oldPrice',{
+                                      id:e.id,
+                                      name:s.target.value,
+                                      type:'price'
+                                  })
+  
+                              }}
+                              />
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e.size}
+                              placeholder='Объем'
+                              onChange={(s)=>{
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'oldPrice',{
+                                      id:e.id,
+                                      name:s.target.value,
+                                      type:'size'
+                                  })
+  
+                              }}
+                              />
+                              {
+                                  price.length-1 == i && price.length <= 2? 
+                                  <div
+                                 
+                                      onClick={()=>{
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'oldPrice')
+                                          setOldPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'oldPrice'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
+                              }
+                            </div>
+                        )) :
+                        <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            defaultValue={e.size}
-                            placeholder='Объем'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'oldPrice',{
-                                    id:e.id,
-                                    name:s.target.value,
-                                    type:'size'
-                                })
-
-                            }}
-                            />
-                            {
-                                price.length-1 == i && price.length <= 2? 
-                                <div
-                               
-                                    onClick={()=>{
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'oldPrice')
-                                        setOldPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'oldPrice'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
-                            }
-                          </div>
-                      )) :
-                      <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            {/* <input
-                            type="text"
+                            >
+                              {/* <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.toppingName}
+                              placeholder='Цена'
+  
+                              />
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.price}
+                              placeholder='Объем'
+                              /> 
+                                  <div
+                                 
+                                      onClick={()=>{
+                                         
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'oldPrice')
+                                          setOldPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'oldPrice'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> 
+                              
+                            </div>
+  
+                    }
+                  
+                </div>
+              </div> */}
+              {/* <div className="management-row">
+                <div className="name">Теги</div>
+                <div className="input-field">
+                    { 
+                      Array.isArray(tags) && tags.length > 0 ?
+                         tags.map((e,i)=>(
+                            <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            // defaultValue={e.toppingName}
-                            placeholder='Цена'
-
-                            />
-                            <input
-                            type="text"
+                            >
+                              <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              defaultValue={e}
+                              placeholder='Наименование'
+                              onChange={(s)=>{
+                                  store.catalogsStore.UpdateProduct(catalog_id,product.id,'tags',{
+                                      id:i,
+                                      name:s.target.value,
+                                  })
+  
+                              }}
+                              />
+                              {
+                                  tags.length-1 == i ? 
+                                  <div
+                                 
+                                      onClick={()=>{
+                                         
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'tags')
+                                          setTags(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'tags'))
+                                      }}
+                                  >
+                                     <PlusIcon/>
+                                  </div> :  <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
+                              }
+                            </div>
+                        )) :
+                        <div
                             style={{
-                                width:'40%',
+                                display:'flex',
+                                alignItems:'center'
                             }}
-                            // defaultValue={e.price}
-                            placeholder='Объем'
-                            /> 
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'oldPrice')
-                                        setOldPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'oldPrice'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> 
-                            
-                          </div>
-
-                  }
-                
-              </div>
-            </div> */}
-            {/* <div className="management-row">
-              <div className="name">Теги</div>
-              <div className="input-field">
-                  { 
-                    Array.isArray(tags) && tags.length > 0 ?
-                       tags.map((e,i)=>(
-                          <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            defaultValue={e}
-                            placeholder='Наименование'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'tags',{
-                                    id:i,
-                                    name:s.target.value,
-                                })
-
-                            }}
-                            />
-                            {
-                                tags.length-1 == i ? 
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'tags')
-                                        setTags(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'tags'))
-                                    }}
-                                >
-                                   <PlusIcon/>
-                                </div> :  <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
-                            }
-                          </div>
-                      )) :
-                      <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            {/* <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.toppingName}
-                            placeholder='Наименование'
-
-                            /> 
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'tags')
-                                        setTags(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'tags'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> 
-                            
-                          </div>
-
-                  }
-                
-              </div>
-            </div> */}
+                            >
+                              {/* <input
+                              type="text"
+                              style={{
+                                  width:'40%',
+                              }}
+                              // defaultValue={e.toppingName}
+                              placeholder='Наименование'
+  
+                              /> 
+                                  <div
+                                 
+                                      onClick={()=>{
+                                         
+                                          store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'tags')
+                                          setTags(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'tags'))
+                                      }}
+                                  >
+                                      <PlusIcon/>
+                                  </div> 
+                              
+                            </div>
+  
+                    }
+                  
+                </div>
+              </div> */}</>
+              :
+              <></>
+            }
             <div className="management-row" style={{
                 marginLeft:'-53px'
             }}>
               <div className="name"> Статус </div>
               {
                   Array.isArray(product.status) && store.catalogsStore.GetCurrProduct(catalog_id,product?.id).status.map((e)=>(
-                   
+                   store.KastilStore.name == e.store.location ?
                     <ProductsCheckbox check={e.status} name={e.store.location}  id={product.Catalog.id} prod_id={product.id} store_id={e.id} />
+                    :
+                    store.KastilStore.name == 'Администратор' ?
+                    <ProductsCheckbox check={e.status} name={e.store.location}  id={product.Catalog.id} prod_id={product.id} store_id={e.id} />
+                    :
+                    <></>
 
                   )
                   )

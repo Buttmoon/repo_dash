@@ -52,7 +52,9 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                     </HeaderTitle>
                 </HeaderCatalog>
                 <Scroller>
-                    <AddCardProduct>
+                    {
+                        KastilStore.name == "Администратор" ?
+                        <AddCardProduct>
                         <AddCardText>
                             Добавить Напиток
                         </AddCardText>
@@ -123,6 +125,9 @@ export const CatalogPage = observer(({ match, location, history, ...props }: any
                            }
                         </AddContainer>
                     </AddCardProduct>
+                    :
+                    <></>
+                    }
                     {
                         showProduct ? 
                             catalogsStore.ProductsList(id).map(p => (

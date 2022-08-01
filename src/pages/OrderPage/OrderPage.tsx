@@ -238,11 +238,16 @@ const OrderPage : FC = (  ) => {
  // data.route_points[0].address.description
        console.log( `GetOrderList post-orderList ${new Date()} ` , orderList )
        const newOrderList = [];
+       let Total_price = 0;
+
         for( const order of orderList )
         {
             let items = []
             order.data = JSON.parse( order.data );
+            console.log( order.data.route_points[0].address.description);
             if(Array.isArray(order.data.route_points) &&  order.data.route_points[0].address.description.includes(store.KastilStore.name)){
+                console.log('yeeep');
+                
                 if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items ) && order.data.eta  ){
                     items = order.data.items.map( ( it : IOrderDataItem )  => ({
                                 extra_id: it.extra_id,
@@ -255,7 +260,9 @@ const OrderPage : FC = (  ) => {
                                 quantity: it.quantity
                     }) )
                 }
-
+                items.map((e)=>{
+                    Total_price += Number(e.cost_value)*Number(e.quantity)
+                })
             let data  = {}
             if ( order.data.hasOwnProperty("id")  && order.data.hasOwnProperty('items'))
             {
@@ -274,7 +281,7 @@ const OrderPage : FC = (  ) => {
                 id :  order.id ,
                 claim_id : order.claimid,
                 data,
-                totalPrice : items.length ? items.reduce( ( acc , it ) => +it.cost_value + acc , 0 ) : 0,
+                totalPrice : items.length ? items.reduce( ( acc , it ) => +it.cost_value*it.quantity + acc , 0 ) : 0,
                 comment : "",
                 type : "Доставка",
                 // user : {

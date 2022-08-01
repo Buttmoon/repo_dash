@@ -4,17 +4,27 @@ import './DragProductCard.css';
 import { CatalogService } from 'services/catalogs.service';
 
 export const ProductsCheckbox = ({check,name,id, prod_id,store_id}: any) =>{
-    const { machine, hydrate } = usePersistentStore();
+    const { machine, hydrate , KastilStore} = usePersistentStore();
         const catalogsservice =  new CatalogService(machine.ssid);
 
-        const SendUpdateStatus = (prod_id,store_id,status) =>{
+        const SendUpdateStatus = async (prod_id,store_id,status) =>{
+           if(KastilStore.name == 'Администратор'){
             let answer;
             try {
-                answer = catalogsservice.ProductStatusCahnge(prod_id,store_id,status)
+                answer = await catalogsservice.ProductStatusCahnge(prod_id,store_id,status)
                 console.log('answer : '+answer)
             } catch (error) {
                 console.log(error)
             }
+           }else{
+            let answer;
+            try {
+                answer = await catalogsservice.ProductStatusCahnge(prod_id,store_id,status)
+                console.log('answer : '+answer)
+            } catch (error) {
+                console.log(error)
+            }
+           }
         }
     let a : any;
 

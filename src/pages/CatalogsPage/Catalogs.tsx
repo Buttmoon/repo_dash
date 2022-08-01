@@ -14,7 +14,7 @@ export const CatalogsPage = observer(({ match, location, history, ...props }: an
     const [showProduct, setShowProduct] = useState(false);
     const route = useHistory()
     const [selected, setSetected] = useState({} as any);
-    const {catalogsStore} = usePersistentStore()
+    const {catalogsStore, KastilStore} = usePersistentStore()
 
     const [modalError,setModalError] = useState({
         msg:'',
@@ -61,7 +61,9 @@ export const CatalogsPage = observer(({ match, location, history, ...props }: an
                             )
                     }
 
-                    <CardAddWrapper>
+                    {
+                        KastilStore.name == 'Администратор' ? 
+                        <CardAddWrapper>
                         <AddCardText>
                             Добавить Категорию
                         </AddCardText>
@@ -86,6 +88,9 @@ export const CatalogsPage = observer(({ match, location, history, ...props }: an
                             </AddButton>
                         </AddContainer>
                     </CardAddWrapper>
+                    : 
+                    <></>
+                    }
                     {
                        
                         catalogsStore.Catalogslist().map((s, i) => (

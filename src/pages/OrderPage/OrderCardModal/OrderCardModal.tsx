@@ -64,7 +64,7 @@ export const OrderCardModal : FC<OrderCardModalProps> = ({ active , setActive , 
                         {
                             order.data.items.map( prod => (
                                 <tr>
-                                    <td align="center" valign="middle" width = "70%" > { prod.title }  </td>
+                                    <td align="center" valign="middle" width = "70%" > { prod.title + ' ' + prod.quantity}  </td>
                                 </tr>
                             )  )
                         }

@@ -131,7 +131,7 @@ const OrderPage : FC = (  ) => {
                             quantity: i.count
                         })
                         console.log(i.price)
-                        totalPrice += Number(i.price)
+                        totalPrice += Number(i.price)*Number(i.count)
                     })
                 }
                 let ad = {
@@ -243,7 +243,6 @@ const OrderPage : FC = (  ) => {
             let items = []
             order.data = JSON.parse( order.data );
             if(Array.isArray(order.data.route_points) &&  order.data.route_points[0].address.description.includes(store.KastilStore.name)){
-                console.log('yyyyyyyyyyyyyy')
                 if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items ) && order.data.eta  ){
                     items = order.data.items.map( ( it : IOrderDataItem )  => ({
                                 extra_id: it.extra_id,

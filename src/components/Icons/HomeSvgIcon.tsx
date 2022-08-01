@@ -4,7 +4,8 @@ import { usePersistentStore } from "store";
 function HomeSvgIcon(props: React.SVGProps<SVGSVGElement>) {
   const stores = usePersistentStore();
   // stores.KastilStore.setKastil('Администратор')
-  stores.KastilStore.setKastil('Вокруг света')
+  // stores.KastilStore.setKastil('Вокруг света')
+  stores.KastilStore.setKastil('Башня Империя')
 
   console.log(stores.KastilStore.name)
   return (

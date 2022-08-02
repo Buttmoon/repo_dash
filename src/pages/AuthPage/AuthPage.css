@@ -1,7 +1,7 @@
 .auth-page--container{
     width: fit-content;
     height: fit-content;
-    -webkit-app-region: drag;
+    /* -webkit-app-region: drag; */
     display: flex;
     align-items: center;
     justify-content: center;

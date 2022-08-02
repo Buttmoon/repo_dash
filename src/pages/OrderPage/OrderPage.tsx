@@ -233,16 +233,17 @@ const OrderPage: FC = () => {
           try {
             // console.log(print);
             Notification();
-            const a = await fetch('http://localhost:9955/print', {
-              method: 'POST',
-              mode: 'no-cors',
-              body: JSON.stringify({
-                orderNumber: print.orderNumber,
-                numberOfItemsInOrder: quantity,
-                productName: print.productName,
-                toppingList: print.toppingList,
-              }),
-            });
+            let a = true;
+            // const a = await fetch('http://localhost:9955/print', {
+            //   method: 'POST',
+            //   mode: 'no-cors',
+            //   body: JSON.stringify({
+            //     orderNumber: print.orderNumber,
+            //     numberOfItemsInOrder: quantity,
+            //     productName: print.productName,
+            //     toppingList: print.toppingList,
+            //   }),
+            // });
             if (a) print_it = true;
           } catch (ex) {
             console.log('Print Error--------------', ex);

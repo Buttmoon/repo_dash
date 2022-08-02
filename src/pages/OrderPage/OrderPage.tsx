@@ -173,10 +173,10 @@ const OrderPage: FC = () => {
           current_point_id: 0,
           status: e.status,
           error_messages: [],
-          created_at: new Date(),
+          created_at: Date.parse(a.date),
         },
         totalPrice: totalPrice,
-        comment: '---',
+        comment: a.comment,
         type: 'Самовывоз',
         user: {
           id: 0,

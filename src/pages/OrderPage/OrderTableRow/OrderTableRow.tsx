@@ -44,7 +44,7 @@ export const OrderTableRow : FC<OrderTableRowProps> = ({ order , showModalWindow
         <tr className="table--data-row" > 
             <td> { order.pickup_code } </td>
             <td> { order.user.id } </td>
-            <td> { order.data.created_at.getDate() + "." + order.data.created_at.getMonth() + "." + order.data.created_at.getFullYear() } </td>
+            <td> { order.data.created_at.getDate() + "." + (Number(order.data.created_at.getMonth()) + 1).toString() + "." + order.data.created_at.getFullYear() } </td>
             <td> { order.pickup_code} </td>
             <td className = "order-type"> { order.type } </td>
             <td> { order.totalPrice + " ₽"} </td>

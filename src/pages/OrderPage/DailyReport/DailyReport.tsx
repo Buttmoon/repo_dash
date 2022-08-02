@@ -7,6 +7,7 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
   const { InplaceStore } = usePersistentStore();
 
   const today = new Date();
+  
   console.log(`${today.getDate()}.${today.getMonth()}.${today.getFullYear()}`);
 
   const [dailyOrders, setDailyOrders] = useState(
@@ -34,7 +35,7 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
     <Wrapper onClick={() => setOpen(false)}>
       <Container onClick={(e) => e.stopPropagation()}>
         <CloseBtn onClick={() => setOpen(false)}>Закрыть</CloseBtn>
-        <Header>Отчет за день</Header>
+        <Header>Отчет за {`${today.getDate()}.${today.getMonth() + 1}.${today.getFullYear()}`}</Header>
         <ReportContent>
           <ReportHeader>
             <ReportHeaderItem>ID заказа</ReportHeaderItem>
@@ -47,9 +48,11 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
               <ReportHeaderItem>{e.data.id}</ReportHeaderItem>
               <ReportHeaderItem>{e.user.username}</ReportHeaderItem>
               <ReportHeaderItem>{e.totalPrice + ' ₽'}</ReportHeaderItem>
-              {e.data.items.map((prod) => (
-                <OrderItems>{prod.title}</OrderItems>
-              ))}
+              <OrderItemsContainer>
+                {e.data.items.map((prod) => (
+                  <OrderItems>{prod.title}</OrderItems>
+                ))}
+              </OrderItemsContainer>
             </ReportItem>
           ))}
         </ReportContent>
@@ -110,18 +113,18 @@ const ReportContent = styled.div`
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: space-between;
+  justify-content: flex-start;
 `;
 
 const ReportHeader = styled.div`
-  width: 100%;
+  width: 95%;
   height: fit-content;
   margin: 15px 0px;
   display: flex;
   flex-direction: row;
   align-items: flex-start;
   font-size: 18px;
-  justify-content: space-evenly;
+  justify-content: space-between;
 `;
 
 const ReportHeaderItem = styled.div`
@@ -131,16 +134,28 @@ const ReportHeaderItem = styled.div`
 
 const ReportItem = styled.div`
   height: fit-content;
-  width: 100%;
+  width: 95%;
   display: flex;
   flex-direction: row;
   align-items: center;
-  justify-content: space-evenly;
+  justify-content: space-between;
   margin: 10px 0px;
   font-size: 16px;
+  border-bottom: 1px solid grey;
 `;
 
 const OrderItems = styled.div`
-  width: 50px;
+  width: 150px;
   height: fit-content;
+  text-align: right;
+  margin: 5px 0px;
+`;
+
+const OrderItemsContainer = styled.div`
+  width: 150px;
+  height: fit-content;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
 `;

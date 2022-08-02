@@ -73,7 +73,7 @@ export const OrderCardModal: FC<OrderCardModalProps> = ({
           <table className="products">
             <thead>
               <tr>
-                <th align="center"> Позициии </th>
+                {/* <th align="center"> Позициии </th> */}
                 {/* <th align="center"> Объем </th> */}
               </tr>
             </thead>

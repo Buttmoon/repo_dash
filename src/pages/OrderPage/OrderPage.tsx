@@ -244,7 +244,6 @@ const OrderPage : FC = (  ) => {
         {
             let items = []
             order.data = JSON.parse( order.data );
-            console.log( order.data.route_points[0].address.description);
             if(Array.isArray(order.data.route_points) &&  order.data.route_points[0].address.description.includes(store.KastilStore.name)){
                 console.log('yeeep');
                 

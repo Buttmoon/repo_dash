@@ -288,7 +288,7 @@ const AddContainer = styled.div`
   width: 100%;
 `;
 const AddButton = styled.button`
-  postion: relative;
+  position: relative;
   right: 2%;
   width: 30%;
   height: 50%;

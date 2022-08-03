@@ -719,104 +719,128 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
                 )}
               </div>
             </div>
-            {/* <div className="management-row">
+            <div className="management-row">
               <div className="name"> Старая Цена </div>
               <div className="input-field">
-                  { 
-                    Array.isArray(oldPrice) && oldPrice.length > 0 ?
-                    oldPrice.map((e,i)=>(
-                          <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
-                          }}
-                          >
-                            <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            defaultValue={e.price}
-                            placeholder='Цена'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'oldPrice',{
-                                    id:e.id,
-                                    name:s.target.value,
-                                    type:'price'
-                                })
-
-                            }}
-                            />
-                            <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            defaultValue={e.size}
-                            placeholder='Объем'
-                            onChange={(s)=>{
-                                store.catalogsStore.UpdateProduct(catalog_id,product.id,'oldPrice',{
-                                    id:e.id,
-                                    name:s.target.value,
-                                    type:'size'
-                                })
-
-                            }}
-                            />
+                {Array.isArray(oldPrice) && oldPrice.length > 0 ? (
+                  oldPrice.map((e, i) => (
+                    <div
+                      style={{
+                        display: 'flex',
+                        alignItems: 'center',
+                      }}
+                    >
+                      <input
+                        type="text"
+                        style={{
+                          width: '40%',
+                        }}
+                        defaultValue={e.price}
+                        placeholder="Цена"
+                        onChange={(s) => {
+                          store.catalogsStore.UpdateProduct(
+                            catalog_id,
+                            product.id,
+                            'oldPrice',
                             {
-                                price.length-1 == i && price.length <= 2? 
-                                <div
-                               
-                                    onClick={()=>{
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'oldPrice')
-                                        setOldPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'oldPrice'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> : <div style={{transform:'rotate(45deg)'}}><PlusIcon/></div>
+                              id: e.id,
+                              name: s.target.value,
+                              type: 'price',
                             }
-                          </div>
-                      )) :
-                      <div
-                          style={{
-                              display:'flex',
-                              alignItems:'center'
+                          );
+                        }}
+                      />
+                      {/* <input
+                        type="text"
+                        style={{
+                          width: '40%',
+                        }}
+                        defaultValue={e.size}
+                        placeholder="Объем"
+                        onChange={(s) => {
+                          store.catalogsStore.UpdateProduct(
+                            catalog_id,
+                            product.id,
+                            'oldPrice',
+                            {
+                              id: e.id,
+                              name: s.target.value,
+                              type: 'size',
+                            }
+                          );
+                        }}
+                      /> */}
+                      {price.length - 1 == i && price.length <= 2 ? (
+                        <div
+                          onClick={() => {
+                            store.catalogsStore.SetEmptyArryaProperty(
+                              catalog_id,
+                              product.id,
+                              'oldPrice'
+                            );
+                            setOldPrice(
+                              store.catalogsStore.GetProdactProperty(
+                                catalog_id,
+                                product.id,
+                                'oldPrice'
+                              )
+                            );
                           }}
-                          >
-                            {/* <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.toppingName}
-                            placeholder='Цена'
-
-                            />
-                            <input
-                            type="text"
-                            style={{
-                                width:'40%',
-                            }}
-                            // defaultValue={e.price}
-                            placeholder='Объем'
-                            /> 
-                                <div
-                               
-                                    onClick={()=>{
-                                       
-                                        store.catalogsStore.SetEmptyArryaProperty(catalog_id,product.id,'oldPrice')
-                                        setOldPrice(store.catalogsStore.GetProdactProperty(catalog_id,product.id,'oldPrice'))
-                                    }}
-                                >
-                                    <PlusIcon/>
-                                </div> 
-                            
-                          </div>
-
-                  }
-                
+                        >
+                          <PlusIcon />
+                        </div>
+                      ) : (
+                        <div style={{ transform: 'rotate(45deg)' }}>
+                          <PlusIcon />
+                        </div>
+                      )}
+                    </div>
+                  ))
+                ) : (
+                  <div
+                    style={{
+                      display: 'flex',
+                      alignItems: 'center',
+                    }}
+                  >
+                    {/* <input
+                      type="text"
+                      style={{
+                        width: '40%',
+                      }}
+                      // defaultValue={e.toppingName}
+                      placeholder="Цена"
+                    /> */}
+                    {/* <input
+                      type="text"
+                      style={{
+                        width: '40%',
+                      }}
+                      // defaultValue={e.price}
+                      placeholder="Объем"
+                    /> */}
+                    <div
+                      onClick={() => {
+                        store.catalogsStore.SetEmptyArryaProperty(
+                          catalog_id,
+                          product.id,
+                          'oldPrice'
+                        );
+                        setOldPrice(
+                          store.catalogsStore.GetProdactProperty(
+                            catalog_id,
+                            product.id,
+                            'oldPrice'
+                          )
+                        );
+                      }}
+                    >
+                      <PlusIcon />
+                    </div>
+                  </div>
+                )}
               </div>
-            </div> */}
+            </div>
             <div className="management-row">
               <div className="name">Теги</div>
               <div className="input-field">
@@ -910,7 +934,7 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
                 )}
               </div>
             </div>
-            <div
+            {/* <div
               className="management-row"
               style={{
                 marginLeft: '-53px',
@@ -929,7 +953,7 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
                       store_id={e.id}
                     />
                   ))}
-            </div>
+            </div> */}
           </div>
         </div>
       </div>

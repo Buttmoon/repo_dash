@@ -89,7 +89,7 @@
 }
 
 .order-page--body table tr.table--data-row td.order-status div{
-    background: white;
+    /* background: white; */
     border-radius: 5px;
     width: 130px;
     height: 30px;
@@ -103,27 +103,27 @@
 }
 
 .order-page--body table tr.table--data-row:hover{
-    box-shadow: 0px 1px 1px #C64534;
+    box-shadow: 0px 1px 1px #000000;
 }
 
 .order-page--body table tr.table--data-row td.order-edit{
     cursor: pointer;
 }
 
-.order-page--body table tr.table--data-row td.order-status div span.completed{
-    color: #4AAF05;
+.completed{
+    background-color: #4AAF05;
 }
 
-.order-page--body table tr.table--data-row td.order-status div span.cancelled{
-    color: red;
+.cancelled{
+    background-color: red;
 }
 
-.order-page--body table tr.table--data-row td.order-status div span.in-delivery{
-    color: #4D9FEB;
+.in-delivery{
+    background-color: #4D9FEB;
 }
 
-.order-page--body table tr.table--data-row td.order-status div span.in-process{
-    color: #C64534;
+.in-process{
+    background-color: #C64534;
 }
 
 

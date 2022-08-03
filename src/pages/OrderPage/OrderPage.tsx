@@ -228,33 +228,33 @@ const OrderPage: FC = () => {
         });
       }
       let print_it: boolean;
-      for (const print of items) {
-        for (let i = 0; i < print.count; i++) {
-          try {
-            // console.log(print);
-            Notification();
-            let a = true;
-            // const a = await fetch('http://localhost:9955/print', {
-            //   method: 'POST',
-            //   mode: 'no-cors',
-            //   body: JSON.stringify({
-            //     orderNumber: print.orderNumber,
-            //     numberOfItemsInOrder: quantity,
-            //     productName: print.productName,
-            //     toppingList: print.toppingList,
-            //   }),
-            // });
-            if (a) print_it = true;
-          } catch (ex) {
-            console.log('Print Error--------------', ex);
-          }
-        }
-      }
+      Notification();
+      //   for (const print of items) {
+      //     for (let i = 0; i < print.count; i++) {
+      //       try {
+      //         // console.log(print);
+      //         let a = true;
+      //         // const a = await fetch('http://localhost:9955/print', {
+      //         //   method: 'POST',
+      //         //   mode: 'no-cors',
+      //         //   body: JSON.stringify({
+      //         //     orderNumber: print.orderNumber,
+      //         //     numberOfItemsInOrder: quantity,
+      //         //     productName: print.productName,
+      //         //     toppingList: print.toppingList,
+      //         //   }),
+      //         // });
+      //         if (a) print_it = true;
+      //       } catch (ex) {
+      //         console.log('Print Error--------------', ex);
+      //       }
+      //     }
+      //   }
       //   console.log('update status', order);
-      if (print_it) {
-        store.InplaceStore.UpdateProductStatus(order.uuid, 'printed');
-        update(order.uuid, order.data2, 'printed');
-      }
+      //   if (print_it) {
+      store.InplaceStore.UpdateProductStatus(order.uuid, 'printed');
+      update(order.uuid, order.data2, 'printed');
+      //   }
     }
   };
   const getOrderList = async () => {
@@ -367,6 +367,8 @@ const OrderPage: FC = () => {
     setInterval(getInplaceList, 60 * 1000);
   });
 
+  const today = new Date();
+
   return (
     <div className="order-page--container mt-50">
       <div className="order-page--header">
@@ -385,7 +387,9 @@ const OrderPage: FC = () => {
         </div>
 
         <div className="header--export-btn">
-          <ReportButton onClick={() => setOpenDailyReport(true)}>Отчет за день</ReportButton>
+          <ReportButton onClick={() => setOpenDailyReport(true)}>
+            Отчет за день
+          </ReportButton>
           {/* <ExportButton csvData = { [] } /> */}
         </div>
       </div>
@@ -456,7 +460,7 @@ const OrderPage: FC = () => {
                   }
                 >
                   {' '}
-                  Ид. Клиента{' '}
+                  Клиент{' '}
                   <Chevron
                     className={sortUserIdAsc ? 'rotate-0' : 'rotate-180'}
                   />
@@ -504,14 +508,25 @@ const OrderPage: FC = () => {
               </tr>
             </thead>
             <tbody>
-              {showedOrders.reverse().map((order) => (
-                <OrderTableRow
-                  key={order.id}
-                  order={order}
-                  showModalWindow={() => setShowModal(true)}
-                  setOrder={setModalOrder}
-                />
-              ))}
+              {showedOrders
+                .filter((order) => {
+                  return (
+                    order.data.created_at.getDate() +
+                      '.' +
+                      order.data.created_at.getMonth() +
+                      '.' +
+                      order.data.created_at.getFullYear() ==
+                    `${today.getDate()}.${today.getMonth()}.${today.getFullYear()}`
+                  );
+                })
+                .map((order) => (
+                  <OrderTableRow
+                    key={order.id}
+                    order={order}
+                    showModalWindow={() => setShowModal(true)}
+                    setOrder={setModalOrder}
+                  />
+                ))}
             </tbody>
           </table>
         </div>
@@ -537,9 +552,11 @@ const OrderPage: FC = () => {
       ) : (
         <></>
       )}
-    {
-        openDailyReport ?  <DailyReport setOpen={setOpenDailyReport} orders={showedOrders}/> : <></>
-    }
+      {openDailyReport ? (
+        <DailyReport setOpen={setOpenDailyReport} orders={showedOrders} />
+      ) : (
+        <></>
+      )}
     </div>
   );
 };

@@ -36,6 +36,9 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
     if (status === 'отменено') {
       return 'cancelled';
     }
+    if(status == 'accepted'){
+        return 'new'
+    }
   };
 
   const setStatusInPlace = (status: string) => {

@@ -2,13 +2,14 @@ import React, { FC, useEffect, useState } from 'react';
 import styled from '@emotion/styled';
 import { usePersistentStore } from 'store';
 import { observer } from 'mobx-react-lite';
+import { ExportButton } from 'components/ExportButton/ExportButton';
 
 const DailyReport = ({ setOpen, orders, ...props }: any) => {
   const { InplaceStore } = usePersistentStore();
 
   const today = new Date();
-  
-  console.log(`${today.getDate()}.${today.getMonth()}.${today.getFullYear()}`);
+
+  //   console.log(`${today.getDate()}.${today.getMonth()}.${today.getFullYear()}`);
 
   const [dailyOrders, setDailyOrders] = useState(
     orders.filter((order: any) => {
@@ -23,19 +24,23 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
     })
   );
 
-  console.log('');
-  console.log('');
-  console.log('');
-  console.log('orders', dailyOrders);
-  console.log('');
-  console.log('');
-  console.log('');
+  //   console.log('');
+  //   console.log('');
+  //   console.log('');
+  //   console.log('orders', dailyOrders);
+  //   console.log('');
+  //   console.log('');
+  //   console.log('');
 
   return (
     <Wrapper onClick={() => setOpen(false)}>
       <Container onClick={(e) => e.stopPropagation()}>
         <CloseBtn onClick={() => setOpen(false)}>Закрыть</CloseBtn>
-        <Header>Отчет за {`${today.getDate()}.${today.getMonth() + 1}.${today.getFullYear()}`}</Header>
+        <ExportButton csvData={dailyOrders} />
+        <Header>
+          Отчет за{' '}
+          {`${today.getDate()}.${today.getMonth() + 1}.${today.getFullYear()}`}
+        </Header>
         <ReportContent>
           <ReportHeader>
             <ReportHeaderItem>ID заказа</ReportHeaderItem>
@@ -49,8 +54,13 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
               <ReportHeaderItem>{e.user.username}</ReportHeaderItem>
               <ReportHeaderItem>{e.totalPrice + ' ₽'}</ReportHeaderItem>
               <OrderItemsContainer>
-                {e.data.items.map((prod) => (
-                  <OrderItems>{prod.title}</OrderItems>
+                {e.data.items.map((prod: any) => (
+                  <>
+                    <OrderItems>{prod.title}</OrderItems>
+                    {prod.toppings.map((topping: any) => (
+                      <OrderItems>{topping}</OrderItems>
+                    ))}
+                  </>
                 ))}
               </OrderItemsContainer>
             </ReportItem>
@@ -77,7 +87,7 @@ const Container = styled.div`
   position: relative;
   width: 50%;
   height: 500px;
-  border-radius: 30px;
+  border-radius: 20px;
   align-self: center;
   margin: 0px auto;
   background-color: white;

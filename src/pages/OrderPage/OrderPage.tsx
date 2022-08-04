@@ -177,6 +177,8 @@ const OrderPage: FC = () => {
         },
         totalPrice: totalPrice,
         comment: a.comment,
+        comment2: a.comment2,
+        floor: a.floor,
         type: 'Самовывоз',
         user: {
           id: 0,
@@ -261,7 +263,7 @@ const OrderPage: FC = () => {
     const orderList: any = await orderService.list();
     const orderAll: any = await orderService.all();
 
-    console.log(`GetOrderList post-orderList ${new Date()} `, orderList);
+    // console.log(`GetOrderList post-orderList ${new Date()} `, orderList);
     const newOrderList = [];
     for (const order of orderList) {
       let items = [];

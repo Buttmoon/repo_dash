@@ -39,6 +39,8 @@ export const Order = types.model("Order" , {
     data :  OrderData,
     totalPrice : types.number,
     comment : types.optional( types.string , "" ),
+    comment2: types.optional(types.string, ""),
+    floor: types.optional(types.string, ""),
     type : types.optional( types.string , "" ),
     user : User,
     pickup_code : types.string

@@ -1,47 +1,46 @@
-import { PapperIcon } from "components/Icons/PapperIcon";
-import { FC } from "react";
+import { PapperIcon } from 'components/Icons/PapperIcon';
+import { FC } from 'react';
 import * as FileSaver from 'file-saver';
 import * as XLSX from 'xlsx';
 
-import './ExportButton.css'
+import './ExportButton.css';
+import styled from '@emotion/styled';
 
-interface ExportButtonProps{
-    csvData : any[]
+interface ExportButtonProps {
+  csvData: any[];
 }
 
-export const ExportButton : FC<ExportButtonProps> = ( { csvData } ) => {
+export const ExportButton: FC<ExportButtonProps> = ({ csvData }) => {
+  const today = new Date();
 
+  const exportToCSV = () => {
+    const fileType =
+      'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
+    const fileExtension = '.xlsx';
+    const fileName = `report_${today.getDate()}.${
+      today.getMonth() + 1
+    }.${today.getFullYear()}`;
 
-    const exportToCSV = () => {
+    const ws = XLSX.utils.json_to_sheet(csvData);
+    const wb = { Sheets: { data: ws }, SheetNames: ['data'] };
+    const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
+    const data = new Blob([excelBuffer], { type: fileType });
+    FileSaver.saveAs(data, fileName + fileExtension);
+  };
 
-        const fileType = 'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
-        const fileExtension = '.xlsx';
-        const fileName = `export_${Date.now()}`
+  return <ExportBtn onClick={exportToCSV}>Скачать</ExportBtn>;
+};
 
-        const ws = XLSX.utils.json_to_sheet(csvData);
-        const wb = { Sheets: { 'data': ws }, SheetNames: ['data'] };
-        const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
-        const data = new Blob([excelBuffer], {type: fileType});
-        FileSaver.saveAs(data, fileName + fileExtension);
-    }
-
-    return (
-
-
-
-        <div className="export-button--container"  onClick = { exportToCSV }>
-
-            <div className="icon">
-                <PapperIcon/>
-            </div>
-            <div className="btn">
-                <span>Экспорт</span> 
-            </div>
-
-
-        </div>
-
-
-    )
-
-}
+const ExportBtn = styled.button`
+  width: 100px;
+  height: 25px;
+  text-align: center;
+  background-color: #00d300;
+  color: white;
+  border-radius: 25px;
+  position: absolute;
+  left: 16px;
+  top: 16px;
+  border: 1px solid black;
+  cursor: pointer;
+`;

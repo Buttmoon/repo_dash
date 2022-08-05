@@ -228,9 +228,11 @@ const OrderPage: FC = () => {
           productName: product.name,
           toppingList: toppings ? toppings : null,
         });
+        Notification();
+        store.InplaceStore.UpdateProductStatus(order.uuid, 'printed');
+        update(order.uuid, order.data2, 'printed');
       }
       let print_it: boolean;
-      Notification();
       //   for (const print of items) {
       //     for (let i = 0; i < print.count; i++) {
       //       try {
@@ -254,8 +256,6 @@ const OrderPage: FC = () => {
       //   }
       //   console.log('update status', order);
       //   if (print_it) {
-      store.InplaceStore.UpdateProductStatus(order.uuid, 'printed');
-      update(order.uuid, order.data2, 'printed');
       //   }
     }
   };
@@ -520,6 +520,11 @@ const OrderPage: FC = () => {
                       '.' +
                       order.data.created_at.getFullYear() ==
                     `${today.getDate()}.${today.getMonth()}.${today.getFullYear()}`
+                  );
+                })
+                .sort((a, b) => {
+                  return (
+                    b.data.created_at.getTime() - a.data.created_at.getTime()
                   );
                 })
                 .map((order) => (

@@ -36,17 +36,17 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
     if (status === 'отменено') {
       return 'cancelled';
     }
-    if(status == 'printed'){
-        return 'new'
+    if (status == 'printed' || status == 'accepted') {
+      return 'new';
     }
   };
 
   const setStatusInPlace = (status: string) => {
     if (status == 'accepted') {
-      return 'Принят';
+      return 'Новый';
     }
     if (status == 'printed') {
-      return 'Новый';
+      return 'Принят';
     }
     if (status == 'coocking') {
       return 'Готовиться';
@@ -86,11 +86,22 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
         <EditIcon />{' '}
       </td>
       <td
-        className='order-status'
+        className="order-status"
         onClick={() => {
           if (order.type === 'Самовывоз' && order.claim_id) {
             let data = store.InplaceStore.GetOne(order.claim_id);
-            console.log(data);
+            // console.log(data);
+            if (order.data.status == 'accepted') {
+              store.InplaceStore.UpdateProductStatus(order.claim_id, 'printed');
+              store.orderStore.UpdateStatusInplace(
+                order.claim_id,
+                order.type,
+                'printed'
+              );
+              setStatus('printed');
+
+              update(data.uuid, data.data2, 'printed');
+            }
             if (order.data.status == 'printed') {
               store.InplaceStore.UpdateProductStatus(
                 order.claim_id,

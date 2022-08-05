@@ -478,7 +478,8 @@ const OrderPage: FC = () => {
                     className={sortDateAsc ? 'rotate-0' : 'rotate-180'}
                   />
                 </td>
-                <td> Код Курьера </td>
+                {/* <td> Код Курьера </td> */}
+                <td>Этаж доставки</td>
                 <td> Тип Заказа </td>
                 <td
                   onClick={() =>

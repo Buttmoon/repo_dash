@@ -17,11 +17,19 @@ export const ExportButton: FC<ExportButtonProps> = ({ csvData }) => {
     const fileType =
       'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet;charset=UTF-8';
     const fileExtension = '.xlsx';
-    const fileName = `report_${today.getDate()}.${
+    const fileName = `Отчет_JustEat_${today.getDate()}.${
       today.getMonth() + 1
     }.${today.getFullYear()}`;
 
-    const ws = XLSX.utils.json_to_sheet(csvData);
+    const sendData = csvData.map((order: any) => ({
+        "Номер зааказа": order.data.id,
+        "Клиент": order.user.username,
+        "Сумма заказа ₽": order.totalPrice,
+        "Позиции": order.data.items.map((prod: any) => prod.title).join('; '),
+        "Допольнительно": order.data.items.map((prod: any) => prod.toppings.join('; ')).join('; ')
+    }))
+
+    const ws = XLSX.utils.json_to_sheet(sendData);
     const wb = { Sheets: { data: ws }, SheetNames: ['data'] };
     const excelBuffer = XLSX.write(wb, { bookType: 'xlsx', type: 'array' });
     const data = new Blob([excelBuffer], { type: fileType });

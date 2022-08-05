@@ -24,13 +24,13 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
     })
   );
 
-  //   console.log('');
-  //   console.log('');
-  //   console.log('');
-  //   console.log('orders', dailyOrders);
-  //   console.log('');
-  //   console.log('');
-  //   console.log('');
+//   console.log('');
+//   console.log('');
+//   console.log('');
+//   console.log('orders', dailyOrders);
+//   console.log('');
+//   console.log('');
+//   console.log('');
 
   return (
     <Wrapper onClick={() => setOpen(false)}>
@@ -117,7 +117,7 @@ const Header = styled.div`
 `;
 
 const ReportContent = styled.div`
-  /* overflow: scroll; */
+  overflow: scroll;
   height: calc(100% - 30px);
   width: 100%;
   display: flex;

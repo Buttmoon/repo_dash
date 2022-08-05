@@ -36,7 +36,7 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
     if (status === 'отменено') {
       return 'cancelled';
     }
-    if(status == 'accepted'){
+    if(status == 'printed'){
         return 'new'
     }
   };
@@ -46,7 +46,7 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
       return 'Принят';
     }
     if (status == 'printed') {
-      return 'Напечатан';
+      return 'Новый';
     }
     if (status == 'coocking') {
       return 'Готовиться';
@@ -71,7 +71,8 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
           '.' +
           order.data.created_at.getFullYear()}{' '}
       </td>
-      <td> {order.pickup_code} </td>
+      {/* <td> {order.pickup_code} </td> */}
+      <td>{order.floor}</td>
       <td className="order-type"> {order.type} </td>
       <td> {order.totalPrice + ' ₽'} </td>
       <td

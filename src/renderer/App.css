@@ -19,10 +19,10 @@
     /* user-select: none; */
 }
 
-* {
+/* * {
     /* user-select: none; */
-    /* -webkit-user-drag: none; */
-}
+    /* -webkit-user-drag: none; 
+} */
 /* ::-webkit-scrollbar{
     width : 12px;
     background-color: #13202F;

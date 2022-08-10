@@ -28,6 +28,7 @@ export default observer(({ children, ...props }) => {
         setLoading(true)
         auth.check().then((res: any) => {
             if (res.status) {
+                console.log(res)
                 setActivemachine(true);
                 fn()
             } else {
@@ -61,7 +62,7 @@ export default observer(({ children, ...props }) => {
     }
     useEffect(() => {
         check(() => null)
-        resize(452, 455).then(() => {
+        resize(452, 855).then(() => {
             console.log("login resize");
         })
         //kastil
@@ -98,7 +99,14 @@ export default observer(({ children, ...props }) => {
         })
         
     }
+    
+
     //tst
+    console.log("qrcode",{
+        activemachine:activemachine,
+        qrcode:qrcode,
+        machine:machine.ssid
+    })
     return (
 
         <div className="auth-page--container">
@@ -158,7 +166,7 @@ export default observer(({ children, ...props }) => {
                             </div> :
                             <div className="custom-input">
                                 {
-                                    qrcode == ""
+                                    (qrcode == "")
                                         ?
                                         <input
                                             style={{

@@ -1,6 +1,6 @@
 .auth-page--container{
     width: fit-content;
-    height: fit-content+200px;
+    height: fit-content;
     /* -webkit-app-region: drag; */
     display: flex;
     align-items: center;
@@ -57,6 +57,12 @@ width: fit-content;
 /* .login-form .body{
     grid-area: body;
 } */
+.eyes{
+    transform: rotate(180deg);
+    display: flex;
+    justify-content: flex-end;
+        
+}
 .login-form .footer{
     margin-bottom: 3em;
 }

@@ -62,6 +62,8 @@ export default observer((props) => {
     FP().then((deviceid) => {
       if (deviceid) {
         socketIO("login").emit("call", "licence.check", { deviceid }, (error, response) => {
+          console.log('check : ',response);
+          
           if (!error && response.status) {
             checkssid()
           } else {
@@ -103,7 +105,7 @@ const loadCards = async ()=>{
   let _cards;
    try {
       _cards = await cardsservice.list();
-      console.log('_card', _cards)
+      // console.log('_card', _cards)
       stores.cardsStore.setCards(_cards)
    } catch (error) {
      console.log(error)
@@ -112,12 +114,11 @@ const loadCards = async ()=>{
 const OrderLoads = async () =>{
   let _order = await orderservice.list();
   console.log('_order',_order)
-
 }
 
   const checkssid = () => {
     socketIO("private", machine?.ssid).on("tk_save", (res: any) => {
-      console.log(res);
+      console.log("checking online: ",res);
       if (res.tk) {
         machine.setSsid(res.tk)
         setOnline(true)
@@ -131,6 +132,7 @@ const OrderLoads = async () =>{
 
     const dispose = onSnapshot(machine, (snap) => {
       console.log("machine: ", !!snap.ssid);
+      console.log("snap:", snap)
       if (!snap.ssid) {
         setOnline(false)
       }

@@ -141,6 +141,8 @@ export const OrderList = types.model("OrderList" , {
             
             order.data.status = status
             self.list[orderIndex] = order;
+            console.log('self . list . index' , self.list[orderIndex]);
+            
         }
 
     }

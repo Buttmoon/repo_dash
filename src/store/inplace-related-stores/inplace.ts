@@ -64,7 +64,7 @@ export const InplaceList = types.model("InplaceList",{
         isAlive(self) ? self.list = [] as any : null;
       },
     UpdateProductStatus(uuid:string,status:string){
-        // console.log(uuid,status)
+        console.log(uuid,status)
         let number ;
         if(isAlive(self) && self.list && self.list.length > 0){
             self.list.map((e,i)=>{
@@ -73,8 +73,9 @@ export const InplaceList = types.model("InplaceList",{
                 }
             })
         }
+        
         if(number){
-            // console.log(self.list[number])
+            console.log('self.list',self.list[number])
             self.list[number].status = status;
         }
     }

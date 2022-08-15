@@ -12,7 +12,7 @@ function HomeSvgIcon(props: React.SVGProps<SVGSVGElement>) {
   // stores.KastilStore.setKastil('Европейский')
   // stores.KastilStore.setKastil('Парк Горького 1')
   // stores.KastilStore.setKastil('Парк Горького 2')
-  // stores.KastilStore.setKastil('Патрики')
+  stores.KastilStore.setKastil('Патрики')
 
   console.log(stores.KastilStore.name)
   return (

@@ -40,6 +40,16 @@ export const OrderTableRow : FC<OrderTableRowProps> = ({ order , showModalWindow
         }
     }
     const [status , setStatus] =useState(order.data.status);
+    let it = order.data.status;
+    if(it == "printed"){
+        setStatus("Напечатано");
+    }else if(it == "coocking"){
+        setStatus("Готовится");
+    }else if(it == "waiting"){
+        setStatus("Ожидание");
+    }else if(it == "finished"){
+        setStatus("Закончен")
+    }
     return (
         <tr className="table--data-row" > 
             <td> { order.id } </td>

@@ -191,18 +191,36 @@ export const ProductWrapper = ({product,catalog_id}:any) => {
             <div className="management-row">
               <div className="name"> Наименование </div>
               <div className="input-field">
-                <input
-                  type="text"
-                  value={name}
-                  onChange={(event) => {
-                      setName(event.target.value)
-                      store.catalogsStore.UpdateProduct(catalog_id,product.id,'name',event.target.value)
-                    }}
-                //   ref= {nameRef}
-                //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
-                    
-                //   onDoubleClick = { () =>nameRef.current.select()} 
-                />
+                {
+                    store.KastilStore.name != "Администратор" ?
+                    <input
+                        type="text"
+                        disabled
+                        value={name}
+                        onChange={(event) => {
+                            setName(event.target.value)
+                            store.catalogsStore.UpdateProduct(catalog_id,product.id,'name',event.target.value)
+                            }}
+                        //   ref= {nameRef}
+                        //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
+                            
+                        //   onDoubleClick = { () =>nameRef.current.select()} 
+                    />
+                    :
+                    <input
+                        type="text"
+                        value={name}
+                        onChange={(event) => {
+                            setName(event.target.value)
+                            store.catalogsStore.UpdateProduct(catalog_id,product.id,'name',event.target.value)
+                            }}
+                        //   ref= {nameRef}
+                        //   onClick = { () => window.getSelection().removeAllRanges() ;  nameRef.current.focus() } 
+                            
+                        //   onDoubleClick = { () =>nameRef.current.select()} 
+                    />
+                }
+                
               </div>
             </div>
             {

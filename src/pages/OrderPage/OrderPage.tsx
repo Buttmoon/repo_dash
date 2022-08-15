@@ -50,6 +50,8 @@ const OrderPage : FC = (  ) => {
         return 
     }
 
+    console.log('showed ORders : ', showedOrders);
+    
     const sortOrdersBy = ( sortProp : string , sortTypeState : boolean , setSortTypeState : React.Dispatch<React.SetStateAction<boolean>> ) => {
         if(  sortProp in  showedOrders[0] && showedOrders.length > 1)
         {
@@ -94,12 +96,14 @@ const OrderPage : FC = (  ) => {
             case 'С собой' : filteredArray = store.orderStore.getInplace() ; break;
         }
 
+        console.log(filteredArray)
         if( searchQuery )
         {
             filteredArray = filteredArray.filter( order => order.id === +searchQuery || order.user.id === +searchQuery )
         }
 
         setShowedOrders( filteredArray.slice( ( pageNum - 1 )*count , pageNum * count ) )
+        console.log('showedOrders',showedOrders);
         
         
 
@@ -135,7 +139,7 @@ const OrderPage : FC = (  ) => {
                     })
                 }
                 let ad = {
-                    id:19990,
+                    id:Number(a.orderid.split('0').join('1')),
                     claim_id:e.uuid,
                     data:{
                         id:a.orderid,
@@ -204,10 +208,12 @@ const OrderPage : FC = (  ) => {
             }
             let print_it:boolean;
             for(const print of items){
+                Notification();
+
                 for(let i = 0;i<print.count;i++){
+                    print_it=true;
                     try{
                         console.log(print)
-                        Notification();
                         const a = await fetch( "http://localhost:9955/print" , {
                             method : "POST",
                             mode : "no-cors",
@@ -218,8 +224,7 @@ const OrderPage : FC = (  ) => {
                                 toppingList: print.toppingList
                             })
                         } )
-                        if(a)
-                            print_it = true;
+                        
                     }catch(ex){
                         console.log("Print Error--------------",ex)
                     }
@@ -227,8 +232,10 @@ const OrderPage : FC = (  ) => {
             }
             console.log('update status',order)
             if(print_it){
+                store.orderStore.UpdateStatusInplace(order.uuid,'Самовывоз','printed')
                 store.InplaceStore.UpdateProductStatus(order.uuid,'printed')
                 update(order.uuid,order.data2,'printed')
+
             }
         }
     }
@@ -245,7 +252,6 @@ const OrderPage : FC = (  ) => {
             let items = []
             order.data = JSON.parse( order.data );
             if(Array.isArray(order.data.route_points) &&  order.data.route_points[0].address.description.includes(store.KastilStore.name)){
-                console.log('yeeep');
                 
                 if ( order?.data.hasOwnProperty("items") &&  Array.isArray( order.data.items ) && order.data.eta  ){
                     items = order.data.items.map( ( it : IOrderDataItem )  => ({

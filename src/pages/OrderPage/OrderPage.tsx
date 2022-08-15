@@ -14,6 +14,8 @@ import { usePersistentStore } from "store";
 import { IOrder, IOrderData, IOrderDataItem } from "store/order-related-stores/orders";
 import { InplaceService, OrderService } from "services/catalogs.service";
 import { BaseService } from "services/base.service";
+import DailyReports from "./DailyReports/DailyReports";
+import styled from "@emotion/styled";
 // import yameto from "../../assets/yameto.mp3";
 
 // import "../../../assets/yameto.mp3"
@@ -138,6 +140,7 @@ const OrderPage : FC = (  ) => {
                         totalPrice += Number(i.price)*Number(i.count)
                     })
                 }
+                
                 let ad = {
                     id:Number(a.orderid.split('0').join('1')),
                     claim_id:e.uuid,
@@ -148,7 +151,7 @@ const OrderPage : FC = (  ) => {
                         current_point_id:0,
                         status:e.status,
                         error_messages:[],
-                        created_at: new Date()
+                        created_at:new Date(JSON.parse(JSON.parse(e.data)).date)
                     },
                     totalPrice:totalPrice,
                     comment:'---',
@@ -342,10 +345,10 @@ const OrderPage : FC = (  ) => {
     useEffect( () => switchOrders('все' , null , 1) , [] );
     useEffect( () => {
         console.log('tik tik');
-        setInterval(  getOrderList , 150 * 1000  )
-        setInterval(  getInplaceList , 150 * 1000  )
+        // setInterval(  getOrderList , 150 * 1000  )
+        setInterval(  getInplaceList , 30 * 1000  )
     } )
-
+    const [openDailyReport, setOpenDailyReport] = useState(false);
 
 
 
@@ -361,6 +364,12 @@ const OrderPage : FC = (  ) => {
                 </div>
                 <div className="header--searchbar">
                     <SearchBar value = { searchValue } onChange = {  (value) => { setSearchValue(value) ; switchOrders( showedOrderType , value , 1 ) }  } placeholder = "ID заказа , ID клиента" />
+                </div>
+                <div className="header--export-btn">
+                <ReportButton onClick={() => setOpenDailyReport(true)}>
+                    Отчет за день
+                </ReportButton>
+                {/* <ExportButton csvData = { [] } /> */}
                 </div>
                 <div className="header--export-btn">
                     {/* <ExportButton csvData = { [] } /> */}
@@ -423,12 +432,25 @@ const OrderPage : FC = (  ) => {
                 modalOrder ? <OrderCardModal active={showModal} setActive={setShowModal} order={modalOrder} /> : <></>
             }
 
-            
-
-        </div>
-
-    )
-
-}
+            {openDailyReport ? (
+                    <DailyReports setOpen={setOpenDailyReport} orders={showedOrders} />
+                ) : (
+                    <></>
+                )}
+    </div>
+  );
+};
 
 export default observer( OrderPage );
+
+
+const ReportButton = styled.button`
+  width: 150px;
+  height: 40px;
+  border-radius: 25px;
+  border: unset;
+  background-color: green;
+  color: white;
+  border: 1px solid black;
+  cursor: pointer;
+`;

@@ -131,7 +131,7 @@ export default observer(({ children, ...props }) => {
                         />
                     </div> */}
                     {
-                        activemachine || qrcode ?
+                        activemachine  ?
                             <div className="custom-input">
                                 {/* <input 
                        type="otp code" 

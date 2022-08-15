@@ -41,15 +41,7 @@ export const OrderTableRow : FC<OrderTableRowProps> = ({ order , showModalWindow
     }
     const [status , setStatus] =useState(order.data.status);
     let it = order.data.status;
-    if(it == "printed"){
-        setStatus("Напечатано");
-    }else if(it == "coocking"){
-        setStatus("Готовится");
-    }else if(it == "waiting"){
-        setStatus("Ожидание");
-    }else if(it == "finished"){
-        setStatus("Закончен")
-    }
+
     return (
         <tr className="table--data-row" > 
             <td> { order.id } </td>
@@ -87,7 +79,24 @@ export const OrderTableRow : FC<OrderTableRowProps> = ({ order , showModalWindow
 
                     }
                 }
-            }}> <div> <span className = { selectClass(status ) }> { status} </span> </div> </td>
+            }}> <div> <span className = { selectClass(status ) }> { 
+            it == "accepte" ?
+                    "Принят" 
+                : 
+            it == "printed" ?
+                "Напечатан"
+                :
+            it == "coocking" ?
+                "Готовится"
+                :
+            it == "waiting" ?
+                "Ожидание" :
+            it == "finished" ?
+                "Закончено"
+                :
+            status
+            
+            } </span> </div> </td>
         </tr>
     )
 }

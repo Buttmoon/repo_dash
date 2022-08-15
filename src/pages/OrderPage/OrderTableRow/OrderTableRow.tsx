@@ -94,7 +94,7 @@ export const OrderTableRow : FC<OrderTableRowProps> = ({ order , showModalWindow
             it == "finished" ?
                 "Закончено"
                 :
-            status
+            order.data.status
             
             } </span> </div> </td>
         </tr>

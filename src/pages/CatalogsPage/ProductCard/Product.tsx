@@ -113,6 +113,9 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
     // console.log('');
     // console.log('');
     // console.log('');
+    _answer.then(() => {
+      alert('Товар обновлен!');
+    });
   };
   function onDelete(catalog_id, prod_id) {
     console.log(prod_id);
@@ -120,6 +123,9 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
 
     store.catalogsStore.removeProduct(catalog_id, prod_id);
     console.log('delete : ', _product);
+    _product.then(() => {
+        alert('Товар удален!')
+    })
   }
   const statusList = [
     { value: true, label: 'Активный' },
@@ -966,4 +972,5 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
 const ProductImage = styled.img`
   width: 240px;
   height: 210px;
+  object-fit: cover;
 `;

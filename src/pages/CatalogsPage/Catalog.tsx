@@ -103,7 +103,10 @@ export const CatalogPage = observer(
                             description: _product.description,
                           });
                           setShowProduct(false);
-                          loadCatalogs();
+                          loadCatalogs()
+                          _answer.then(() => {
+                            alert("Товар добавлен, обновите каталог!")
+                          })
                         }
                       }
                     }}

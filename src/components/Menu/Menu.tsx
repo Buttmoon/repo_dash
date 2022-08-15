@@ -74,7 +74,7 @@ export const Menu : FC = ( { children , ...props } ) => {
                 <div className="menu--items ml-10"  ref={ref} onMouseDown={onMouseDown}>
                     <Link to="/catlg" onDragStart = { cancelDragging }>
                         <div className={ selectedItem === 'Товары' ? "menu--item selected" : "menu--item" } onClick={() => setSelectedItem('Товары')} > 
-                            <span>Товары</span> 
+                            <span>Меню</span> 
                         </div>
                     </Link>
                     <Link to="/orders" onDragStart = { cancelDragging } onClick={

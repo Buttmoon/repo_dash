@@ -163,6 +163,12 @@ export const OrderList = types.model("OrderList" , {
     ,
     getList : () => {
         return self.list
+    },
+    getFinished : () => {
+        return self.list.filter( item => item.data.status === 'finished')
+    }, 
+    getInWork : () => {
+        return self.list.filter( item => item.data.status === 'coocking')
     }
 }) )
 

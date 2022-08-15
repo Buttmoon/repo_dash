@@ -22,7 +22,11 @@ import DailyReport from './DailyReport/DailyReport';
 // import yameto from "../../assets/yameto.mp3";
 
 // import "../../../assets/yameto.mp3"
-type OrderType = 'все' | 'отменено' | 'в доставке' | 'доставлено' | 'С собой';
+type OrderType =
+  | 'все'
+  | 'отменено'
+  | 'Готовится'
+  | 'Завершенные';
 
 const OrderPage: FC = () => {
   const store = usePersistentStore();
@@ -115,14 +119,11 @@ const OrderPage: FC = () => {
       case 'отменено':
         filteredArray = store.orderStore.getCancelled();
         break;
-      case 'доставлено':
-        filteredArray = store.orderStore.getDelivered();
+      case 'Готовится':
+        filteredArray = store.orderStore.getInWork();
         break;
-      case 'в доставке':
-        filteredArray = store.orderStore.getInDelivery();
-        break;
-      case 'С собой':
-        filteredArray = store.orderStore.getInplace();
+      case 'Завершенные':
+        filteredArray = store.orderStore.getFinished();
         break;
     }
 
@@ -408,37 +409,30 @@ const OrderPage: FC = () => {
             </div>
             <div
               className={
+                showedOrderType === 'Готовится' ? 'tab selected' : 'tab'
+              }
+              onClick={() => switchOrders('Готовится', searchValue, 1)}
+            >
+              {' '}
+              Готовится{' '}
+            </div>
+            <div
+              className={
+                showedOrderType === 'Завершенные' ? 'tab selected' : 'tab'
+              }
+              onClick={() => switchOrders('Завершенные', searchValue, 1)}
+            >
+              {' '}
+              Завершенные{' '}
+            </div>
+            <div
+              className={
                 showedOrderType === 'отменено' ? 'tab selected' : 'tab'
               }
               onClick={() => switchOrders('отменено', searchValue, 1)}
             >
               {' '}
               Отмененные{' '}
-            </div>
-            <div
-              className={
-                showedOrderType === 'доставлено' ? 'tab selected' : 'tab'
-              }
-              onClick={() => switchOrders('доставлено', searchValue, 1)}
-            >
-              {' '}
-              Доставленные{' '}
-            </div>
-            <div
-              className={
-                showedOrderType === 'в доставке' ? 'tab selected' : 'tab'
-              }
-              onClick={() => switchOrders('в доставке', searchValue, 1)}
-            >
-              {' '}
-              В Доставке{' '}
-            </div>
-            <div
-              className={showedOrderType === 'С собой' ? 'tab selected' : 'tab'}
-              onClick={() => switchOrders('С собой', searchValue, 1)}
-            >
-              {' '}
-              С собой{' '}
             </div>
           </div>
 

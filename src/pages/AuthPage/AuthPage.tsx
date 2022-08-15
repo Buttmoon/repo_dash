@@ -198,6 +198,7 @@ export default observer(({ children, ...props }) => {
                 <button
                   disabled={loading && activemachine}
                   onClick={activemachine ? loginUser : activate}
+                  onKeyDown={activemachine ? loginUser : activate}
                 >
                   {' '}
                   {activemachine ? 'Продолжить' : 'Активировать'}{' '}

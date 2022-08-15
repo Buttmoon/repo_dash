@@ -848,7 +848,7 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
               </div>
             </div>
             <div className="management-row">
-              <div className="name">Теги</div>
+              <div className="name">КБЖУ</div>
               <div className="input-field">
                 {Array.isArray(tags) && tags.length > 0 ? (
                   tags.map((e, i) => (

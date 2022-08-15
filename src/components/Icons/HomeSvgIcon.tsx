@@ -1,12 +1,15 @@
-import * as React from "react";
+import * as React from 'react';
+import { useLocation } from 'react-router';
 
 function HomeSvgIcon(props: React.SVGProps<SVGSVGElement>) {
+  const location = useLocation();
+
   return (
     <svg
       width={257}
       height={44}
       style={{
-        userSelect:"none",
+        userSelect: 'none',
       }}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
@@ -24,16 +27,18 @@ function HomeSvgIcon(props: React.SVGProps<SVGSVGElement>) {
         strokeLinejoin="round"
       />
       <foreignObject x={92} y={12} width={138} height={41}>
-          <span style={{
-              color: "white",
-              fontFamily: "Roboto-Regular",
-              fontSize: "16px",
-              fontWeight: "bold",
-              fontStyle: "normal"
-          }}>
-          Обновить каталог
-          </span>
-          </foreignObject>
+        <span
+          style={{
+            color: 'white',
+            fontFamily: 'Roboto-Regular',
+            fontSize: '16px',
+            fontWeight: 'bold',
+            fontStyle: 'normal',
+          }}
+        >
+          {location.pathname == '/orders' ? '' : 'Обновить католог'}
+        </span>
+      </foreignObject>
       <path
         d="M46 26.625l8.333 8.25H37.667L46 26.625z"
         stroke="#fff"

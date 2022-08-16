@@ -125,7 +125,7 @@ const OrderPage: FC = () => {
 
     if (searchQuery) {
       filteredArray = filteredArray.filter(
-        (order) => order.id === +searchQuery || order.user.id === +searchQuery
+        (order) => order.data.id.toString().includes(searchQuery) || order.user.username.includes(searchQuery)
       );
     }
 
@@ -156,7 +156,7 @@ const OrderPage: FC = () => {
             cost_currency: 'RUB',
             quantity: i.count,
           });
-          console.log(i.price);
+        //   console.log(i.price);
           totalPrice += Number(i.price);
         });
       }

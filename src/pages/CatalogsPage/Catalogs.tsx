@@ -230,10 +230,6 @@ const CardProduct = styled.div`
 const ImageAndStatus = styled.div`
   border-radius: 17px;
   background-color: #ccc;
-  display: grid;
-  grid-template-columns: 1fr;
-  grid-template-rows: 3fr 1fr;
-  grid-template-areas: 'image' 'status';
   align-items: center;
   overflow: hidden;
 `;
@@ -276,9 +272,9 @@ const Status = styled.div<{ status?: boolean }>`
 `;
 
 const Image = styled.img`
-  grid-area: image;
-  width: 80px;
-  height: 60px;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
   border-radius: 17px 17px 0px 0px;
 `;
 const AddContainer = styled.div`

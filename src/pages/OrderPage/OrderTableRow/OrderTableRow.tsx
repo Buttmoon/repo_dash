@@ -48,7 +48,7 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
         return 'new-row'
     }
     if (status == 'finished'){
-        return 'finished-row'
+        return 'completed-row'
     }
     if (status == 'cancelled') {
         return 'cancelled-row'
@@ -121,7 +121,7 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
   }, []);
   //   if (order.data.created_at.getTime - new Date().getTime)
   return (
-    <tr className="table--data-row">
+    <tr className={`table--data-row  ${selectClassRow(status)}`}>
       <td> {order.pickup_code} </td>
       <td> {order.user.username} </td>
       <td>
@@ -147,7 +147,7 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
         {' '}
         <EditIcon />{' '}
       </td>
-      <td className={`order-status ${selectClassRow(status)}`}>
+      <td className={`order-status`}>
         {' '}
         <div
           style={{ cursor: 'pointer', margin: "0px 30px", width: "fit-content" }}

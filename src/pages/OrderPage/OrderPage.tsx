@@ -432,7 +432,7 @@ const OrderPage: FC = () => {
             </div>
           </div>
 
-          <table>
+          <table style={{ borderCollapse: 'collapse' }}>
             <thead>
               <tr className="table--head">
                 <td

@@ -92,7 +92,7 @@ export default observer(({ children, ...props }) => {
           machine.setSsid(res.ssid || res.result?.ssid);
           if (res.result?.ssid!) machine.setIsmaster(res.result?.ssid);
           alert('Вход подтвержден, перезагрузите приложение')
-          nav.push('/');
+          nav.push('/catlg');
         } else {
           machine.setSsid(res.ssid || res.result?.ssid);
           setLoading(false);

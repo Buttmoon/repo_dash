@@ -1,5 +1,6 @@
 import { EditIcon } from 'components/Icons/EditIcon';
-import { FC, useState } from 'react';
+import { Chevron } from 'components/Icons/Chevron';
+import { FC, useState, useEffect } from 'react';
 import { usePersistentStore } from 'store';
 import { IOrder } from 'store/order-related-stores/orders';
 
@@ -9,6 +10,7 @@ interface OrderTableRowProps {
   setOrder: Function;
 }
 import { InplaceService } from 'services/catalogs.service';
+import { selectClasses } from '@mui/material';
 
 export const OrderTableRow: FC<OrderTableRowProps> = ({
   order,
@@ -41,6 +43,18 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
     }
   };
 
+  const selectClassRow = (status: string) => {
+    if (status == 'printed' || status == "accepted" || status == "waiting" || status == 'coocking'){
+        return 'new-row'
+    }
+    if (status == 'finished'){
+        return 'finished-row'
+    }
+    if (status == 'cancelled') {
+        return 'cancelled-row'
+    }
+  }
+
   const setStatusInPlace = (status: string) => {
     if (status == 'accepted') {
       return 'Новый';
@@ -49,7 +63,7 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
       return 'Принят';
     }
     if (status == 'coocking') {
-      return 'Готовиться';
+      return 'Готовится';
     }
     if (status == 'waiting') {
       return 'В доставке';
@@ -59,6 +73,53 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
     }
   };
   const [status, setStatus] = useState(order.data.status);
+
+  useEffect(() => {
+    const currentTime = new Date();
+    if (
+      currentTime.getTime() - order.data.created_at.getTime() >= 15 * 60000 &&
+      order.data.status != 'finished' &&
+      currentTime.getTime() - order.data.created_at.getTime() <= 30 * 60000
+    ) {
+      alert(
+        'Прошло более 15 минут с заказа №' +
+          order.pickup_code +
+          '. Заказ скоро должен быть выдан!'
+      );
+    }
+    if (
+      currentTime.getTime() - order.data.created_at.getTime() >= 30 * 60000 &&
+      order.data.status != 'finished'
+    ) {
+      alert(
+        'Прошло больше 30 минут с заказа №' +
+          order.pickup_code +
+          ', срочно выдавайте заказ!'
+      );
+    }
+  }, [status]);
+
+  useEffect(() => {
+    setTimeout(() => {
+      if (order.data.status != 'finished') {
+        alert(
+          'Прошло более 15 минут с заказа №' +
+            order.pickup_code +
+            '. Заказ скоро должен быть выдан!'
+        );
+      }
+    }, 15 * 60000);
+    setTimeout(() => {
+      if (order.data.status != 'finished') {
+        alert(
+          'Прошло больше 30 минут с заказа №' +
+            order.pickup_code +
+            ', срочно выдавайте заказ!'
+        );
+      }
+    }, 30 * 60000);
+  }, []);
+  //   if (order.data.created_at.getTime - new Date().getTime)
   return (
     <tr className="table--data-row">
       <td> {order.pickup_code} </td>
@@ -70,6 +131,7 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
           (Number(order.data.created_at.getMonth()) + 1).toString() +
           '.' +
           order.data.created_at.getFullYear()}{' '}
+        {`${order.data.created_at.toLocaleTimeString()}`}
       </td>
       {/* <td> {order.pickup_code} </td> */}
       <td>{order.floor}</td>
@@ -85,68 +147,156 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
         {' '}
         <EditIcon />{' '}
       </td>
-      <td
-        className="order-status"
-        onClick={() => {
-          if (order.type === 'Самовывоз' && order.claim_id) {
-            let data = store.InplaceStore.GetOne(order.claim_id);
-            // console.log(data);
-            if (order.data.status == 'accepted') {
-              store.InplaceStore.UpdateProductStatus(order.claim_id, 'printed');
-              store.orderStore.UpdateStatusInplace(
-                order.claim_id,
-                order.type,
-                'printed'
-              );
-              setStatus('printed');
-
-              update(data.uuid, data.data2, 'printed');
-            }
-            if (order.data.status == 'printed') {
-              store.InplaceStore.UpdateProductStatus(
-                order.claim_id,
-                'coocking'
-              );
-              store.orderStore.UpdateStatusInplace(
-                order.claim_id,
-                order.type,
-                'coocking'
-              );
-              setStatus('coocking');
-
-              update(data.uuid, data.data2, 'coocking');
-            } else if (order.data.status == 'coocking') {
-              store.InplaceStore.UpdateProductStatus(order.claim_id, 'waiting');
-              store.orderStore.UpdateStatusInplace(
-                order.claim_id,
-                order.type,
-                'waiting'
-              );
-              setStatus('waiting');
-
-              update(data.uuid, data.data2, 'waiting');
-            } else if (
-              order.data.status == 'waiting' ||
-              order.data.status == 'wairing'
-            ) {
-              store.InplaceStore.UpdateProductStatus(
-                order.claim_id,
-                'finished'
-              );
-              store.orderStore.UpdateStatusInplace(
-                order.claim_id,
-                order.type,
-                'finished'
-              );
-              setStatus('finished');
-
-              update(data.uuid, data.data2, 'finished');
-            }
-          }
-        }}
-      >
+      <td className={`order-status ${selectClassRow(status)}`}>
         {' '}
-        <div className={selectClass(status)}>
+        <div
+          style={{ cursor: 'pointer', margin: "0px 30px", width: "fit-content" }}
+          onClick={() => {
+            if (order.type === 'Самовывоз' && order.claim_id) {
+              let data = store.InplaceStore.GetOne(order.claim_id);
+              // console.log(data);
+              if (order.data.status == 'accepted') {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'printed'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'printed'
+                );
+                setStatus('printed');
+
+                update(data.uuid, data.data2, 'printed');
+              }
+              if (order.data.status == 'printed') {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'accepted'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'accepted'
+                );
+                setStatus('accepted');
+
+                update(data.uuid, data.data2, 'accepted');
+              } else if (order.data.status == 'coocking') {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'printed'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'printed'
+                );
+                setStatus('printed');
+
+                update(data.uuid, data.data2, 'printed');
+              } else if (
+                order.data.status == 'waiting' ||
+                order.data.status == 'wairing'
+              ) {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'coocking'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'coocking'
+                );
+                setStatus('coocking');
+
+                update(data.uuid, data.data2, 'coocking');
+              } else if (order.data.status == 'finished') {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'waiting'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'waiting'
+                );
+                setStatus('waiting');
+
+                update(data.uuid, data.data2, 'waiting');
+              }
+            }
+          }}
+        >
+          <Chevron style={{ transform: 'rotate(90deg)' }} />
+        </div>
+        <div
+          className={selectClass(status)}
+          style={{ cursor: 'pointer', margin: "unset" }}
+          onClick={() => {
+            if (order.type === 'Самовывоз' && order.claim_id) {
+              let data = store.InplaceStore.GetOne(order.claim_id);
+              // console.log(data);
+              if (order.data.status == 'accepted') {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'printed'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'printed'
+                );
+                setStatus('printed');
+
+                update(data.uuid, data.data2, 'printed');
+              }
+              if (order.data.status == 'printed') {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'coocking'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'coocking'
+                );
+                setStatus('coocking');
+
+                update(data.uuid, data.data2, 'coocking');
+              } else if (order.data.status == 'coocking') {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'waiting'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'waiting'
+                );
+                setStatus('waiting');
+
+                update(data.uuid, data.data2, 'waiting');
+              } else if (
+                order.data.status == 'waiting' ||
+                order.data.status == 'wairing'
+              ) {
+                store.InplaceStore.UpdateProductStatus(
+                  order.claim_id,
+                  'finished'
+                );
+                store.orderStore.UpdateStatusInplace(
+                  order.claim_id,
+                  order.type,
+                  'finished'
+                );
+                setStatus('finished');
+
+                update(data.uuid, data.data2, 'finished');
+              }
+            }
+          }}
+        >
           {' '}
           <span> {setStatusInPlace(status)} </span>{' '}
         </div>{' '}

@@ -22,11 +22,7 @@ import DailyReport from './DailyReport/DailyReport';
 // import yameto from "../../assets/yameto.mp3";
 
 // import "../../../assets/yameto.mp3"
-type OrderType =
-  | 'все'
-  | 'отменено'
-  | 'Готовится'
-  | 'Завершенные';
+type OrderType = 'все' | 'отменено' | 'Готовится' | 'Завершенные';
 
 const OrderPage: FC = () => {
   const store = usePersistentStore();
@@ -414,7 +410,7 @@ const OrderPage: FC = () => {
               onClick={() => switchOrders('Готовится', searchValue, 1)}
             >
               {' '}
-              Готовится{' '}
+              Готовятся{' '}
             </div>
             <div
               className={

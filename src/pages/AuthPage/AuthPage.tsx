@@ -19,6 +19,7 @@ export default observer(({ children, ...props }) => {
   const [key, setKey] = useState<string>('');
   const [otpcode, setOtpCode] = useState<string>('');
   const [loading, setLoading] = useState(false);
+  const [error, setError] = useState<boolean>(false);
   const { machine } = usePersistentStore();
   const store = usePersistentStore();
   let auth = new AuthService();
@@ -26,6 +27,7 @@ export default observer(({ children, ...props }) => {
   const [otperror, setOtperror] = useState(false);
   const check = (fn: () => void) => {
     setLoading(true);
+    setError(false)
     auth
       .check()
       .then((res: any) => {
@@ -42,6 +44,7 @@ export default observer(({ children, ...props }) => {
         setLoading(false);
         setActivemachine(false);
         setOtperror(true);
+        setError(true)
       });
   };
 
@@ -80,13 +83,15 @@ export default observer(({ children, ...props }) => {
   const loginUser = () => {
     setLoading(true);
     setOtperror(false);
+    setError(false)
     auth
       .login(otpcode)
       .then((res: any) => {
         if (res && res.status) {
-          console.log(res);
+          console.log("res", res);
           machine.setSsid(res.ssid || res.result?.ssid);
           if (res.result?.ssid!) machine.setIsmaster(res.result?.ssid);
+          alert('Вход подтвержден, перезагрузите приложение')
           nav.push('/');
         } else {
           machine.setSsid(res.ssid || res.result?.ssid);
@@ -94,6 +99,7 @@ export default observer(({ children, ...props }) => {
           check(() => null);
           setOtpCode('');
           setOtperror(true);
+          setError(true)
         }
       })
       .catch((err) => {
@@ -123,7 +129,12 @@ export default observer(({ children, ...props }) => {
                         />
                     </div> */}
           {activemachine ? (
-            <div className="custom-input">
+            <div
+              className="custom-input"
+              onKeyDown={(e) => {
+                if (e.key == 'Enter') loginUser();
+              }}
+            >
               {/* <input 
                        type="otp code" 
                        placeholder="Otp code..." 
@@ -160,24 +171,25 @@ export default observer(({ children, ...props }) => {
               />
             </div>
           ) : (
-            <div className="custom-input">
+              <div className="custom-input">
               {qrcode == '' ? (
-                <input
+                  <input
                   style={{
                     opacity: loading ? 0 : 1,
-                  }}
-                  type="text"
-                  placeholder="licence key..."
-                  value={key}
-                  onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
+                }}
+                type="text"
+                placeholder="licence key..."
+                value={key}
+                onChange={(event: React.ChangeEvent<HTMLInputElement>) =>
                     setKey(event.target.value)
-                  }
+                }
                 />
-              ) : (
-                <QRCode value={qrcode} />
-              )}
+                ) : (
+                    <QRCode value={qrcode} />
+                    )}
             </div>
           )}
+          { error && <div style={{textAlign: "center", marginTop: '10px'}}>Неправильный код</div>}
         </div>
 
         <div className="footer">
@@ -195,11 +207,7 @@ export default observer(({ children, ...props }) => {
                   <div className="btnloader"></div>
                 </div>
               ) : (
-                <button
-                  disabled={loading && activemachine}
-                  onClick={activemachine ? loginUser : activate}
-                  onKeyDown={activemachine ? loginUser : activate}
-                >
+                <button onClick={activemachine ? loginUser : activate}>
                   {' '}
                   {activemachine ? 'Продолжить' : 'Активировать'}{' '}
                 </button>

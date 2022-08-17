@@ -3,6 +3,7 @@ import styled from '@emotion/styled';
 import { usePersistentStore } from 'store';
 import { observer } from 'mobx-react-lite';
 import { ExportButton } from 'components/ExportButton/ExportButton';
+import { AnyCnameRecord } from 'dns';
 
 const DailyReport = ({ setOpen, orders, ...props }: any) => {
   const { InplaceStore } = usePersistentStore();
@@ -24,13 +25,18 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
     })
   );
 
-//   console.log('');
-//   console.log('');
-//   console.log('');
-//   console.log('orders', dailyOrders);
-//   console.log('');
-//   console.log('');
-//   console.log('');
+  //   console.log('');
+  //   console.log('');
+  //   console.log('');
+  //   console.log('orders', dailyOrders);
+  //   console.log('');
+  //   console.log('');
+  //   console.log('');
+
+  const totalPrice = dailyOrders.reduce(
+    (partialSumm: Number, a: any) => partialSumm + a.totalPrice,
+    0
+  );
 
   return (
     <Wrapper onClick={() => setOpen(false)}>
@@ -65,6 +71,7 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
               </OrderItemsContainer>
             </ReportItem>
           ))}
+          <Summ><b>Итого:</b> {totalPrice} ₽</Summ>
         </ReportContent>
       </Container>
     </Wrapper>
@@ -169,3 +176,8 @@ const OrderItemsContainer = styled.div`
   align-items: flex-start;
   justify-content: space-between;
 `;
+
+const Summ = styled.div`
+    font-size: 20px;
+    margin: 15px 0px;
+`

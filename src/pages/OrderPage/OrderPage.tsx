@@ -178,7 +178,7 @@ const OrderPage: FC = () => {
         floor: a.floor,
         type: 'Самовывоз',
         user: {
-          id: 0,
+          id: a.user_id ? a.user_id : 0,
           username: a.user_name,
           phone: a.user_phone,
         },
@@ -381,7 +381,7 @@ const OrderPage: FC = () => {
               setSearchValue(value);
               switchOrders(showedOrderType, value, 1);
             }}
-            placeholder="ID заказа , ID клиента"
+            placeholder="ID заказа/ID клиента"
           />
         </div>
 

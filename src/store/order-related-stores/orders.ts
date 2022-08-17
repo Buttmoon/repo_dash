@@ -169,6 +169,11 @@ export const OrderList = types.model("OrderList" , {
     }, 
     getInWork : () => {
         return self.list.filter( item => item.data.status === 'coocking')
+    },
+    GetOrdersByUser(userId: Number){
+        let orders = [];
+        orders = self.list.filter((e) => e.user.id == userId)
+        return orders
     }
 }) )
 

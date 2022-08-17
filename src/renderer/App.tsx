@@ -18,6 +18,7 @@ import { useTranslation, initReactI18next } from "react-i18next";
 import { ThemeProvider } from 'theme';
 import { CatalogService, StoresService,BannersService, CardsService ,OrderService} from 'services/catalogs.service';
 import OrderPage from 'pages/OrderPage/OrderPage';
+import CustomersPage from 'pages/CustomersPage/CustomersPage';
 // import { TypeBanners } from 'store/banners-related-stores/banners';
 
 i18n
@@ -179,6 +180,7 @@ const OrderLoads = async () =>{
                 <Route exact path="/catlg" component={withRouter(CatalogsPage)} />
                 <Route exact path={"/catlg/:id"} component={withRouter(CatalogPage)} />
                 <Route exact path={"/orders"} component={withRouter(OrderPage)}/>
+                <Route exact path={"/customers"} component={withRouter(CustomersPage)} />
                 <Redirect exact to="/catlg" />
               </Switch>
             </>

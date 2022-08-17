@@ -28,6 +28,26 @@ export const ExportButton: FC<ExportButtonProps> = ({ csvData }) => {
         "Позиции": order.data.items.map((prod: any) => prod.title).join('; '),
         "Допольнительно": order.data.items.map((prod: any) => prod.toppings.join('; ')).join('; ')
     }))
+    sendData.push({
+        "Номер зааказа": "",
+        "Клиент": "",
+        "Сумма заказа ₽": "",
+        "Позиции": "",
+        "Допольнительно": "",
+    })
+
+    const totalPrice = csvData.reduce(
+        (partialSumm: Number, a: any) => partialSumm + a.totalPrice,
+        0
+      );    
+
+    sendData.push({
+        "Номер зааказа": "ИТОГО:",
+        "Клиент": totalPrice,
+        "Сумма заказа ₽": "",
+        "Позиции": "",
+        "Допольнительно": "",
+    })
 
     const ws = XLSX.utils.json_to_sheet(sendData);
     const wb = { Sheets: { data: ws }, SheetNames: ['data'] };

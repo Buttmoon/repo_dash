@@ -93,8 +93,8 @@ export const Menu : FC = ( { children , ...props } ) => {
                              <span>Приложение</span> 
                         </div>
                     </Link> */}
-
-                    {/* <Link to="/" onDragStart = { cancelDragging } >
+{/* 
+                    <Link to="/" onDragStart = { cancelDragging } >
                         <div className={ selectedItem === 'Доставка' ? "menu--item selected ml-10" : "menu--item ml-10" } onClick={() => setSelectedItem('Доставка')}>
                              <span>Доставка</span> 
                         </div>
@@ -104,13 +104,13 @@ export const Menu : FC = ( { children , ...props } ) => {
                         <div className={ selectedItem === 'Карта доставки' ? "menu--item selected ml-10" : "menu--item ml-10" } onClick={() => setSelectedItem('Карта доставки')}> 
                             <span>Карта доставки</span> 
                         </div>
-                    </Link>
-                    
-                    <Link to="/" onDragStart = { cancelDragging } >
-                        <div className={ selectedItem === 'Пользователи' ? "menu--item selected ml-10" : "menu--item ml-10" } onClick={() => setSelectedItem('Пользователи')}> 
-                            <span>Пользователи</span> 
-                        </div>
                     </Link> */}
+                    
+                    <Link to="/customers" onDragStart = { cancelDragging } >
+                        <div className={ selectedItem === 'Пользователи' ? "menu--item selected ml-10" : "menu--item ml-10" } onClick={() => setSelectedItem('Пользователи')}> 
+                            <span>Клиенты</span> 
+                        </div>
+                    </Link>
                     
                 </div>)}
             </DragScrollProvider>

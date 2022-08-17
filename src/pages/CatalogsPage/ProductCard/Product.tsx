@@ -124,8 +124,8 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
     store.catalogsStore.removeProduct(catalog_id, prod_id);
     console.log('delete : ', _product);
     _product.then(() => {
-        alert('Товар удален!')
-    })
+      alert('Товар удален!');
+    });
   }
   const statusList = [
     { value: true, label: 'Активный' },
@@ -940,7 +940,7 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
                 )}
               </div>
             </div>
-            {/* <div
+            <div
               className="management-row"
               style={{
                 marginLeft: '-53px',
@@ -959,7 +959,7 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
                       store_id={e.id}
                     />
                   ))}
-            </div> */}
+            </div>
           </div>
         </div>
       </div>

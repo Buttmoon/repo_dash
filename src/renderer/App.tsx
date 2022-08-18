@@ -26,6 +26,7 @@ import {
 import OrderPage from 'pages/OrderPage/OrderPage';
 import CustomersPage from 'pages/CustomersPage/CustomersPage';
 import { UserService } from 'services/user.service';
+import StatisticPage from 'pages/StatisticPage/StatisticPage';
 // import { TypeBanners } from 'store/banners-related-stores/banners';
 
 i18n
@@ -221,6 +222,11 @@ export default observer((props) => {
                     exact
                     path={'/customers'}
                     component={withRouter(CustomersPage)}
+                  />
+                  <Route
+                    exact
+                    path={'/statistic'}
+                    component={withRouter(StatisticPage)}
                   />
                   <Redirect exact to="/catlg" />
                 </Switch>

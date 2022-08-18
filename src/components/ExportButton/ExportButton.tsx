@@ -22,15 +22,17 @@ export const ExportButton: FC<ExportButtonProps> = ({ csvData }) => {
     }.${today.getFullYear()}`;
 
     const sendData = csvData.map((order: any) => ({
-        "Номер зааказа": order.data.id,
+        "Номер заказа": order.data.id,
         "Клиент": order.user.username,
+        "Дата заказа": `${order.data.created_at.getDate()}.${order.data.created_at.getMonth() + 1}.${order.data.created_at.getFullYear()} ${order.data.created_at.toLocaleTimeString()}`,
         "Сумма заказа ₽": order.totalPrice,
         "Позиции": order.data.items.map((prod: any) => prod.title).join('; '),
         "Допольнительно": order.data.items.map((prod: any) => prod.toppings.join('; ')).join('; ')
     }))
     sendData.push({
-        "Номер зааказа": "",
+        "Номер заказа": "",
         "Клиент": "",
+        "Дата заказа": ``,
         "Сумма заказа ₽": "",
         "Позиции": "",
         "Допольнительно": "",
@@ -42,8 +44,9 @@ export const ExportButton: FC<ExportButtonProps> = ({ csvData }) => {
       );    
 
     sendData.push({
-        "Номер зааказа": "ИТОГО:",
+        "Номер заказа": "ИТОГО:",
         "Клиент": totalPrice,
+        "Дата заказа": ``,
         "Сумма заказа ₽": "",
         "Позиции": "",
         "Допольнительно": "",

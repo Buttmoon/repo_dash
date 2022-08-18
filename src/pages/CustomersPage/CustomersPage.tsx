@@ -17,9 +17,6 @@ const CustomersPage: FC = () => {
 
   const today = new Date();
   const oldestDay = new Date(-8640000000000000);
-  console.log(oldestDay);
-
-  console.log(getSnapshot(UsersStore.users));
 
   const openModal = (data: any, check: number, name: string) => {
     setCurrentUserOrdrers(data);
@@ -42,7 +39,6 @@ const CustomersPage: FC = () => {
         <Content>
           {users.map((e: any) => (
             <ContentEl key={e.id}>
-              {console.log(e.lastOrder)}
               <ContentElItem>{e.username}</ContentElItem>
               <ContentElItem>{e.middleCheck.toFixed(2)} ₽</ContentElItem>
               <ContentElItem>

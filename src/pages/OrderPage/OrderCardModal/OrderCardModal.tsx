@@ -13,7 +13,7 @@ export const OrderCardModal: FC<OrderCardModalProps> = ({
   setActive,
   order,
 }) => {
-//   console.log(order);
+  //   console.log(order);
   return (
     <div
       className={
@@ -89,8 +89,7 @@ export const OrderCardModal: FC<OrderCardModalProps> = ({
               <>
                 <tr>
                   <td align="center" valign="middle" width="70%">
-                    {' '}
-                    {prod.title}{' '}
+                    {prod.quantity} {prod.title}{' '}
                   </td>
                 </tr>
                 {prod.toppings.map((topping) => (

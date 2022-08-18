@@ -89,8 +89,8 @@ const CustomersReport = ({
             ?.sort((a: any, b: any) => {
               return b.data.created_at - a.data.created_at;
             })
-            .map((e: any) => (
-              <ReportItem key={e.data.id}>
+            .map((e: any, i) => (
+              <ReportItem key={i}>
                 <ReportHeaderItem>{e.data.id}</ReportHeaderItem>
                 <ReportHeaderItem>
                   {e.data.created_at.getDate() +
@@ -104,7 +104,9 @@ const CustomersReport = ({
                 <OrderItemsContainer>
                   {e.data.items.map((prod: any) => (
                     <>
-                      <OrderItems>{prod.quantity} {prod.title}</OrderItems>
+                      <OrderItems>
+                        {prod.quantity} {prod.title}
+                      </OrderItems>
                       {prod.toppings.map((topping: any) => (
                         <OrderItems>{topping}</OrderItems>
                       ))}

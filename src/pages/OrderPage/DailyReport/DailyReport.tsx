@@ -62,7 +62,7 @@ const DailyReport = ({ setOpen, orders, ...props }: any) => {
               <OrderItemsContainer>
                 {e.data.items.map((prod: any) => (
                   <>
-                    <OrderItems>{prod.title}</OrderItems>
+                    <OrderItems>{prod.quantity} {prod.title}</OrderItems>
                     {prod.toppings.map((topping: any) => (
                       <OrderItems>{topping}</OrderItems>
                     ))}

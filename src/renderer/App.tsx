@@ -103,7 +103,6 @@ export default observer((props) => {
     let _users;
     try {
       _users = await userservice.userList();
-      console.log(_users);
       stores.UsersStore.setUserList(_users.users);
       stores.UsersStore.setAllMiddleCheck();
       stores.UsersStore.setAllFirstOrder();

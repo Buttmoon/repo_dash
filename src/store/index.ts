@@ -11,6 +11,7 @@ import { Shops } from "./shops-related-stores/Shops";
 import { Cards } from "./card-related-stores/cards";
 import { OrderList } from "./order-related-stores/orders";
 import { InplaceList } from "./inplace-related-stores/inplace";
+import { UserList } from "./user-related-store/user-store";
 
 export type IRootStore = Instance<typeof RootStore>
 
@@ -30,8 +31,8 @@ export const RootStore = types.model('RootStore', {
     BannersStore:types.optional(Banners, {} as any),
     ShopsStore:types.optional(Shops, {}),
     orderStore : types.optional( OrderList , { list : [] } ),
-    InplaceStore: types.optional(InplaceList, {list : [] })
-
+    InplaceStore: types.optional(InplaceList, {list : [] }),
+    UsersStore: types.optional(UserList, {users: []}),
 }).actions((self)=>({
     hydrate:()=>{
         self.hydrated = true

@@ -1,15 +1,32 @@
 import styled from '@emotion/styled';
 import { EditIcon } from 'components/Icons/EditIcon';
+import { observer } from 'mobx-react-lite';
+import { getSnapshot } from 'mobx-state-tree';
 import DailyReport from 'pages/OrderPage/DailyReport/DailyReport';
 import React, { FC } from 'react';
 import { usePersistentStore } from 'store';
 import CustomerReport from './CustomerReport';
 
 const CustomersPage: FC = () => {
-  const { orderStore } = usePersistentStore();
+  const { orderStore, UsersStore } = usePersistentStore();
   const [open, setOpen] = React.useState(false);
+  const [currentUserOrders, setCurrentUserOrdrers] = React.useState([]);
+  const [middleCheck, setMiddleCheck] = React.useState(0);
+  const [name, setName] = React.useState('');
+  let users = UsersStore.getUserList();
 
-  let orders = orderStore.GetOrdersByUser(0);
+  const today = new Date();
+  const oldestDay = new Date(-8640000000000000);
+  console.log(oldestDay);
+
+  console.log(getSnapshot(UsersStore.users));
+
+  const openModal = (data: any, check: number, name: string) => {
+    setCurrentUserOrdrers(data);
+    setOpen(true);
+    setMiddleCheck(check);
+    setName(name);
+  };
 
   return (
     <Wrapper>
@@ -23,23 +40,50 @@ const CustomersPage: FC = () => {
           <TitleEl>Подробнее о заказах</TitleEl>
         </TitleContainer>
         <Content>
-          <ContentEl role="rowgroup">
-            <ContentElItem>C</ContentElItem>
-            <ContentElItem>55555</ContentElItem>
-            <ContentElItem>1.01.00</ContentElItem>
-            <ContentElItem>1.01.01</ContentElItem>
-            <ContentElItem style={{ cursor: 'pointer' }}>
-              <EditIcon onClick={() => setOpen(true)} />{' '}
-            </ContentElItem>
-          </ContentEl>
+          {users.map((e: any) => (
+            <ContentEl key={e.id}>
+              {console.log(e.lastOrder)}
+              <ContentElItem>{e.username}</ContentElItem>
+              <ContentElItem>{e.middleCheck.toFixed(2)} ₽</ContentElItem>
+              <ContentElItem>
+                {`${today.getDate()}.${today.getMonth()}.${today.getFullYear()}` ==
+                `${e.firstOrder.getDate()}.${e.firstOrder.getMonth()}.${e.firstOrder.getFullYear()}`
+                  ? '-'
+                  : `${e.firstOrder.getDate()}.${
+                      e.firstOrder.getMonth() + 1
+                    }.${e.firstOrder.getFullYear()}`}
+              </ContentElItem>
+              <ContentElItem>
+                {`${oldestDay.getFullYear()}` == `${e.lastOrder.getFullYear()}`
+                  ? '-'
+                  : `${e.lastOrder.getDate()}.${
+                      e.lastOrder.getMonth() + 1
+                    }.${e.lastOrder.getFullYear()}`}
+              </ContentElItem>
+              <ContentElItem style={{ cursor: 'pointer' }}>
+                <EditIcon
+                  onClick={() =>
+                    openModal(e.Inplaces, e.middleCheck, e.username)
+                  }
+                />{' '}
+              </ContentElItem>
+            </ContentEl>
+          ))}
         </Content>
       </Container>
-      {open && <CustomerReport setOpen={setOpen} orders={orders} />}
+      {open && (
+        <CustomerReport
+          setOpen={setOpen}
+          orders={currentUserOrders}
+          middleCheck={middleCheck}
+          name={name}
+        />
+      )}
     </Wrapper>
   );
 };
 
-export default CustomersPage;
+export default observer(CustomersPage);
 
 const Wrapper = styled.div`
   width: 98%;

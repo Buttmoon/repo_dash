@@ -5,22 +5,58 @@ import { observer } from 'mobx-react-lite';
 import { ExportButton } from 'components/ExportButton/ExportButton';
 import { AnyCnameRecord } from 'dns';
 
-const CustomersReport = ({ setOpen, orders, ...props }: any) => {
+const CustomersReport = ({
+  setOpen,
+  orders,
+  middleCheck,
+  name,
+  ...props
+}: any) => {
   const { InplaceStore } = usePersistentStore();
 
   const today = new Date();
+  //   const [name, setName] = useState(JSON.parse(JSON.parse(orders.data)))
 
   //   console.log(`${today.getDate()}.${today.getMonth()}.${today.getFullYear()}`);
 
-  const [dailyOrders, setDailyOrders] = useState(orders);
-
-  //   console.log('');
-  //   console.log('');
-  //   console.log('');
-  //   console.log('orders', dailyOrders);
-  //   console.log('');
-  //   console.log('');
-  //   console.log('');
+  const [dailyOrders, setDailyOrders] = useState(
+    orders.map((e) => {
+      let orderItem = JSON.parse(JSON.parse(e.data));
+      let totalPrice = 0;
+      let pushItems = [];
+      if (Array.isArray(orderItem.items)) {
+        orderItem.items.map((i) => {
+          let options = [];
+          i.options.map((o) => {
+            options.push(o.name);
+          });
+          pushItems.push({
+            extra_id: i.product_id,
+            title: i.name,
+            toppings: options,
+            cost_value: i.price,
+            cost_currency: 'RUB',
+            quantity: i.count,
+          });
+          //   console.log(i.price);
+          totalPrice += Number(i.price);
+        });
+      }
+      let returnData = {
+        data: {
+          id: orderItem.orderid,
+          created_at: new Date(Date.parse(orderItem.date)),
+          items: pushItems,
+        },
+        user: {
+          username: orderItem.user_name,
+          phone: orderItem.user_phone,
+        },
+        totalPrice: totalPrice,
+      };
+      return returnData;
+    })
+  );
 
   const totalPrice = dailyOrders.reduce(
     (partialSumm: Number, a: any) => partialSumm + a.totalPrice,
@@ -32,7 +68,7 @@ const CustomersReport = ({ setOpen, orders, ...props }: any) => {
       <Container onClick={(e) => e.stopPropagation()}>
         <CloseBtn onClick={() => setOpen(false)}>Закрыть</CloseBtn>
         <Header>
-          <b>Клиент</b> {dailyOrders[0]?.user.username}
+          <b>Клиент</b> {name}
         </Header>
         <ReportContent>
           <ReportHeader>
@@ -49,35 +85,36 @@ const CustomersReport = ({ setOpen, orders, ...props }: any) => {
               <b>Позиции</b>
             </ReportHeaderItem>
           </ReportHeader>
-          {dailyOrders?.map((e: any) => (
-            <ReportItem>
-              <ReportHeaderItem>{e.data.id}</ReportHeaderItem>
-              <ReportHeaderItem>
-                {e.data.created_at.getDate() +
-                  '.' +
-                  Number(e.data.created_at.getMonth() + 1) +
-                  '.' +
-                  e.data.created_at.getFullYear()}{' '}
-                {e.data.created_at.toLocaleTimeString()}
-              </ReportHeaderItem>
-              <ReportHeaderItem>{e.totalPrice + ' ₽'}</ReportHeaderItem>
-              <OrderItemsContainer>
-                {e.data.items.map((prod: any) => (
-                  <>
-                    <OrderItems>{prod.title}</OrderItems>
-                    {prod.toppings.map((topping: any) => (
-                      <OrderItems>{topping}</OrderItems>
-                    ))}
-                  </>
-                ))}
-              </OrderItemsContainer>
-            </ReportItem>
-          ))}
-          {/* <Summ>
-            <b>Итого:</b> {totalPrice} ₽
-          </Summ> */}
+          {dailyOrders
+            ?.sort((a: any, b: any) => {
+              return b.data.created_at - a.data.created_at;
+            })
+            .map((e: any) => (
+              <ReportItem key={e.data.id}>
+                <ReportHeaderItem>{e.data.id}</ReportHeaderItem>
+                <ReportHeaderItem>
+                  {e.data.created_at.getDate() +
+                    '.' +
+                    Number(e.data.created_at.getMonth() + 1) +
+                    '.' +
+                    e.data.created_at.getFullYear()}{' '}
+                  {e.data.created_at.toLocaleTimeString()}
+                </ReportHeaderItem>
+                <ReportHeaderItem>{e.totalPrice + ' ₽'}</ReportHeaderItem>
+                <OrderItemsContainer>
+                  {e.data.items.map((prod: any) => (
+                    <>
+                      <OrderItems>{prod.quantity} {prod.title}</OrderItems>
+                      {prod.toppings.map((topping: any) => (
+                        <OrderItems>{topping}</OrderItems>
+                      ))}
+                    </>
+                  ))}
+                </OrderItemsContainer>
+              </ReportItem>
+            ))}
           <Summ>
-            <b>Средний чек:</b> {(totalPrice / dailyOrders.length).toFixed(2)} ₽
+            <b>Средний чек:</b> {middleCheck.toFixed(2)} ₽
           </Summ>
         </ReportContent>
       </Container>

@@ -36,7 +36,7 @@ function HomeSvgIcon(props: React.SVGProps<SVGSVGElement>) {
             fontStyle: 'normal',
           }}
         >
-          {location.pathname == '/orders' ? '' : 'Обновить католог'}
+          {location.pathname.includes('/catlg')? 'Обновить каталог' : ''}
         </span>
       </foreignObject>
       <path

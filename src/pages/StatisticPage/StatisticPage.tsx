@@ -10,7 +10,7 @@ const StatisticPage: FC = () => {
 
   const [minDate, setMinDate] = useState('');
   const [maxDate, setMaxDate] = useState('');
-  console.log(getSnapshot(orderStore.list));
+  //   console.log(getSnapshot(orderStore.list));
 
   const [currentData, setCurrentData] = useState([]);
 
@@ -25,10 +25,6 @@ const StatisticPage: FC = () => {
       })
     );
   }, [minDate, maxDate]);
-
-  useEffect(() => {
-    console.log(currentData)
-  }, [currentData])
 
   return (
     <Wrapper>

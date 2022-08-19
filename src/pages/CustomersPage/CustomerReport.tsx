@@ -58,10 +58,6 @@ const CustomersReport = ({
     })
   );
 
-  const totalPrice = dailyOrders.reduce(
-    (partialSumm: Number, a: any) => partialSumm + a.totalPrice,
-    0
-  );
 
   return (
     <Wrapper onClick={() => setOpen(false)}>

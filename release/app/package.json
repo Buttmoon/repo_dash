@@ -1,8 +1,8 @@
 {
   "name": "pims",
-  "productName": "PIMS",
-  "version": "4.3.1",
-  "description": "pims  dashboard",
+  "productName": "JustEat",
+  "version": "4.4.0",
+  "description": "JustEat  dashboard",
   "main": "./dist/main/main.js",
   "author": {
     "name": "Electron React Boilerplate Maintainers",

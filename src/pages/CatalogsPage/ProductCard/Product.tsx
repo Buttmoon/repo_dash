@@ -134,7 +134,7 @@ export const ProductWrapper = ({ product, catalog_id }: any) => {
   const [status, setStatus] = useState<any>();
   useEffect(() => {}, []);
   return (
-    <div className="drag-product-card--container">
+    <div className="drag-product-card--container" style={{ opacity: product.status[0].status ? '1' : '0.3' }}>
       <div className="drag-product-card--main-info">
         <div className="image">
           <ProductImage

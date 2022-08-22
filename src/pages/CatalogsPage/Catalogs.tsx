@@ -99,12 +99,16 @@ export const CatalogsPage = observer(
                       onClick={() => {
                         // route.push(`catlg/${s.id}`)
                       }}
+                      style={{ opacity: p.status[0].status ? '1' : '0.3' }}
                     >
                       <ImageAndStatus>
-                        <Image src={p.img} />
+                        <Image
+                          src={p.img}
+                          style={{ opacity: p.status[0].status ? '1' : '0.3' }}
+                        />
                         {/* <Status status={p.status[0].status}>
-                                                            {p?.status[0].status ? t("active") : t("inactive")}
-                                                        </Status> */}
+                          {p?.status[0].status ? t('active') : t('inactive')}
+                        </Status> */}
                       </ImageAndStatus>
                       <TitleProduct>
                         {p.name.length < 12 ? p.name : p.name.slice(0, 11)}

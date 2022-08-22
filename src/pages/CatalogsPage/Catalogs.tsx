@@ -99,12 +99,12 @@ export const CatalogsPage = observer(
                       onClick={() => {
                         // route.push(`catlg/${s.id}`)
                       }}
-                      style={{ opacity: p.status[0].status ? '1' : '0.3' }}
+                      style={{ opacity: p?.status[0].status ? '1' : '0.3' }}
                     >
                       <ImageAndStatus>
                         <Image
                           src={p.img}
-                          style={{ opacity: p.status[0].status ? '1' : '0.3' }}
+                          style={{ opacity: p?.status[0].status ? '1' : '0.3' }}
                         />
                         {/* <Status status={p.status[0].status}>
                           {p?.status[0].status ? t('active') : t('inactive')}

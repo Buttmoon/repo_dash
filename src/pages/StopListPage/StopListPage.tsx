@@ -32,7 +32,7 @@ const StopListPage: FC = () => {
           <TitleEl></TitleEl>
         </TitleContainer>
         <Content>
-          {stopedItems.map((e, i) => (
+          {stopedItems?.map((e, i) => (
             <ContentEl key={i}>
               <ContentElItem>{e.name}</ContentElItem>
               <ContentElItem>{e.lastStop}</ContentElItem>

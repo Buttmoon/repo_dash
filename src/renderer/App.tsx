@@ -27,6 +27,7 @@ import OrderPage from 'pages/OrderPage/OrderPage';
 import CustomersPage from 'pages/CustomersPage/CustomersPage';
 import { UserService } from 'services/user.service';
 import StatisticPage from 'pages/StatisticPage/StatisticPage';
+import StopListPage from 'pages/StopListPage/StopListPage';
 // import { TypeBanners } from 'store/banners-related-stores/banners';
 
 i18n
@@ -88,6 +89,7 @@ export default observer((props) => {
     // console.log('catalogs', _catalogs)
 
     stores.catalogsStore.setCatalogs(_catalogs);
+ 
   };
   const loadStores = async () => {
     let _stores;
@@ -227,6 +229,11 @@ export default observer((props) => {
                     exact
                     path={'/statistic'}
                     component={withRouter(StatisticPage)}
+                  />
+                  <Route
+                    exact
+                    path={'/stop'}
+                    component={withRouter(StopListPage)}
                   />
                   <Redirect exact to="/catlg" />
                 </Switch>

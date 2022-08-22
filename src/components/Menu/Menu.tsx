@@ -135,13 +135,20 @@ export const Menu: FC = ({ children, ...props }) => {
                 <span>Статистика</span>
               </div>
             </Link>
-            {/* 
-                    <Link to="/" onDragStart = { cancelDragging } >
-                        <div className={ selectedItem === 'Доставка' ? "menu--item selected ml-10" : "menu--item ml-10" } onClick={() => setSelectedItem('Доставка')}>
-                             <span>Доставка</span> 
-                        </div>
-                    </Link>
 
+            <Link to="/stop" onDragStart={cancelDragging}>
+              <div
+                className={
+                  selectedItem === 'Доставка'
+                    ? 'menu--item selected ml-10'
+                    : 'menu--item ml-10'
+                }
+                onClick={() => setSelectedItem('Доставка')}
+              >
+                <span>Стоп лист</span>
+              </div>
+            </Link>
+            {/* 
                     <Link to="/" onDragStart = { cancelDragging } >
                         <div className={ selectedItem === 'Карта доставки' ? "menu--item selected ml-10" : "menu--item ml-10" } onClick={() => setSelectedItem('Карта доставки')}> 
                             <span>Карта доставки</span> 

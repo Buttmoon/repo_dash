@@ -69,7 +69,7 @@ const Products = types.model({
 const Catalog = types.model({
   id: types.number,
   name: types.string,
-//   Stores: types.optional(types.array(types.number), [0]),
+  //   Stores: types.optional(types.array(types.number), [0]),
   Products: types.optional(types.array(Products), []),
   licence: types.maybeNull(types.string),
 });
@@ -82,8 +82,8 @@ const Catalogs = types
       // console.log(payload)
       try {
         self.Catalogs = payload.sort((a, b) => {
-            return a.id - b.id
-        })
+          return a.id - b.id;
+        });
         return true;
       } catch (error) {
         console.log('setCatalogs error:', error);
@@ -236,7 +236,7 @@ const Catalogs = types
             break;
           case 'milk':
             {
-            //   console.log('paylad', payload);
+              //   console.log('paylad', payload);
               if (payload.type == 'name') {
                 self.Catalogs.find((e) => e.id == id)
                   .Products.find((p) => p.id == prod_id)
@@ -266,7 +266,7 @@ const Catalogs = types
             break;
           case 'price':
             {
-            //   console.log('price', payload);
+              //   console.log('price', payload);
               if (payload.type == 'size') {
                 self.Catalogs.find((e) => e.id == id)
                   .Products.find((p) => p.id == prod_id)
@@ -283,7 +283,7 @@ const Catalogs = types
             break;
           case 'oldPrice':
             {
-            //   console.log(payload);
+              //   console.log(payload);
               if (payload.type == 'size') {
                 self.Catalogs.find((e) => e.id == id)
                   .Products.find((p) => p.id == prod_id)
@@ -297,10 +297,11 @@ const Catalogs = types
               }
             }
             break;
-            case 'description': {
-                self.Catalogs.find((e) => e.id == id).Products.find(
-                    (p) => p.id == prod_id
-                  ).description = payload;
+          case 'description':
+            {
+              self.Catalogs.find((e) => e.id == id).Products.find(
+                (p) => p.id == prod_id
+              ).description = payload;
             }
             break;
           default:
@@ -388,17 +389,17 @@ const Catalogs = types
                 p.status.map((s, stores) => {
                   if (s.id == store_id) {
                     str = stores;
-                    console.log(
-                      self.Catalogs[catalog].Products[product].status[stores]
-                        .store.id
-                    );
+                    // console.log(
+                    //   self.Catalogs[catalog].Products[product].status[stores]
+                    //     .store.id
+                    // );
                     // console.log(self.Catalogs[catalog].Products[product].name , status)
-                    console.log(
-                      status,
-                      ' : ',
-                      self.Catalogs[catalog].Products[product].status[stores]
-                        .status
-                    );
+                    // console.log(
+                    //   status,
+                    //   ' : ',
+                    //   self.Catalogs[catalog].Products[product].status[stores]
+                    //     .status
+                    // );
                     self.Catalogs[catalog].Products[product].status[
                       stores
                     ].status = !status;
@@ -471,7 +472,7 @@ const Catalogs = types
               cream: [],
               milk: [],
               temperature: [],
-              description: "",
+              description: '',
             };
 
             self.Catalogs[curr_catalog].Products.push(a);

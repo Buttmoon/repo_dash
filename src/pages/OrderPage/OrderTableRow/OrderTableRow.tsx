@@ -20,6 +20,15 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
   const store = usePersistentStore();
   const inplaceService = new InplaceService(store.machine.ssid);
 
+  function Notification() {
+    const player = new Audio(
+      'https://zvukogram.com/mp3/cats/1363/yamete_kudasai.mp3'
+    );
+    console.log('try to sound');
+    player.play().catch((e) => console.log('error:', e));
+    return;
+  }
+
   const update = async (uuid, data, status) => {
     let _answer = await inplaceService.update(uuid, data, status);
     console.log('otvetil: =', _answer);
@@ -44,16 +53,21 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
   };
 
   const selectClassRow = (status: string) => {
-    if (status == 'printed' || status == "accepted" || status == "waiting" || status == 'coocking'){
-        return 'new-row'
+    if (
+      status == 'printed' ||
+      status == 'accepted' ||
+      status == 'waiting' ||
+      status == 'coocking'
+    ) {
+      return 'new-row';
     }
-    if (status == 'finished'){
-        return 'completed-row'
+    if (status == 'finished') {
+      return 'completed-row';
     }
     if (status == 'cancelled') {
-        return 'cancelled-row'
+      return 'cancelled-row';
     }
-  }
+  };
 
   const setStatusInPlace = (status: string) => {
     if (status == 'accepted') {
@@ -120,6 +134,14 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
     }, 30 * 60000);
   }, []);
   //   if (order.data.created_at.getTime - new Date().getTime)
+
+  useEffect(() => {
+    let interval;
+    if (order.data.status == 'accepted' || order.data.status == 'printed') {
+      interval = setInterval(Notification, 5 * 1000);
+    }
+    return () => clearInterval(interval);
+  }, [order.data.status]);
   return (
     <tr className={`table--data-row  ${selectClassRow(status)}`}>
       <td> {order.pickup_code} </td>
@@ -150,7 +172,11 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
       <td className={`order-status`}>
         {' '}
         <div
-          style={{ cursor: 'pointer', margin: "0px 30px", width: "fit-content" }}
+          style={{
+            cursor: 'pointer',
+            margin: '0px 30px',
+            width: 'fit-content',
+          }}
           onClick={() => {
             if (order.type === 'Самовывоз' && order.claim_id) {
               let data = store.InplaceStore.GetOne(order.claim_id);
@@ -232,7 +258,7 @@ export const OrderTableRow: FC<OrderTableRowProps> = ({
         </div>
         <div
           className={selectClass(status)}
-          style={{ cursor: 'pointer', margin: "unset" }}
+          style={{ cursor: 'pointer', margin: 'unset' }}
           onClick={() => {
             if (order.type === 'Самовывоз' && order.claim_id) {
               let data = store.InplaceStore.GetOne(order.claim_id);

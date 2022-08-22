@@ -49,7 +49,7 @@ const OrderPage: FC = () => {
   const [page, setPage] = useState<number>(1);
   const [count, setCount] = useState<number>(12);
 
-  function Notification() {
+   function Notification() {
     const player = new Audio(
       'https://zvukogram.com/mp3/cats/1363/yamete_kudasai.mp3'
     );

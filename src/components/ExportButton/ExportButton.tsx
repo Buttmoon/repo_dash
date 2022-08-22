@@ -26,7 +26,7 @@ export const ExportButton: FC<ExportButtonProps> = ({ csvData }) => {
         "Клиент": order.user.username,
         "Дата заказа": `${order.data.created_at.getDate()}.${order.data.created_at.getMonth() + 1}.${order.data.created_at.getFullYear()} ${order.data.created_at.toLocaleTimeString()}`,
         "Сумма заказа ₽": order.totalPrice,
-        "Позиции": order.data.items.map((prod: any) => prod.title).join('; '),
+        "Позиции": order.data.items.map((prod: any) => `${prod.quantity} ${prod.title}`).join('; '),
         "Допольнительно": order.data.items.map((prod: any) => prod.toppings.join('; ')).join('; ')
     }))
     sendData.push({

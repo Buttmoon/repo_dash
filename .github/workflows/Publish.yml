@@ -43,7 +43,7 @@ jobs:
       - name: Deploy to releases
         uses: xresloader/upload-to-github-release@v1
         env:
-          GITHUB_TOKEN: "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"
+          GITHUB_TOKEN: ${{ github.token }}
         with:
          file: "*.dmg"
          tags: true
